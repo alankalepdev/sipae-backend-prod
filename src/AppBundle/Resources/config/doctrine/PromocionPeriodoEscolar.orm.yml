@@ -1,0 +1,53 @@
+AppBundle\Entity\PromocionPeriodoEscolar:
+    type: entity
+    table: promocion_periodo_escolar
+    indexes:
+        IDX_9CCZ7811ZZ6BF7X6:
+            columns:
+                - id_periodo_escolar
+        IDX_9CCZ7811ZZ6BF7X6:
+            columns:
+                - id_promocion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        numSemestre:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        inicio:
+            type: boolean
+            nullable: false
+        fin:
+          type: boolean
+          nullable: false
+    manyToOne:
+        idPeriodoEscolar:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_escolar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: periodos
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

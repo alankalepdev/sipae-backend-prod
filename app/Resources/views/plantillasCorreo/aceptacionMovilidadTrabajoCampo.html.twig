@@ -1,0 +1,104 @@
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+<body style="margin: 0; padding: 0;">
+	<table border="0" cellpadding="0" cellspacing="0" width="100%">	
+		<tbody><tr>
+			<td style="padding: 15px 0 30px 0;">
+				<table align="center" border="0" cellpadding="0" cellspacing="0" width="900" style="border-collapse: collapse;">
+					<tbody> 
+					<tr>
+						<td style="height: 2px; background-color: #C91818;"></td>
+					</tr>
+					
+					<tr>
+						<td align="center">
+						<img align="left" src="http://waterlat.org/wp-content/uploads/2014/11/03_COLSANcolorOK.png" alt="logo colsan" width="160" height="70" style="display: block;padding-top: 10px;padding-left: 5px;padding-bottom: 10px;">
+						<img align="right" src="http://itculiacan.edu.mx/wp-content/uploads/2015/04/LOGO-CONACYT.png" alt="logo colsan" width="130" height="75" style="display: block;padding-top: 10px;padding-right: 20px;padding-bottom: 10px;">
+						</td>					
+					</tr>
+					
+					<tr>
+						<td bgcolor="#ffffff" style="padding: 25px 30px 25px 30px;">
+							<table border="0" cellpadding="0" cellspacing="0" width="100%">
+								<tr align="left">
+									<td style="color: #153643;font-family: Arial, sans-serif;font-size: 16px;padding: 10px 10px;">
+                                    <b>Alumno:
+                                        <base-datos>{{movilidadCurricular.idEstudiante.idDatosPersonales.getNombreCompleto()}}
+                                        </base-datos>
+                                    </b>
+                                    <br>
+                                    <b>Del programa docente:
+                                        <base-datos>{{movilidadCurricular.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()}}
+                                        </base-datos>
+                                    </b>
+                                    <br>
+                                    <b>Presente.-
+                                    </b>
+                                </td>
+								</tr>
+								
+								<tr align="justify">
+									<td style="color: #153643;font-family: Arial, sans-serif;font-size: 16px;padding: 10px 10px;">
+										<b>Le notificamos que su solicitud de movilidad para Trabajo de Campo, ha sido aceptada.</b>
+									</td>
+								</tr>	
+
+								<tr align="left">
+									<td style="color: #153643;font-family: Arial, sans-serif;font-size: 16px;padding: 10px 10px;">
+										<b>Detalles:</b>
+										<ul TYPE=disc>
+											<li> Lugar donde se realizará el trabajo de campo: <base-datos>{{movilidadCurricular.getLugar()}}</base-datos></li>
+										</ul>
+									</td>
+								</tr>									
+								
+								<tr align="center">
+									<td style="color: #153643;font-family: Arial, sans-serif;font-size: 16px;padding: 10px 10px;">
+										<b><base-datos>{{usuarios.getNombreCompleto()}}</base-datos></b><br>
+										<b><base-datos>Coordinador / Coordinadora</base-datos> del programa docente <base-datos>{{usuario.idProgramaDocente.getDescripcion()}}</base-datos></b>
+									</td>
+								</tr>							
+								
+								<tr align="left">
+									<td style="color: #153643;font-family: Arial, sans-serif;font-size: 16px;padding: 10px 10px;">
+										Este es un correo automático del <b>SIPAE</b> (Sistema Integral de Planeación y Administración Escolar).  No responda a este correo.
+									</td>
+								</tr>								
+								
+							</table>
+						</td>
+					</tr>
+								
+							</table>
+						</td>
+					</tr>
+					
+					<tr>
+						<td style="padding: 15px 40px 15px 40px;background-color: rgba(158, 158, 158, 0.02);">
+							<table border="0" cellpadding="0" cellspacing="0" width="100%">
+								<tbody>
+								<tr >
+									<td align="center" style="color: #c13734;font-family: Arial, sans-serif;font-size: 14px; padding-left: 15%;" width="40%">
+										<p><a href="http://www.colsan.edu.mx/">www.colsan.edu.mx</a></p>
+										<p>docencia@colsan.edu.mx</p>
+									</td>
+									<td style="width: 1px;background-color: black;"></td>
+									<td align="left" style="color: #000;font-family: Arial, sans-serif;font-size: 14px;padding-left: 40px;">
+									<p>Parque de Macul No. 155, Fracc. Colinas del Parque, San Luis</p>
+									<p>Potosí, S.L.P. Mex., C.P.78299 Tel. (444) 8 11 01 01 Ext. 8111</p>
+									</td>
+									
+								</tr>
+							</tbody></table>
+						</td>
+					</tr>
+				</tbody></table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+​
+</body>
+</html>

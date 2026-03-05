@@ -1,0 +1,300 @@
+AppBundle\Entity\Profesores:
+    type: entity
+    table: profesores
+    indexes:
+        IDX_29C62D8C50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_29C62D8C57BB5014:
+            columns:
+                - id_clasificacion
+        IDX_29C62D8CFB0D0145:
+            columns:
+                - id_tipo
+        IDX_29C62D8CA7194A90:
+            columns:
+                - id_sexo
+        IDX_29C62D8CF8427894:
+            columns:
+                - id_sni
+        IDX_29C62D8C782C4DAA:
+            columns:
+                - id_grado_academico
+        IDX_29C62D8CD7E358F6:
+            columns:
+                - id_estado_civil
+        IDX_29C62D8C24E6A5FD:
+            columns:
+                - id_tipo_tiempo_trabajo
+        IDX_29C62D8CE7A9674:
+            columns:
+                - id_clasificacion_especifica
+        IDX_29C62D8CF57D32FD:
+            columns:
+                - id_pais
+        IDX_29C62D8C29C56C91:
+            columns:
+                - id_entidad_federativa
+        IDX_29C62D8CFCF8192D:
+                    columns:
+                        - id_usuario
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        telefono:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        email:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        celular:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        datosAcademicos:
+            type: string
+            nullable: true
+            length: 255
+            options:
+                fixed: false
+            column: datos_academicos
+        experiencia:
+            type: string
+            nullable: true
+            length: 255
+            options:
+                fixed: false
+        fechaNacimiento:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: fecha_nacimiento
+        curp:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: CURP
+        fechaIngreso:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: fecha_ingreso
+        activo:
+            type: boolean
+            nullable: true
+        ciudad:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        municipio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        colonia:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        codigoPostal:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: codigo_postal
+        numExterior:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: num_exterior
+        numInterior:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: num_interior
+        primerApellido:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: primer_apellido
+        segundoApellido:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: segundo_apellido
+        discapacidad:
+            type: boolean
+            nullable: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+        lugarNacimiento:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: lugar_nacimiento
+    manyToOne:
+        idTipoTiempoTrabajo:
+            targetEntity: CatTipoTiempo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_tiempo_trabajo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idClasificacion:
+            targetEntity: CatClasificacionProfesor
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_clasificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipo:
+            targetEntity: CatTipoProfesor
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSexo:
+            targetEntity: CatSexo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sexo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSni:
+            targetEntity: CatSni
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sni:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idGradoAcademico:
+            targetEntity: CatGradoAcademico
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_grado_academico:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstadoCivil:
+            targetEntity: CatEstadoCivil
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estado_civil:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idClasificacionEspecifica:
+            targetEntity: CatClasificacionEspecificaProfesor
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_clasificacion_especifica:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEntidadFederativa:
+            targetEntity: CatEntidadFederativa
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_entidad_federativa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idUsuario:
+            targetEntity: Usuarios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_usuario:
+                   referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

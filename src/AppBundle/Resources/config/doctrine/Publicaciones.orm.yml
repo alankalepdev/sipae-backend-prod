@@ -1,0 +1,45 @@
+AppBundle\Entity\Publicaciones:
+    type: entity
+    table: publicaciones
+    indexes:
+        IDX_A3A706C09EB5BF7A:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        titulo:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        fecha:
+            type: datetime
+            nullable: false
+            column: fecha
+        resumen:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

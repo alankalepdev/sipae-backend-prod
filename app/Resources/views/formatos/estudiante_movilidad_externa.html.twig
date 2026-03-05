@@ -1,0 +1,101 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:16px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de estudiantes de movilidad externa</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:95px">
+            <nobr>Matrícula</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:150px">
+            <nobr>Nombre del estudiante</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Institución</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Última actualización</nobr>
+        </td>
+    </tr>
+    {% for estudianteME in estudiantesMovilidadExterna %}
+        <tr>
+            <td style="font-size:9px; min-width:50px">
+                {% if estudianteME.idMatricula is not null %}
+                    {{estudianteME.idMatricula.getMatriculaCompleta()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if estudianteME.idDatosPersonales is not null %}
+                    {{estudianteME.idDatosPersonales.getNombreCompleto()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if estudianteME.idDatosAcademicos is not null %}
+                    {{estudianteME.idDatosAcademicos.getInstitucion()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">{{estudianteME.getUltimaActualizacion|date("d/m/Y")}} </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

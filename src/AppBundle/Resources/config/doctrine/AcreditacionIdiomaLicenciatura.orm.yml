@@ -1,0 +1,36 @@
+AppBundle\Entity\AcreditacionIdiomaLicenciatura:
+    type: entity
+    table: acreditacion_idioma_licenciatura
+    indexes:
+        IDX_FABC45CF9E09D725:
+            columns:
+                - id_acreditacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        institucionProcedencia:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: institucion_procedencia
+    manyToOne:
+        idAcreditacion:
+            targetEntity: AcreditacionIdioma
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_acreditacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

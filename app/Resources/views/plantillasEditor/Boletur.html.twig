@@ -1,0 +1,390 @@
+<p class="MsoNormal">
+    <strong>
+    <span style="font-size: 14.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; font-variant: small-caps; mso-ansi-language: ES-MX;">&nbsp;
+    </span>
+    </strong>
+</p>
+<table>
+<tr style="height:0px;">
+    <td style="min-width:50px">
+        <img src="img/formatos/logo.png " width="180px">
+    </td>
+    <td style="text-align:right;"
+        colspan="3">
+<h2 class="MsoNormal" style="text-align: right;" align="right">
+  <strong>
+    <span style="mso-bidi-font-size: 14.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; font-variant: small-caps; color: #660033; mso-ansi-language: ES-MX;">Direcci&oacute;n de docencia
+    </span>
+    </strong>
+</h2>
+
+<p class="MsoNormal" style="text-align: right;" align="right">
+  <span style="mso-bidi-font-size: 14.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">San Luis Potos&iacute;, S.L.P., a
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ 'now'|date('d') }} de
+        {{ 'now'|date('F')|replace({
+            'January'  : 'enero',
+            'February'  : 'febrero',
+            'March'  : 'marzo',
+            'April'  : 'abril',
+            'May'  : 'mayo',
+            'June'  : 'junio',
+            'July'  : 'julio',
+            'August'  : 'agosto',
+            'September'  : 'septiembre',
+            'October'  : 'octubre',
+            'November'  : 'noviembre',
+            'December'  : 'diciembre'
+        }) }} de {{ 'now'|date('Y') }}</span>.
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: right;" align="right">
+    <em>
+    <span style="mso-bidi-font-size: 12.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217; mso-ansi-language: ES-MX;">DE/CN081/15.
+    </span>
+    </em>
+</p>
+    </td>
+</tr>
+</table>
+<p class="MsoNormal">
+  <span style="font-size: 15.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">{% spaceless %}{% if solicitudConstancia is not null %}{{ solicitudConstancia.getDirigida() }}{% endif %}{% endspaceless %}
+    </span>
+    </strong>
+</p>
+<!--p class="MsoNormal">
+    <strong>
+    <span style="font-size: 13.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">Directora General
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal">
+    <strong>
+    <span style="font-size: 11.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; font-variant: small-caps; mso-ansi-language: ES-MX;">Impacto Total del Transporte, SA de CV
+    </span>
+    </strong>
+</p-->
+<p class="MsoNormal">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">Presente.-
+    </span>
+    </strong>
+</p>
+
+<p class="MsoNormal" style="text-align: justify; text-indent: 35.4pt; line-height: 150%;"><span style="font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">
+La que suscribe Directora de Docencia de El Colegio de San Luis da CONSTANCIA que,
+      {% spaceless %}{% if estudiantes.idDatosPersonales is not null and estudiantes.idDatosPersonales.idSexo is not null %}
+          {% if estudiantes.idDatosPersonales.idSexo.getId() == 2 %}la
+          {% else %}el
+          {% endif %}
+      {% endif %}{% endspaceless %}<strong><em> C. <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idDatosPersonales is not null %}
+            {{- estudiantes.idDatosPersonales.getNombreCompleto() -}}
+            {% endif %}{% endspaceless %}</span>,</em> </strong> es <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if
+            estudiantes.idDatosPersonales is not null and estudiantes.idDatosPersonales.idSexo is not null %}
+            {% if estudiantes.idDatosPersonales.idSexo.getId() == 2 %}alumna
+            {% else %}alumno
+            {% endif %}
+        {% endif %}{% endspaceless %} </span><span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idDatosPersonales is not null and
+          estudiantes.idDatosPersonales.idSexo is not null %}
+            {% if estudiantes.idDatosPersonales.idSexo.getId() == 2 %}inscrita
+            {% else %}inscrito
+            {% endif %}
+        {% endif %}{% endspaceless %}</span> en {% spaceless %}{% if estudiantes.idPromocion is not null and
+        estudiantes.idPromocion.idProgramaDocente is not null and
+        estudiantes.idPromocion.idProgramaDocente.idNivelEstudios is not null %}
+          {% if estudiantes.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3 %}el
+          {% else %}la
+          {% endif %}
+      {% endif %}{% endspaceless %}<em><span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">
+        {% spaceless %}{% if estudiantes.idPromocion is not null and estudiantes.idPromocion.idProgramaDocente is not null %}
+          {{- estudiantes.idPromocion.idProgramaDocente.getDescripcion() }}
+      {% endif %}{% endspaceless %}
+      </span></em> (<span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">Promoci&oacute;n {% spaceless %}{% if estudiantes.idPromocion is not null%}
+            {% if estudiantes.idPromocion.idPeriodoEscolarInicio is not null %}
+                {{- estudiantes.idPromocion.idPeriodoEscolarInicio.getAnio() }}-
+            {% endif %}
+            {% if estudiantes.idPromocion.idPeriodoEscolarFin is not null %}
+                {{- estudiantes.idPromocion.idPeriodoEscolarFin.getAnio() -}}
+            {% endif %}
+        {% endif %}{% endspaceless %}</span>) que se imparte en esta instituci&oacute;n, cursando
+      actualmente el <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{{- estudiantes.getNumPeriodoActual() -}}{% if estudiantes.getNumPeriodoActual() == 2 %}do
+          {% elseif estudiantes.getNumPeriodoActual() == 1 or estudiantes.getNumPeriodoActual() == 3 %}er
+          {% else %}to
+          {% endif %}
+          {% endspaceless %}. Semestre</span> del programa docente,
+      correspondiente al per&iacute;odo <em><span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idPeriodoActual is not null %}
+                  {% if estudiantes.idPeriodoActual.getInicioCurso() is not null %}
+                      {{ estudiantes.idPeriodoActual.getInicioCurso()|date('F')|replace({
+                          'January'  : 'Enero',
+                          'February'  : 'Febrero',
+                          'March'  : 'Marzo',
+                          'April'  : 'Abril',
+                          'May'  : 'Mayo',
+                          'June'  : 'Junio',
+                          'July'  : 'Julio',
+                          'August'  : 'Agosto',
+                          'September'  : 'Septiembre',
+                          'October'  : 'Octubre',
+                          'November'  : 'Noviembre',
+                          'December'  : 'Diciembre'
+                      }) }} {{ estudiantes.idPeriodoActual.getInicioCurso()|date('Y') }} -
+                  {% endif %}
+                  {% if estudiantes.idPeriodoActual.getFinCurso() is not null %}
+                      {{ estudiantes.idPeriodoActual.getFinCurso()|date('F')|replace({
+                          'January'  : 'Enero',
+                          'February'  : 'Febrero',
+                          'March'  : 'Marzo',
+                          'April'  : 'Abril',
+                          'May'  : 'Mayo',
+                          'June'  : 'Junio',
+                          'July'  : 'Julio',
+                          'August'  : 'Agosto',
+                          'September'  : 'Septiembre',
+                          'October'  : 'Octubre',
+                          'November'  : 'Noviembre',
+                          'December'  : 'Diciembre'
+                      }) }} {{ estudiantes.idPeriodoActual.getFinCurso()|date('Y') }}
+                  {% endif %}
+              {% endif %}{% endspaceless %}</span></em>;<em> por</em>
+    <em>parte de la Coordinaci&oacute;n del Posgrado</em>, de cursos y horarios:
+
+</p>
+<table ><!--border="1" cellspacing="3" cellpadding="0"-->
+    <tbody>
+    {% spaceless %}
+        {% for infoMateria in listaMaterias %}
+            {% if infoMateria.idMateriaImpartida is not null %}
+                {% if infoMateria.idMateriaImpartida.idCursoOptativo is not null %}
+                    {% if infoMateria.idMateriaImpartida.idHorario is not null and
+                        infoMateria.idMateriaImpartida.idCursoOptativo.idTipo is not null %}
+                        <tr><td width="70"></td>
+                            <td width="60" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">{% if infoMateria.idMateriaImpartida.idHorario.getLunesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin()|length %}Lunes{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMartesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin()|length %} Martes{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin()|length %} Mi&eacute;rcoles{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getJuevesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin()|length %} Jueves{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getViernesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin()|length %} Viernes{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getSabadoInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin()|length %} S&aacute;bado{% endif %}
+                                </p>
+                            </td>
+                            <td width="115" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">{% if infoMateria.idMateriaImpartida.idHorario.getLunesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getLunesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getLunesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMartesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMartesInicio }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMartesFin }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMiercolesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getJuevesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getJuevesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getJuevesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getViernesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getViernesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getViernesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getSabadoInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getSabadoInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getSabadoFin() }} Hrs.
+                                    {% endif %}
+                                </p>
+                            </td>
+                            <td width="201" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">{{ infoMateria.idMateriaImpartida.idCursoOptativo.idTipo.getValor() }}<br>
+                                    {{ infoMateria.idMateriaImpartida.idCursoOptativo.getDescripcion() }}
+                                </p>
+                            </td>
+                        </tr>
+                    {% endif %}
+                {% elseif infoMateria.idMateriaImpartida.idMateria is not null and
+                    infoMateria.idMateriaImpartida.idMateria.idTipo is not null %}
+                    {% if infoMateria.idMateriaImpartida.idMateria.idTipo.getId() == 3 %}
+                        <tr><td width="70"></td>
+                            <td colspan="2" width="175" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">Programado de forma individual en acuerdo con
+                                    Director de tesis
+                                </p>
+                            </td>
+                            <td width="201" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">{{ infoMateria.idMateriaImpartida.idMateria.getDescripcion() }}
+                                </p>
+                            </td>
+                        </tr>
+                    {% elseif infoMateria.idMateriaImpartida.idHorario is not null %}
+                        <tr><td width="70"></td>
+                            <td width="60" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">{% if
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin()|length %}Lunes{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMartesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin()|length %} Martes{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin()|length %} Mi&eacute;rcoles{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getJuevesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin()|length %} Jueves{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getViernesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin()|length %} Viernes{% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getSabadoInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin()|length %} S&aacute;bado{% endif %}
+                                </p>
+                            </td>
+                            <td width="115" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">{% if infoMateria.idMateriaImpartida.idHorario.getLunesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getLunesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getLunesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getLunesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMartesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMartesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMartesInicio }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMartesFin }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getMiercolesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMiercolesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getMiercolesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getJuevesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getJuevesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getJuevesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getJuevesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getViernesInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getViernesFin()|length %}
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getViernesInicio() }} a
+                                        {{ infoMateria.idMateriaImpartida.idHorario.getViernesFin() }} Hrs.
+                                    {% endif %}
+                                    {% if infoMateria.idMateriaImpartida.idHorario.getSabadoInicio() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin() is not null and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoInicio()|length and
+                                    infoMateria.idMateriaImpartida.idHorario.getSabadoFin()|length %}
+                                    {{ infoMateria.idMateriaImpartida.idHorario.getSabadoInicio() }} a
+                                    {{ infoMateria.idMateriaImpartida.idHorario.getSabadoFin() }} Hrs.
+                                    {% endif %}
+                                </p>
+                            </td>
+                            <td width="201" style="border-top-width: 1px;border-bottom-width: 1px;
+                                    border-left-width: 1px;border-right-width: 1px;">
+                                <p align="center">{{ infoMateria.idMateriaImpartida.idMateria.getDescripcion() }}
+                                </p>
+                            </td>
+                        </tr>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    {% endspaceless %}
+    </tbody>
+</table>
+<p class="MsoNormal" style="text-align: justify; line-height: 150%;">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Se extiende la presente a petici&oacute;n
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idDatosPersonales is not null and
+    estudiantes.idDatosPersonales.idSexo is not null %}
+        {% if estudiantes.idDatosPersonales.idSexo.getId() == 2 %}de la interesada
+        {% else %}del interesado
+        {% endif %}
+    {% endif %}{% endspaceless %}</span> y con la finalidad de tramitar la Tarjeta de Prepago
+    <em>Boleto Electr&oacute;nico de Transporte Urbano</em></span><em><span style="font-size: 10.0pt; line-height: 150%; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;"> (BOLETUR)</span></em><span style="font-size: 11.0pt; line-height: 150%; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">.
+</p>
+
+<p class="MsoNormal" style="text-align: center; line-height: 150%;" align="center">
+  <span style="line-height: 150%; font-family: 'Calibri',sans-serif; mso-bidi-font-family: Calibri; mso-ansi-language: ES-MX;">A t e n t a m e n t e
+  </span>
+</p>
+
+<p class="MsoNormal" style="text-align: center;" align="center">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Calibri; mso-ansi-language: ES-MX;"><br><br><br>
+        <br>{% if director is not null %}{{ director.getNombreCompleto() }}{% endif %}
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+    <em>
+    <span style="mso-bidi-font-size: 12.0pt; font-family: 'Calibri',sans-serif; mso-bidi-font-family: Calibri; letter-spacing: 1.0pt; mso-ansi-language: ES-MX;">Director(a) .-
+    </span>
+    </em>
+</p>
+<p class="MsoNormal">
+    <em>
+    <span style="mso-bidi-font-size: 12.0pt; font-family: 'Calibri',sans-serif; mso-bidi-font-family: Calibri; mso-ansi-language: ES-MX;">c.c. Expediente
+    </span>
+    </em>
+  
+  <span style="font-size: 11.0pt; font-family: 'Calibri',sans-serif; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: Calibri; mso-bidi-theme-font: minor-latin; mso-ansi-language: ES-MX;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+  </span>
+</p>

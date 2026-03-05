@@ -1,0 +1,149 @@
+AppBundle\Entity\ProgramaDocente:
+    type: entity
+    repositoryClass: AppBundle\Repository\ProgramaDocenteRepository
+    table: programa_docente
+    indexes:
+        IDX_EE11C9AC921839FD:
+            columns:
+                - id_nivel_estudios
+        IDX_EE11C9AC50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_EE11C9AC50BDD1T5:
+            columns:
+                - id_archivo_credencial_frontal
+        IDX_EE11C9AC50BDD1T6:
+            columns:
+                - id_archivo_credencial_reversa
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        abreviatura:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        nomenclatura:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        consecutivo:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        claveDgp:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: clave_dgp
+        mesAnioPrimerPeriodo:
+            type: datetime
+            nullable: false
+            column: mes_anio_primer_periodo
+        campus:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        modalidad:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        numeroRegistroSege:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: numero_registro_sege
+        fechaRegistroPnpc:
+            type: datetime
+            nullable: false
+            column: fecha_registro_pnpc
+        numeroReferenciaPnpc:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: numero_referencia_pnpc
+        requierePago:
+            type: boolean
+            nullable: false
+            column: requiere_pago
+        colorRgb:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: color_rgb
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idNivelEstudios:
+            targetEntity: NivelEstudios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_nivel_estudios:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoCredencialFrontal:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_credencial_frontal:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoCredencialReversa:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_credencial_reversa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

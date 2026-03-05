@@ -1,0 +1,117 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de plan de estudios</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Clave</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Descripción</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Fecha de aprobación</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Año de inicio</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Año fin</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Modalidad</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Duración  del ciclo</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Objetivo</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Perfil del egresado</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Horas docente</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:70px">
+            <nobr>Horas independientes</nobr>
+        </td>
+    </tr>
+    {% for planEstudio in planEstudios %}
+        <tr>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getClave()}}</td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getDescripcion}}</td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getFechaAprobacion|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getAnioInicio()}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getAnioFin()}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getModalidad()}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getDuracionCiclo()}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getObjectivos()}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getPerfilEgresado()}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getHorasDocente()}} </td>
+            <td style="font-size:9px; min-width:50px">{{planEstudio.getHorasIndependiente()}} </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

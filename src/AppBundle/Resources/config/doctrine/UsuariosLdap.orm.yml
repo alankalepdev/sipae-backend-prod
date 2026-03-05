@@ -1,0 +1,45 @@
+AppBundle\Entity\UsuariosLdap:
+    type: entity
+    table: usuarios_ldap
+    indexes:
+        IDX_D653BB1958BB5017:
+            columns:
+                - id_usuario
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: AUTO
+    fields:
+        username:
+            type: string
+            nullable: false
+            length: 60
+            options:
+                fixed: false
+        email:
+            type: string
+            nullable: false
+            length: 60
+            options:
+                fixed: false
+    uniqueConstraints:
+        usuario_ldap_unico_idx:
+            columns: [ username, email ]
+    manyToOne:
+        idUsuario:
+            targetEntity: AppBundle\Entity\Usuarios
+            nullable: false
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_usuario:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

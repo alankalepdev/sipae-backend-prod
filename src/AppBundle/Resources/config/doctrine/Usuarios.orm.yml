@@ -1,0 +1,97 @@
+AppBundle\Entity\Usuarios:
+    type: entity
+    table: usuarios
+    indexes:
+        IDX_EF687F2F57D32FD:
+            columns:
+                - id_pais
+        IDX_EF687F2D9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_EF687F2D9B9B86:
+            columns:
+                - id_firma
+        IDX_EF687F2D9B9B32:
+            columns:
+                - id_foto
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        primerApellido:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: primer_apellido
+        segundoApellido:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: segundo_apellido
+        ldap:
+            type: boolean
+            nullable: false
+            default: 0
+    manyToOne:
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idFirma:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_firma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idFoto:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_foto:
+                    referencedColumnName: id
+            orphanRemoval: false
+    oneToMany:
+        rolesdb:
+            targetEntity: UsuariosRoles
+            mappedBy: idUsuario
+
+    lifecycleCallbacks: {  }

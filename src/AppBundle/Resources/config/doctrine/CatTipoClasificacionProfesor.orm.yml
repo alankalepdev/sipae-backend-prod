@@ -1,0 +1,23 @@
+AppBundle\Entity\CatTipoClasificacionProfesor:
+    type: entity
+    table: cat_tipo_clasificacion_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        valor:
+            type: string
+            nullable: false
+            length: 100
+            options:
+                fixed: false
+        activo:
+            type: boolean
+            nullable: false
+    lifecycleCallbacks: {  }

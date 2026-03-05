@@ -1,0 +1,71 @@
+AppBundle\Entity\Reinscripcion:
+    type: entity
+    table: reinscripcion
+    indexes:
+        IDX_FEDB54050BDD1L2:
+            columns:
+                - id_periodo_actual
+        IDX_FEDB54050BDD1L3:
+            columns:
+                - id_periodo_nuevo
+        IDX_FEDB54050BDD1L4:
+            columns:
+                - id_promocion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        estudiantesProcesados:
+            type: string
+            nullable: false
+            length: 250
+            options:
+                fixed: false
+        totalEstudiantes:
+            type: string
+            nullable: false
+            length: 250
+            options:
+                fixed: false
+        fechaReinscripcion:
+            type: datetime
+            nullable: false
+            column: fecha_reinscripcion
+    manyToOne:
+        idPeriodoActual:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_actual:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodoNuevo:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_nuevo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

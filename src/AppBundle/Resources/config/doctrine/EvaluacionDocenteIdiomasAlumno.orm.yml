@@ -1,0 +1,54 @@
+AppBundle\Entity\EvaluacionDocenteIdiomasAlumno:
+    type: entity
+    table: evaluacion_docente_idiomas_alumno
+    indexes:
+        IDX_7BED9D14D9B9C9E:
+            columns:
+                - id_estudiante
+        IDX_6BED1D01EB0D0174:
+            columns:
+                - id_periodo
+        IDX_6BED1D01FB0D0286:
+            columns:
+                - id_estudiante_grupo_idioma
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodo:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudianteGrupoIdioma:
+            targetEntity: EstudiantesGrupoIdioma
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante_grupo_idioma:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

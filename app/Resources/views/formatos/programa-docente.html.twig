@@ -1,0 +1,144 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:100px" rowspan="3" colspan="3">
+            <img src="img/formatos/logo.png " width="200px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:100px"
+            colspan="8">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="min-width:100px" colspan="1">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:100px"
+            colspan="10">
+            <nobr><br>Lista de programa docente</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:100px"
+            colspan="11">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:100px"
+            colspan="14">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:7px;background-color:#C0C0C0;font-weight:bold;width:65px">
+            <nobr>Abreviatura</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:7px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Nomenclatura</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:8px;background-color:#C0C0C0;font-weight:bold;width:64px">
+            <nobr>Descripci&oacute;n</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Nivel</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:8px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Consecutivo</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Clave DGP</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:56px">
+            <nobr>Campus/<br>sede</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:55px">
+            <nobr>Modalidad</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Número de registro SEGE</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Fecha de ingreso PNPC</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Numero de referencia PNPC</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Requiere pago de colegiatura</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>RGB</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:54px">
+            <nobr>Estatus</nobr>
+        </td>
+    </tr>
+    {% for programa in programasDocentes %}
+        <tr>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getAbreviatura()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getNomenclatura()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getDescripcion()}}</td>
+            <td style="font-size:9px; min-width:50px;">
+                {%if programa.idNivelEstudios is not null %}
+                    {{programa.idNivelEstudios.getDescripcion()}}
+                {%endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getConsecutivo()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getClaveDgp()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getCampus()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getModalidad()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getNumeroRegistroSege()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getFechaRegistroPnpc|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getNumeroReferenciaPnpc()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getRequierePago()==1 ? 'SI':'NO'}} </td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{programa.getColorRgb()}} </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if programa.idEstatus is not null %}
+                    {{programa.idEstatus.getValor}}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

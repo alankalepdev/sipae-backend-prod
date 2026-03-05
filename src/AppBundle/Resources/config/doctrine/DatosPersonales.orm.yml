@@ -1,0 +1,166 @@
+AppBundle\Entity\DatosPersonales:
+    type: entity
+    table: datos_personales
+    indexes:
+        IDX_87E52940B0DC2AB1:
+            columns:
+                - id_nacionalidad
+        IDX_87E529403216DA00:
+            columns:
+                - id_nacionalidad_padre_madre
+        IDX_87E52940A7194A90:
+            columns:
+                - id_sexo
+        IDX_87E52940D7E358F6:
+            columns:
+                - id_estado_civil
+        IDX_87E52940D7E358F7:
+            columns:
+                - id_pais_origen
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        edad:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+        curp:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        primerApellido:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: primer_apellido
+        segundoApellido:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: segundo_apellido
+        fechaNacimiento:
+            type: datetime
+            nullable: true
+            column: fecha_nacimiento
+        numId:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: num_id
+        lugarNacimiento:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: lugar_nacimiento
+        numeroHijos:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+            column: numero_hijos
+        celular:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        oficina:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        email:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        discapacidad:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+        rfc:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+    manyToOne:
+        idSexo:
+            targetEntity: CatSexo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sexo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstadoCivil:
+            targetEntity: CatEstadoCivil
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estado_civil:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idNacionalidad:
+            targetEntity: CatNacionalidad
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_nacionalidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idNacionalidadPadreMadre:
+            targetEntity: CatNacionalidad
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_nacionalidad_padre_madre:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPaisOrigen:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais_origen:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

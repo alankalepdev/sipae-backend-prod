@@ -1,0 +1,101 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de solicitudes de constancias</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:125px">
+            <nobr>Matricula</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:150px">
+            <nobr>Nombre</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:125px">
+            <nobr>Fecha Solicitud</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:125px">
+            <nobr>Estatus</nobr>
+        </td>
+    </tr>
+    {% for solicitud in solicitudesConstancia %}
+        <tr>
+            <td style="font-size:12px; min-width:50px; text-align:center">
+                {% if solicitud.idEstudiante is not null %}
+                    {{solicitud.idEstudiante.idMatricula.getMatriculaCompleta}}
+                {% endif %}
+            </td>
+            <td style="font-size:12px; min-width:50px; text-align:center">
+                {% if solicitud.idEstudiante is not null %}
+                    {{solicitud.idEstudiante.idDatosPersonales.getNombreCompleto}}
+                {% endif %}
+            </td>
+            <td style="font-size:12px; min-width:50px; text-align:center">{{solicitud.getFechaCreacion|date("d/m/Y")}} </td>
+            <td style="font-size:12px; min-width:50px; text-align:center">
+                {% if solicitud.idEstatus is not null %}
+                    {{solicitud.idEstatus.getValor}}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

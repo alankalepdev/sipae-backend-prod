@@ -1,0 +1,71 @@
+AppBundle\Entity\PreguntasFrecuentes:
+    type: entity
+    table: preguntas_frecuentes
+    indexes:
+        IDX_7D2E6F2ED9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_7D2E6F2E50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_7D2E6F2E57BB5014:
+            columns:
+                - id_clasificacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        pregunta:
+            type: string
+            nullable: false
+            length: 250
+            options:
+                fixed: false
+        respuesta:
+            type: string
+            nullable: false
+            length: 250
+            options:
+                fixed: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idClasificacion:
+            targetEntity: CatClasificacionPreguntasFrecuentes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_clasificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

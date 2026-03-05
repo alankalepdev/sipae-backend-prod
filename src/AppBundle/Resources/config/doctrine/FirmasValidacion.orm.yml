@@ -1,0 +1,35 @@
+AppBundle\Entity\FirmasValidacion:
+    type: entity
+    repositoryClass: AppBundle\Repository\FirmasValidacionRepository
+    table: firmas_validacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idEstudianteMateriaImpartida:
+            targetEntity: EstudianteMateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: firmasCalificacion
+            joinColumns:
+                id_estudiante_materia_impartida:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDocumentoFirmaSimpleActaCalificacion:
+            targetEntity: DocumentoFirmaSimpleActaCalificacion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_documento_firma_simple_acta_calificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

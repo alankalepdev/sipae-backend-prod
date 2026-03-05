@@ -1,0 +1,108 @@
+<!--<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="width:25px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px" colspan="2">
+            <nobr><br>L&iacute;nea de Generaci&oacute;n y/o Aplicaci&oacute;n del Conocimiento</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>--><br><br><br><br><br><br>
+<table cellspacing=0 border="1">
+    <thead>
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:8px;background-color:#C0C0C0;font-weight:bold;width:62px">
+            <nobr>Denominaci&oacute;n</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:55px">
+            <nobr>Fecha inicio</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:55px">
+            <nobr>Fecha fin</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:200px">
+            <nobr>Tem&aacute;tica</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:72px">
+            <nobr>Programa docente</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:10px;background-color:#C0C0C0;font-weight:bold;width:45px">
+            <nobr>Estatus</nobr>
+        </td>
+    </tr>
+    </thead>
+    {% for lgac in ListaLgac %}
+        <tr nobr="true">
+            <td style="font-size:10px; width:62px">{{lgac.getDenominacion()}}</td>
+            <td style="font-size:10px; width:55px;">{{lgac.getFechaInicio()|date("d/m/Y")}}</td>
+            <td style="font-size:10px; width:55px;">{{lgac.getFechaFin()|date("d/m/Y")}}</td>
+            <td style="font-size:8px; width:200px;">{{lgac.getTematica()}}</td>
+            <td style="font-size:10px; width:72px;">
+                {%if lgac.idProgramaDocente is not null %}
+                    {{lgac.idProgramaDocente.getDescripcion()}}
+                {%endif %}
+            </td>
+            <td style="font-size:10px; width:45px">
+                {% if lgac.idEstatus is not null %}
+                    {{lgac.idEstatus.getValor}}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

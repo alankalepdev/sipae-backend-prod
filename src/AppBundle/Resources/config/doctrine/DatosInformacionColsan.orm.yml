@@ -1,0 +1,210 @@
+AppBundle\Entity\DatosInformacionColsan:
+    type: entity
+    table: datos_informacion_colsan
+    indexes:
+        IDX_D899284529C56C10:
+            columns:
+                - id_municipio
+        IDX_D89928457EAD49C7:
+            columns:
+                - id_entidad_federativa
+        IDX_6A9A1DF050BDD1J6:
+            columns:
+                - id_estatus
+        IDX_EE11C9AC50BDD1Q9:
+            columns:
+                - id_archivo_credencial_frontal_mov
+        IDX_EE11C9AC50BDD1Q8:
+            columns:
+                - id_archivo_credencial_reversa_mov
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        claveInstitucion:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        claveEscuela:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        nombreInstitucion:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        vialidadPrincipal:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        numeroExterior:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        numeroInterior:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        codigoPostal:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        vialidadDerecha:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        vialidadIzquierda:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        vialidadPosterior:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        asentamientoHumano:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        localidad:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        telefono:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        extencion:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        fax:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        extencionFax:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+        dependenciaNormativa:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        nombreInstitucionPertenece:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        nombreDirectorEscuela:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        paginaWeb:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        email:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idMunicipio:
+            targetEntity: CatMunicipio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_municipio:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEntidadFederativa:
+            targetEntity: CatEntidadFederativa
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_entidad_federativa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoCredencialFrontalMov:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_credencial_frontal_mov:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoCredencialReversaMov:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_credencial_reversa_mov:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

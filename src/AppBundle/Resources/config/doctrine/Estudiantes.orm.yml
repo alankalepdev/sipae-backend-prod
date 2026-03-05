@@ -1,0 +1,256 @@
+AppBundle\Entity\Estudiantes:
+    type: entity
+    table: estudiantes
+    indexes:
+        IDX_B3522F6195EAA4A2:
+            columns:
+                - id_matricula
+        IDX_B3522F61956257E0:
+            columns:
+                - id_archivo_fotografia
+        IDX_B3522F615658D452:
+            columns:
+                - id_archivo_firma
+        IDX_B3522F61FC707DF5:
+            columns:
+                - id_archivo_autoriza
+        IDX_B3522F615E5A88C8:
+            columns:
+                - id_folio_solicitud
+        IDX_B3522F61FCF8192D:
+            columns:
+                - id_usuario
+        IDX_B3522F61646F7C91:
+            columns:
+                - id_datos_personales
+        IDX_B3522F619E71F8D3:
+            columns:
+                - id_contacto_emergencia
+        IDX_B3522F6156BB2D2D:
+            columns:
+                - id_complementaria
+        IDX_B3522F6150BDD1F3:
+            columns:
+                - id_estatus
+        IDX_B3522F61628BDAE3:
+            columns:
+                - id_grupo
+        IDX_B3522F614EB64553:
+            columns:
+                - id_convocatoria
+        IDX_B3522F618CE6AED0:
+            columns:
+                - id_promocion
+        IDX_B3522F61980C3684:
+            columns:
+                - id_periodo_actual
+        IDX_B3522F613E513C04:
+            columns:
+                - id_lgac
+        IDX_B7522F813E513C09:
+            columns:
+                - id_tutor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        actividadActual:
+            type: string
+            nullable: true
+            length: 3000
+            options:
+                fixed: false
+            column: actividad_actual
+        numPeriodoActual:
+            type: integer
+            nullable: true
+        exposicionMotivos:
+            type: text
+            nullable: true
+            length: -1
+            options:
+                fixed: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+        valido:
+            type: boolean
+            nullable: false
+        terminos:
+            type: boolean
+            nullable: true
+        terminosPlan:
+            type: boolean
+            nullable: true
+        terminosPrograma:
+            type: boolean
+            nullable: true
+    manyToOne:
+        idFolioSolicitud:
+            targetEntity: FoliosSolicitudes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_folio_solicitud:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoFotografia:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_fotografia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoFirma:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_firma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoAutoriza:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_autoriza:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idUsuario:
+            targetEntity: Usuarios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_usuario:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDatosPersonales:
+            targetEntity: DatosPersonales
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_datos_personales:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idContactoEmergencia:
+            targetEntity: ContactosEmergencia
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_contacto_emergencia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idComplementaria:
+            targetEntity: InformacionComplementaria
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_complementaria:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idGrupo:
+            targetEntity: Grupos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_grupo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idConvocatoria:
+            targetEntity: Convocatoria
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_convocatoria:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMatricula:
+            targetEntity: Matriculas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_matricula:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodoActual:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_actual:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idLgac:
+            targetEntity: Lgac
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_lgac:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTutor:
+            targetEntity: Tutores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tutor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

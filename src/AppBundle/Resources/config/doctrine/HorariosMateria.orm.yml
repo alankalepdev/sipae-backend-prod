@@ -1,0 +1,98 @@
+AppBundle\Entity\HorariosMateria:
+    type: entity
+    table: horarios_materia
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        lunesInicio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: lunes_inicio
+        lunesFin:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: lunes_fin
+        martesInicio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: martes_inicio
+        martesFin:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: martes_fin
+        miercolesInicio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: miercoles_inicio
+        miercolesFin:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: miercoles_fin
+        juevesInicio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: jueves_inicio
+        juevesFin:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: jueves_fin
+        viernesInicio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: viernes_inicio
+        viernesFin:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: viernes_fin
+        sabadoInicio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: sabado_inicio
+        sabadoFin:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: sabado_fin
+    lifecycleCallbacks: {  }

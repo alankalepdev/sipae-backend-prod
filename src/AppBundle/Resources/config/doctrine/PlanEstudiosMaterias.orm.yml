@@ -1,0 +1,48 @@
+AppBundle\Entity\PlanEstudiosMaterias:
+    type: entity
+    table: plan_estudios_materias
+    indexes:
+        IDX_CF7BADB4B36DFBF4:
+            columns:
+                - id_materia
+        IDX_CF7BADB4E94EBA62:
+            columns:
+                - id_plan_estudios
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        numeroPeriodo:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: numero_periodo
+    manyToOne:
+        idMateria:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPlanEstudios:
+            targetEntity: PlanEstudios
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: materias
+            joinColumns:
+                id_plan_estudios:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

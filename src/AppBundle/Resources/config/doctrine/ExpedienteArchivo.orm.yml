@@ -1,0 +1,41 @@
+AppBundle\Entity\ExpedienteArchivo:
+    type: entity
+    table: expediente_archivo
+    indexes:
+        IDX_E744C83B9EB5BFC8:
+            columns:
+                - id_expediente
+        IDX_E744C83B9EB5BFC9:
+            columns:
+                - id_archivo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idExpediente:
+            targetEntity: Expediente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_expediente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,41 @@
+AppBundle\Entity\PromocionDocumentos:
+    type: entity
+    table: promocion_documentos
+    indexes:
+        IDX_847592C78CE6AED0:
+            columns:
+                - id_promocion
+        IDX_847592C769B92C8F:
+            columns:
+                - id_tipo_documento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

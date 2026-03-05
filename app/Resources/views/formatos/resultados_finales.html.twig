@@ -1,0 +1,38 @@
+<body style="color: #218BC3;">
+<p style="text-align: center;font-size: 13px;">
+    En apego a los t&eacute;rminos aprobados por el Consejo Acad&eacute;mico para el proceso
+    de selecci&oacute;n de la Convocatoria
+    {% if convocatoria is not null %}
+        {{ convocatoria.getAnioPublicacion() }}
+    {% endif %}
+    se hace p&uacute;blica la lista de aspirantes
+    que han sido aceptados para ingresar a la(el)
+</p>
+<p style="text-align: center;font-size: 13px;">
+    <span style="font-size: 14px;font-style: italic;font-weight: bold;">
+        {{ promocion.idProgramaDocente.getDescripcion() }},
+    </span><br>
+    {{ promocion.getConsecutivo() }}&ordf; Promoci&oacute;n (
+    {{ promocion.idPeriodoEscolarInicio.getAnio() }}-
+    {{ promocion.idPeriodoEscolarFin.getAnio() }})
+</p>
+<table>
+    {% for estudiante in estudiantes %}
+        {% if loop.index is divisible by(2) %}
+            <tr>
+                <td width="25%"><div></div></td>
+                <td style="background-color: #ddddff" width="5%">{{ loop.index }}<div></div></td>
+                <td style="background-color: #ddddff" width="45%">{{ estudiante.idDatosPersonales.getNombreCompleto() }}<div></div></td>
+                <td width="25%"><div></div></td>
+            </tr>
+        {% else %}
+            <tr>
+                <td width="25%"> <div></div></td>
+                <td width="5%">{{ loop.index }} <div></div></td>
+                <td width="45%">{{ estudiante.idDatosPersonales.getNombreCompleto() }} <div></div></td>
+                <td width="25%"> <div></div></td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+</table>
+</body>

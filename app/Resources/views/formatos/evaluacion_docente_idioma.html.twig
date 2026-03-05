@@ -1,0 +1,76 @@
+<style>
+.tabla td,tr {border:black 1px solid;}
+.celda{border-bottom-style:  solid black; font-weight: bold;}
+.talbe{margin-bottom: 10px;}
+.seccion-1{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: bolder   ; }
+.seccion-2{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-3{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-4{ font-size: 20px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-5{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: none     ; }
+.seccion-6{ font-size: 14px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-7{ font-size: 14px; font-family: Century Gothic    ; font-style : italic   ; }
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.firmas img {height: 50px; width: 150px;}
+p{font-size: 8px;  font-family: arial,sans-serif ; text-align: justify;}
+</style>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <td align="left" colspan="1">
+            <img src="{{ asset('img/formatos/logo.png') }}" width="140px">
+            </td>
+            <td align="right" colspan="3">
+            <span class="seccion-1"></span>
+            <br>
+            <span class="seccion-2"></span> 
+            <br>
+            <span class="seccion-3"></span>
+            </td>
+        </tr>
+        <tr class="seccion-2">
+            <td align="center" colspan="4">
+            
+            <span class="seccion-4">Resultados de la evaluación aplicada a</span>
+
+            </td> 
+        </tr>
+        <br>
+        <!--<tr class="seccion-3">
+            <td align="center" colspan="4">
+                <span  class="seccion-5">
+                     
+                </span>
+            </td> 
+        </tr>-->
+        <tr class="seccion-3">
+            <td align="center" colspan="4">
+                <span class="seccion-5">
+                {{profesor}}
+                </span>
+            </td> 
+        </tr>
+        <tr class="seccion-4">
+            <td align="center" colspan="4">
+                <span class="seccion-6">
+                {% if grupoIdioma.idIdioma is not null %}
+                    {{ grupoIdioma.idIdioma.getDescripcion()|upper }}
+                 {% endif %}
+                 {% if grupoIdioma.idNivel is not null %}
+                    {{ grupoIdioma.idNivel.getValor()|upper }}
+                 {% endif %}      
+                </span>
+            </td> 
+        </tr>
+        <!--<tr class="seccion-5">
+            <td align="center" colspan="4">
+                <span class="seccion-6">
+                    
+                </span>
+            </td>
+            
+        </tr>-->
+    </tbody>
+</table>
+

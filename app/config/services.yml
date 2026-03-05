@@ -1,0 +1,49 @@
+# Learn more about services, parameters and containers at
+# http://symfony.com/doc/current/book/service_container.html
+parameters:
+    app.util.inflector.class: AppBundle\Util\Inflector\NoPluralize
+    app.entidades.handler.class: AppBundle\Handler\EntidadesHandler
+    app.correo.handler.class: AppBundle\Handler\CorreoHandler
+    app.files.handler.class: AppBundle\Handler\ArchivosHandler
+    app.firmas.handler.class: AppBundle\Handler\FirmasHandler
+
+
+services:
+    datetime_normalizer:
+        class: AppBundle\Util\DateTimeNormalizer
+        tags:
+            - { name: serializer.normalizer }
+    app.util.inflector:
+        class: AppBundle\Util\Inflector\NoPluralize
+    app.entity.handler:
+        class: AppBundle\Handler\EntidadesHandler
+        arguments: ['@doctrine.orm.entity_manager', '@service_container', '']
+    app.correo.handler:
+        class: AppBundle\Handler\CorreoHandler
+        arguments: ['@doctrine.orm.entity_manager' , '@swiftmailer.mailer', '@service_container']
+    app.entityfile.handler:
+        class: %app.files.handler.class%
+        arguments: ['@doctrine.orm.entity_manager', '@kernel']
+    app.entityfirmas.handler:
+        class: %app.firmas.handler.class%
+        arguments: ['@doctrine.orm.entity_manager']
+    app.ldap:
+        class: Symfony\Component\Ldap\LdapClient
+        arguments: ['192.168.192.1']
+    app.event.jwt_created_listener:
+        class: AppBundle\EventListener\JWTCreatedListener
+        arguments: ['@doctrine.orm.entity_manager']
+        tags:
+            - { name: kernel.event_listener, event: lexik_jwt_authentication.on_jwt_created, method: onJWTCreated }
+    security.authentication.provider.ldap_bind:
+        class: Symfony\Component\Security\Core\Authentication\Provider\LdapBindAuthenticationProvider
+        public: false
+        arguments: ['', '', '', '', '', '%security.authentication.hide_user_not_found%', '@doctrine.orm.entity_manager']
+#    service_name:
+#        class: AppBundle\Directory\ClassName
+#        arguments: ["@another_service_name", "plain_value", "%parameter_name%"]
+    app.event.loggable.listener:
+        class: AppBundle\EventListener\CreatedListener
+        arguments: ['@service_container']
+        tags:
+            - { name: doctrine.event_listener, event: postPersist, method: postPersist }

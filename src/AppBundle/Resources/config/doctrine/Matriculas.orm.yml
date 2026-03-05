@@ -1,0 +1,60 @@
+AppBundle\Entity\Matriculas:
+    type: entity
+    table: matriculas
+    indexes:
+        IDX_86C967BCD9B9C7D:
+            columns:
+                - id_programa_docente
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        anio:
+            type: string
+            nullable: false
+            length: 2
+            options:
+                fixed: false
+        consecutivo:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        extranjero:
+            type: boolean
+            nullable: false
+        matriculaCompleta:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+    manyToOne:
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+                    targetEntity: Promociones
+                    cascade: {  }
+                    fetch: LAZY
+                    mappedBy: null
+                    inversedBy: null
+                    joinColumns:
+                        id_promocion:
+                            referencedColumnName: id
+                    orphanRemoval: false
+    lifecycleCallbacks: {  }

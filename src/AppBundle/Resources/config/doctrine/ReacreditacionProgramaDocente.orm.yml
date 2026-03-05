@@ -1,0 +1,57 @@
+AppBundle\Entity\ReacreditacionProgramaDocente:
+    type: entity
+    table: reacreditacion_programa_docente
+    indexes:
+        IDX_981FE39ED9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_981FE39E5AFB4680:
+            columns:
+                - id_nivel_reacreditacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fecha:
+            type: datetime
+            nullable: false
+        anios:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        comentario:
+            type: string
+            nullable: true
+            length: 255
+            options:
+                fixed: false
+    manyToOne:
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idNivelReacreditacion:
+            targetEntity: CatReacreditacion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_nivel_reacreditacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

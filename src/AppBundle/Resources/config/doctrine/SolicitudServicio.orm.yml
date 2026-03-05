@@ -1,0 +1,175 @@
+AppBundle\Entity\SolicitudServicio:
+    type: entity
+    table: solicitud_servicio
+    indexes:
+        IDX_511DD7EF9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_511DD7EFF57D32FD:
+            columns:
+                - id_pais
+        IDX_511DD7EF29C56C91:
+            columns:
+                - id_entidad_federativa
+        IDX_511DD7EF50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_511DD7EF7EAD49C7:
+            columns:
+                - id_municipio
+        IDX_511DD7EF7EAD49I5:
+            columns:
+                - id_sector
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        institucion:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        calleNumero:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+            column: calle_numero
+        colonia:
+            type: string
+            nullable: true
+            length: 2000
+            options:
+                fixed: false
+        codigoPostal:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: codigo_postal
+        telefono:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        responsable:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        cargo:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        beca:
+            type: boolean
+            nullable: false
+        fechaInicio:
+            type: datetime
+            nullable: false
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: false
+            column: fecha_fin
+        fechaSolicitud:
+            type: datetime
+            nullable: true
+            column: fecha_solicitud
+        horario:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        dias:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        numeroHoras:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+            column: numero_horas
+        ultimaActualizacion:
+            type: datetime
+            nullable: true
+            column: ultima_actualizacion
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEntidadFederativa:
+            targetEntity: CatEntidadFederativa
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_entidad_federativa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMunicipio:
+            targetEntity: CatMunicipio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_municipio:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSector:
+            targetEntity: CatSector
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sector:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,397 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px" colspan="2">
+            <img src="{{ asset('img/formatos/logo.png') }}" width="180px">
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Arial Black;text-align:right;font-size:14px;font-weight:bold;min-width:50px;">
+            <br>
+            <br>
+            <br>
+            <br>
+            <nobr>Acta No. {{movilidadCurricular.idEstudianteMateriaImpartida.idMateriaImpartida.idActaCalificacion.getConsecutivo()}}</nobr>
+        </td>
+    </tr>
+    <tr style="height:30px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:right;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="3">
+            {% if movilidadCurricular.idEstudiante is not null %}
+                {% if movilidadCurricular.idEstudiante.idPromocion is not null and
+                movilidadCurricular.idEstudiante.idPromocion.idProgramaDocente is not null%}
+                    <nobr>{{ movilidadCurricular.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()}}</nobr>                {% endif %}
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:right;font-size:9px;font-weight:bold;min-width:50px"
+            colspan="3">
+            {% if movilidadCurricular.idEstudiante is not null %}
+                {% if movilidadCurricular.idEstudiante.idPromocion is not null %}
+                    <nobr>{{movilidadCurricular.idEstudiante.idPromocion.getConsecutivo()}}a. Promoción</nobr>
+                {% endif %}
+            {% endif %}
+        </td>
+    </tr>
+    {# <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>#}
+    <tr style="height:22px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:right;font-size:12px;font-weight:bold;min-width:50px">
+            <nobr></nobr>
+        </td>
+    </tr>
+    <tr style="height:35px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr>Acta de calificaciones finales (*)</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:24px;">
+        <td style="font-family:Arial;text-align:center;font-size:14px;min-width:50px" colspan="4">
+            <nobr>{{ semestre }} semestre (Generación
+                {% if movilidadCurricular.idEstudiante is not null %}
+                    {% if movilidadCurricular.idEstudiante.idPromocion is not null%}
+                        {{ movilidadCurricular.idEstudiante.idPromocion.idPeriodoEscolarInicio.getAnio() }}-
+                        {{ movilidadCurricular.idEstudiante.idPromocion.idPeriodoEscolarFin.getAnio() }})
+                    {% endif %}
+                {% endif %}
+            </nobr>
+        </td>
+    </tr>
+    <tr style="height:24px;">
+        <td style="font-family:Arial;text-align:center;font-size:14px;min-width:50px" colspan="4">
+            <nobr>Del
+                {% if materiaImpartida is not null %}
+                {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('d') }} de
+                {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('F')|replace({
+                    'January'  : 'enero',
+                    'February'  : 'febrero',
+                    'March'  : 'marzo',
+                    'April'  : 'abril',
+                    'May'  : 'mayo',
+                    'June'  : 'junio',
+                    'July'  : 'julio',
+                    'August'  : 'agosto',
+                    'September'  : 'septiembre',
+                    'October'  : 'octubre',
+                    'November'  : 'noviembre',
+                    'December'  : 'diciembre'
+                }) }} al
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('d') }} de
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('F')|replace({
+                    'January'  : 'enero',
+                    'February'  : 'febrero',
+                    'March'  : 'marzo',
+                    'April'  : 'abril',
+                    'May'  : 'mayo',
+                    'June'  : 'junio',
+                    'July'  : 'julio',
+                    'August'  : 'agosto',
+                    'September'  : 'septiembre',
+                    'October'  : 'octubre',
+                    'November'  : 'noviembre',
+                    'December'  : 'diciembre'
+                }) }} de
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('Y') }}
+            {% endif %}
+            </nobr>
+        </td>
+    </tr>
+    {# <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>#}
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr></nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px;text-transform: uppercase;"
+            colspan="4">
+            <nobr>
+                {% if materiaImpartida.idCursoOptativo is not null %}
+                    {{ materiaImpartida.idMateria.getDescripcion()|upper }}
+                    <br><span style="font-weight: normal;font-style: italic;">({{ materiaImpartida.idCursoOptativo.getDescripcion()|upper }})</span>
+                {% elseif materiaImpartida.idMateria is not null %}
+                    {{ materiaImpartida.idMateria.getDescripcion()|upper }}
+                {% endif %}
+            </nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr>
+                {% if materiaImpartida.idCursoOptativo is not null %}
+                    {{ materiaImpartida.idCursoOptativo.getClave() }}
+                {% elseif materiaImpartida.idMateria is not null %}
+                    {{ materiaImpartida.idMateria.getClave() }}
+                {% endif %}
+            </nobr>
+        </td>
+    </tr>
+    <tr style="height:20px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>
+
+<table border="1">
+    <tr>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:50px">
+            <nobr>No.</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:200px">
+            <nobr>Nombre del Alumno</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:95px">
+            <nobr>Calificaci&oacute;n numérica</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;background-color:#C0C0C0;font-weight:bold;width:95px">
+            <nobr>Calificaci&oacute;n con letra</nobr>
+        </td>
+    </tr>
+    <tr>
+        <td style="min-width:50px">1</td>
+        <td style="min-width:50px">{{movilidadCurricular.idEstudiante.idDatosPersonales.getNombreCompleto()}}</td>
+        <td style="min-width:50px">
+            {% if movilidadCurricular.idEstudianteMateriaImpartida.getCalificacionRevision() is not null
+                and movilidadCurricular.idEstudianteMateriaImpartida.getCalificacionRevision() != 0 %}
+                {{movilidadCurricular.idEstudianteMateriaImpartida.getCalificacionRevision()|number_format(0)}}
+            {% else %}
+                {{ movilidadCurricular.idEstudianteMateriaImpartida.getCalificacionOrdinaria() }}
+            {% endif %}
+        </td>
+        <td style="min-width:50px">{{ movilidadCurricular.idEstudianteMateriaImpartida.getCalificacionConLetra() }}</td>
+    </tr>
+</table>
+
+<table class="" cellspacing="0">
+    {# <tr style="height:0px;"> 
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>#}
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>
+<table>
+    <tr style="height:18px;">
+            <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;" colspan="2" height="30px">
+                {# {% if firmaCoordinador is not null %}
+                    {{ firmaCoordinador.idFirmaSimple.getFirma() }}<br>
+                    {{ firmaCoordinador.idFirmaSimple.idUsuario.getNombreCompleto() }}<br>
+                    {% spaceless %}
+                        <span style="font-weight: normal;font-size: 8px;">
+                            {{ firmaCoordinador.getFecha()|date('d/m/Y') }}
+                            &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaCoordinador.getHora()|date('H:i') }}
+                            &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaCoordinador.getIp() }}
+                            &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaCoordinador.idFirmaSimple.idUsuario.getUsername() }}
+                        </span>
+                    {% endspaceless %}
+                {% endif %} #}
+            </td>
+    </tr>
+    <tr style="height:10px; width:100px">
+            <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:10px;text-align: center;"
+                colspan="2">
+                {% if coordinador is not null %}
+                    {{ coordinador.getNombreCompleto() }}
+                {% endif %}
+            </td>
+     </tr>
+     <tr style="height:22px;">
+            
+            <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+                <nobr> Coordinador(a) de {{ coordinador.idProgramaDocente.getDescripcion() }}</nobr>
+            </td>
+     </tr>
+     <tr style="height:22px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>
+<table>
+    <tr style="height:18px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;" colspan="2" height="50px">
+            {# {% if firmaDirector is not null %}
+                {{ firmaDirector.idFirmaSimple.getFirma() }}<br>
+                {{ firmaDirector.idFirmaSimple.idUsuario.getNombreCompleto() }}<br>
+                {% spaceless %}
+                    <span style="font-weight: normal;font-size: 8px;">
+                        {{ firmaDirector.getFecha()|date('d/m/Y') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaDirector.getHora()|date('H:i') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaDirector.getIp() }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaDirector.idFirmaSimple.idUsuario.getUsername() }}
+                    </span>
+                {% endspaceless %}
+            {% endif %} #}
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;" colspan="2" height="50px">
+            {# {% if firmaSecretaria is not null %}
+                {{ firmaSecretaria.idFirmaSimple.getFirma() }}<br>
+                {{ firmaSecretaria.idFirmaSimple.idUsuario.getNombreCompleto() }}<br>
+                {% spaceless %}
+                    <span style="font-weight: normal;font-size: 8px;">
+                        {{ firmaSecretaria.getFecha()|date('d/m/Y') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaSecretaria.getHora()|date('H:i') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaSecretaria.getIp() }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaSecretaria.idFirmaSimple.idUsuario.getUsername() }}
+                    </span>
+                {% endspaceless %}
+            {% endif %} #}
+        </td>
+    </tr>
+    <tr style="height:19px;">
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if director is not null %}
+                {{ director.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if secretaria is not null %}
+                {{ secretaria.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Director(a) de División de Estudios Superiores</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Secretario(a) Académico(a)</nobr>
+        </td>
+    </tr>
+</table>
+
+<p style="font-size: 10px;">NOTA: Las calificaciones se registran con base en la escala autorizada, de 0 a 100 y la calificación mínima aprobatoria es de 70.<br>Esta acta no es válida si presenta borraduras o enmendaduras.
+</p>
+<br><br><br><br>
+<p style="font-size: 8px;">
+    (*) Se adjunta a la presente constancia individual de calificaciones expedida por el (la) {%if infoComplementaria is not null%} {{infoComplementaria.getAbreviadoInstitucion()}} {% endif %}, institución donde se cursó la asignatura.
+</p>

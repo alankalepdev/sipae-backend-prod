@@ -1,0 +1,196 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Solicitud de títulos y grados</nobr>
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;académicos</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:45px">
+            <nobr>No.</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Nombre del graduado(a)</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Fecha de examen grado</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Grado de:</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Fecha de expedición</nobr>
+        </td>
+    </tr>
+    {% for registroTitulo in registrosTitulos %}
+        {%if registroTitulo.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() !=  1 %}
+            <tr>
+                <td style="font-size:9px; min-width:50px">{{loop.index}}</td>
+                <td style="font-size:10px; min-width:50px">
+                    {%if registroTitulo.idEstudiante is not null %}
+                        {{registroTitulo.idEstudiante.idDatosPersonales.getNombreCompleto()}}
+                    {%endif %}
+                </td>
+                <td style="font-size:9px; min-width:50px">{{registroTitulo.getFechaExamen|date("d/m/Y")}} </td>
+                {%if registroTitulo.idEstudiante.idDatosPersonales.idSexo.getValor() == "Femenino"  %}
+                    <td style="font-size:9px; min-width:50px">{{registroTitulo.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Maestría': "Maestra", 'Doctorado': "Doctora"})}}</td>
+                {% else %}
+                    <td style="font-size:9px; min-width:50px">{{registroTitulo.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Maestría': "Maestro", 'Doctorado': "Doctor"})}}</td>
+                {% endif %}
+                <td style="font-size:9px; min-width:50px">
+                    {%if registroTitulo.getFechaExpedicion is not null %}
+                        {{registroTitulo.getFechaExpedicion|date("d/m/Y")}}
+                    {%endif %}
+                </td>
+            </tr>
+        {%endif %}
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+
+</table>
+
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:45px">
+            <nobr>No.</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Nombre del graduado(a)</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Fecha de examen profesional</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Titulo de:</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:120px">
+            <nobr>Fecha de expedición</nobr>
+        </td>
+    </tr>
+    {% for registroTitulo in registrosTitulos %}
+        {%if registroTitulo.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() ==  1 %}
+            <tr>
+                <td style="font-size:9px; min-width:50px">{{loop.index}}</td>
+                <td style="font-size:10px; min-width:50px">
+                    {%if registroTitulo.idEstudiante is not null %}
+                        {{registroTitulo.idEstudiante.idDatosPersonales.getNombreCompleto()}}
+                    {%endif %}
+                </td>
+                <td style="font-size:9px; min-width:50px">{{registroTitulo.getFechaExamen|date("d/m/Y")}} </td>
+                {%if registroTitulo.idEstudiante.idDatosPersonales.idSexo.getValor() == "Femenino"  %}
+                    <td style="font-size:9px; min-width:50px">{{registroTitulo.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Licenciatura': "Licenciada"})}}</td>
+                {% else %}
+                    <td style="font-size:9px; min-width:50px">{{registroTitulo.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Licenciatura': "Licenciado"})}}</td>
+                {% endif %}
+                <td style="font-size:9px; min-width:50px">
+                    {%if registroTitulo.getFechaExpedicion is not null %}
+                        {{registroTitulo.getFechaExpedicion|date("d/m/Y")}}
+                    {%endif %}
+                </td>
+            </tr>
+        {%endif %}
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

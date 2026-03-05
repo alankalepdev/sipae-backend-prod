@@ -1,0 +1,70 @@
+AppBundle\Entity\Lgac:
+    type: entity
+    table: LGAC
+    indexes:
+        IDX_83E4CDB250BDD1F3:
+            columns:
+                - id_estatus
+        IDX_83E4CDB2D9B9C7D:
+            columns:
+                - id_programa_docente
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        denominacion:
+            type: string
+            nullable: false
+            length: 250
+            options:
+                fixed: false
+        fechaInicio:
+            type: datetime
+            nullable: false
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: false
+            column: fecha_fin
+        tematica:
+            type: text
+            nullable: true
+            length: -1
+            options:
+                fixed: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    oneToMany:
+        profesor:
+            targetEntity: IntegrantesLgac
+            mappedBy: idLgac
+    lifecycleCallbacks: {  }

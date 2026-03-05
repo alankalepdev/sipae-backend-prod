@@ -1,0 +1,54 @@
+AppBundle\Entity\RespuestasEvaluacionesDocentes:
+    type: entity
+    table: respuestas_evaluaciones_docentes
+    indexes:
+        IDX_9CDDE4CA7B674A84:
+            columns:
+                - id_evaluacion
+        IDX_9CDDE4CA665C615:
+            columns:
+                - id_pregunta_evaluacion
+        IDX_9CDDE4CA49666909:
+            columns:
+                - id_respuesta_evaluacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idEvaluacion:
+            targetEntity: EvaluacionesDocentes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_evaluacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPreguntaEvaluacion:
+            targetEntity: CatPreguntasEvaluacionDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pregunta_evaluacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idRespuestaEvaluacion:
+            targetEntity: CatRespuestasEvaluacionDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_respuesta_evaluacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

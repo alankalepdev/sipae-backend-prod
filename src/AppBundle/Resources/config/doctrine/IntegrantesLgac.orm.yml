@@ -1,0 +1,41 @@
+AppBundle\Entity\IntegrantesLgac:
+    type: entity
+    table: integrantes_LGAC
+    indexes:
+        IDX_731252B78C4D1B0:
+            columns:
+                - id_LGAC
+        IDX_731252B7BAFEA4C:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idLgac:
+            targetEntity: Lgac
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: profesor
+            joinColumns:
+                id_LGAC:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

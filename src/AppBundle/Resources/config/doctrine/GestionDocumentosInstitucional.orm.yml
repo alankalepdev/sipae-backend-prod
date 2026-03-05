@@ -1,0 +1,41 @@
+AppBundle\Entity\GestionDocumentosInstitucional:
+    type: entity
+    table: gestion_documentos_institucional
+    indexes:
+        IDX_87E52940B0DC2A65:
+            columns:
+                - id_gestion_institucional
+        IDX_87E529403216DA66:
+            columns:
+                - id_archivo_soporte
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idGestionInstitucional:
+            targetEntity: GestionInstitucional
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_gestion_institucional:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoSoporte:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_soporte:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

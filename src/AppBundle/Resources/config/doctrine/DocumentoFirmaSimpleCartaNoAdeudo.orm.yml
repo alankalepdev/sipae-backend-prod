@@ -1,0 +1,41 @@
+AppBundle\Entity\DocumentoFirmaSimpleCartaNoAdeudo:
+    type: entity
+    table: documento_firma_simple_carta_no_adeudo
+    indexes:
+        IDX_6BED9D13D9B9C8D:
+            columns:
+                - id_carta_no_adeudo
+        IDX_6BED9D91FB0D0172:
+            columns:
+                - id_documento_firma_simple
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idCartaNoAdeudo:
+            targetEntity: CartaNoAdeudo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_carta_no_adeudo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDocumentoFirmaSimple:
+            targetEntity: DocumentoFirmaSimple
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_documento_firma_simple:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,214 @@
+AppBundle\Entity\PlanEstudios:
+    type: entity
+    table: plan_estudios
+    indexes:
+        IDX_57666B07D9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_57666B0750BDD1F3:
+            columns:
+                - id_estatus
+        IDX_57666B07279C5EC9:
+            columns:
+                - id_archivo_certificado
+        IDX_57666B0754D5239:
+            columns:
+                - id_archivo_dictamen
+        IDX_57666B07F1A7CC34:
+            columns:
+                - id_archivo_estructura
+        IDX_57666B07756B4678:
+            columns:
+                - id_archivo_evaluacion
+        IDX_57666B076E8F962:
+            columns:
+                - id_archivo_mapa
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        clave:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        fechaAprobacion:
+            type: datetime
+            nullable: false
+            column: fecha_aprobacion
+        anioInicio:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: anio_inicio
+        anioFin:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: anio_fin
+        modalidad:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        duracionCiclo:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: duracion_ciclo
+        objectivos:
+             type: text
+             nullable: true
+             length: -1
+             options:
+                 fixed: false
+        perfilEgresado:
+             type: text
+             nullable: true
+             length: -1
+             options:
+                 fixed: false
+             column: perfil_egresado
+        horasDocente:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: horas_docente
+        horasIndependiente:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: horas_independiente
+        numeroAsignaturas:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: numero_asignaturas
+        sumaCreditos:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: suma_creditos
+        creditosTesis:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: creditos_tesis
+        totalCreditos:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: total_creditos
+        minimaAprobatoria:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+            column: minima_aprobatoria
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoCertificado:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_certificado:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoDictamen:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_dictamen:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoEstructura:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_estructura:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoEvaluacion:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_evaluacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoMapa:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_mapa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    oneToMany:
+        materias:
+            targetEntity: PlanEstudiosMaterias
+            mappedBy: idPlanEstudios
+
+    lifecycleCallbacks: {  }

@@ -1,0 +1,171 @@
+AppBundle\Entity\InteresadoMovilidadExterna:
+    type: entity
+    table: interesado_movilidad_externa
+    indexes:
+        IDX_C4BEC679F57D32FD:
+            columns:
+                - id_pais
+        IDX_C4BEC67950BDD1F3:
+            columns:
+                - id_estatus
+        IDX_C4BEC6799A1F9C0B:
+            columns:
+                - id_medio_difusion
+        IDX_C4BEC679D9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_C4BEC679C00CDAD5:
+            columns:
+                - id_archivo_carta
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        primerApellido:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: primer_apellido
+        segundoApellido:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: segundo_apellido
+        email:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        casa:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        celular:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        otroMedioDifucion:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: otro_medio_difucion
+        comentario:
+            type: string
+            nullable: true
+            length: 250
+            options:
+                fixed: false
+        institucionProcedencia:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: institucion_procedencia
+        periodoCursa:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: periodo_cursa
+        programaCursa:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: programa_cursa
+        contactoInstitucion:
+            type: string
+            nullable: true
+            length: 250
+            options:
+                fixed: false
+            column: contacto_institucion
+        comentariosCoordinador:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: comentarios_coordinador
+        fechaRegistro:
+            type: datetime
+            nullable: true
+            column: fecha_registro
+    manyToOne:
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMedioDifusion:
+            targetEntity: CatMediosDifusion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_medio_difusion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoCarta:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_carta:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

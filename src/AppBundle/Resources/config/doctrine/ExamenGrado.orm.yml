@@ -1,0 +1,142 @@
+AppBundle\Entity\ExamenGrado:
+    type: entity
+    table: examen_grado
+    indexes:
+        IDX_DD3BF40E8C51B4D8:
+            columns:
+                - id_dictamen
+        IDX_DD3BF40E6906181E:
+            columns:
+                - id_sala
+        IDX_DD3BF40E9EB5BF7A:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        dictamenTexto:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: dictamen_texto
+        fechaExamen:
+            type: datetime
+            nullable: true
+            column: fecha_examen
+        totalAsginatura:
+            type: boolean
+            nullable: true
+            column: total_asginatura
+        idioma1:
+            type: boolean
+            nullable: true
+            column: idioma_1
+        idioma2:
+            type: boolean
+            nullable: true
+            column: idioma_2
+        noAdeudos:
+            type: boolean
+            nullable: true
+            column: no_adeudos
+        votosAprobatorios:
+            type: boolean
+            nullable: true
+            column: votos_aprobatorios
+        aprobarExamen:
+            type: boolean
+            nullable: true
+            column: aprobar_examen
+        fotos:
+            type: boolean
+            nullable: true
+        totalAsginaturaC:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: total_asginatura_c
+        idioma1C:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: idioma_1_c
+        idioma2C:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: idioma_2_c
+        noAdeudosC:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: no_adeudos_c
+        votosAprobatoriosC:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: votos_aprobatorios_c
+        aprobarExamenC:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: aprobar_examen_c
+        fotosC:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: fotos_c
+    manyToOne:
+        idSala:
+            targetEntity: Salas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sala:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDictamen:
+            targetEntity: CatDictamen
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_dictamen:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,41 @@
+AppBundle\Entity\Seracion:
+    type: entity
+    table: seracion
+    indexes:
+        IDX_5A314B1AE6EED3A3:
+            columns:
+                - id_materia_padre
+        IDX_5A314B1AE4DEBD93:
+            columns:
+                - id_materia_hijo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idMateriaPadre:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia_padre:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateriaHijo:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia_hijo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

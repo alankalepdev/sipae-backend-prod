@@ -1,0 +1,73 @@
+AppBundle\Entity\DependientesEconomicos:
+    type: entity
+    table: dependientes_economicos
+    indexes:
+        IDX_DA658D36A7194A90:
+            columns:
+                - id_sexo
+        IDX_DA658D363B94B0C1:
+            columns:
+                - id_parentesco
+        IDX_DA658D369EB5BF7A:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombreCompleto:
+            type: string
+            nullable: false
+            length: 100
+            options:
+                fixed: false
+            column: nombre_completo
+        fechaNacimiento:
+            type: datetime
+            nullable: true
+            column: fecha_nacimiento
+        otroParentesco:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: otro_parentesco
+    manyToOne:
+        idSexo:
+            targetEntity: CatSexo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sexo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idParentesco:
+            targetEntity: CatParentesco
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_parentesco:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

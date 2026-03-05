@@ -1,0 +1,111 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Registro ante la Dirección General de Profesiones </nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Promoción</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Programa docente</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Trámite</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Descripción</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Fecha de registro</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Fecha de resolución de dictamen</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Notas</nobr>
+        </td>
+    </tr>
+    {% for gestionInstitucional in gestionInstitucionales %}
+        <tr>
+            <td style="font-size:10px; min-width:50px;">
+                {%if gestionInstitucional.idPromocion.idPeriodoEscolarInicio is not null and gestionInstitucional.idPromocion.idPeriodoEscolarFin is not null%}
+                    {{gestionInstitucional.idPromocion.getConsecutivo()}}°(
+                    {{gestionInstitucional.idPromocion.idPeriodoEscolarInicio.getAnio()}}-
+                    {{gestionInstitucional.idPromocion.idPeriodoEscolarFin.getAnio()}})
+                {%endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if gestionInstitucional.idProgramaDocente is not null %}
+                    {{gestionInstitucional.idProgramaDocente.getAbreviatura()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">{{gestionInstitucional.getTramite()}}</td>
+            <td style="font-size:9px; min-width:50px">{{gestionInstitucional.getDescripcion()}} </td>
+            <td style="font-size:9px; min-width:50px">{{gestionInstitucional.getFechaRegistro|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">{{gestionInstitucional.getFechaResolucionDictamen|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">{{gestionInstitucional.getVigencia()}}</td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

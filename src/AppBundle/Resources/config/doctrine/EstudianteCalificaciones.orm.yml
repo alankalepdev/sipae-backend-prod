@@ -1,0 +1,84 @@
+AppBundle\Entity\EstudianteCalificaciones:
+    type: entity
+    table: estudiante_calificaciones
+    indexes:
+        IDX_1F32973C9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_1F32973CC85EC40F:
+            columns:
+                - id_tipo_calificacion
+        IDX_1F32973CB36DFBF4:
+            columns:
+                - id_materia
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        cumplioAsistencia:
+            type: boolean
+            nullable: false
+            column: cumplio_asistencia
+        calificacion:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        comentarios:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        idUsuario:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: id_usuario
+        fechaCaptura:
+            type: datetime
+            nullable: false
+            column: fecha_captura
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoCalificacion:
+            targetEntity: CatTipoCalificacion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_calificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateria:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

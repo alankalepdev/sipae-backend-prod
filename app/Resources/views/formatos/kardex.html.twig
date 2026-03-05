@@ -1,0 +1,255 @@
+<style type="text/css">
+table {border-collapse: separate;border-spacing:  3px;}
+.tabla td,tr {border:gray 1px solid;}
+.celda{border-bottom-style:  solid gray; width: 100px; font-weight: bold;}
+.titulo th{font-size: 6px;font-weight: bold;background-color: #f2f2f2;text-align: center; border:gray solid 2px;}
+.celda{border-bottom-style:  solid gray; width: 100px; font-weight: bold;}
+</style>
+
+<table>
+    <tr>
+        <td><img src="{{ asset('img/formatos/logo.png') }}" width="140px"></td>
+        <td style="font-size: 10px;font-weight: bold;"></td>
+        <td></td>
+    </tr>
+</table>
+<table>
+    <tr>
+        <td style="font-size: 10px;font-weight: bold;"></td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;">KARDEX</td>
+        <td style="font-size: 10px;font-weight: bold;"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;" colspan="3">{% spaceless %}
+            {% if estudiante.idPromocion is not null and estudiante.idPromocion.idProgramaDocente is not null %}
+                {{ estudiante.idPromocion.idProgramaDocente.getDescripcion() }}
+            {% endif %}
+        {% endspaceless %}</td>
+    </tr>
+</table><br><br>
+<table>
+    <tr>
+        <td style="font-size: 10px;font-weight: bold;"></td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;">DATOS DEL ESTUDIANTE</td>
+        <td style="font-size: 10px;text-align: center; font-weight: bold;">
+        {% spaceless %}Matr&iacute;cula:
+            {% if estudiante.idMatricula is not null %}
+                {{ estudiante.idMatricula.getMatriculaCompleta() }}
+            {% endif %}
+        {% endspaceless %}</td>
+    </tr>
+</table>
+<table>
+    <tr>
+        <td style="font-size: 9px;" width="15%"></td>
+        <td style="font-size: 9px;text-align: center; font-weight: bold;" width="20%">
+        {{ estudiante.idDatosPersonales.getPrimerApellido() }}
+        </td>
+        <td style="font-size: 9px;" width="5%"></td>
+        <td style="font-size: 9px;text-align: center; font-weight: bold;" width="20%">
+        {{ estudiante.idDatosPersonales.getSegundoApellido() }}
+        </td>
+        <td style="font-size: 9px;" width="5%"></td>
+        <td style="font-size: 9px;text-align: center; font-weight: bold;" width="20%">
+        {{ estudiante.idDatosPersonales.getNombre() }}
+        </td>
+        <td style="font-size: 9px;" width="15%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;" width="15%"></td>
+        <td style="font-size: 9px;text-align: center;border-top-width: 1px;" width="20%">Primer Apellido</td>
+        <td style="font-size: 9px;" width="5%"></td>
+        <td style="font-size: 9px;text-align: center;border-top-width: 1px;" width="20%">Segundo Apellido</td>
+        <td style="font-size: 9px;" width="5%"></td>
+        <td style="font-size: 9px;text-align: center;border-top-width: 1px;" width="20%">Nombre(s)</td>
+        <td style="font-size: 9px;" width="15%"></td>
+    </tr>
+</table><br><br>
+<table>
+    <tr>
+        <td style="font-size: 9px;text-align: center;" width="17%"></td>
+        <td style="font-size: 9px;text-align: right;" width="11%">Promoci&oacute;n:</td>
+        <td align="center"  style="font-size: 9px;text-align: center;" width="17%">{% spaceless %}
+            <div class="celda">{% if estudiante.idPromocion is not null %}
+                    {{ estudiante.idPromocion.getConsecutivo() }}&deg;
+                    ({% if estudiante.idPromocion.idPeriodoEscolarInicio is not null %}
+                        {{- estudiante.idPromocion.idPeriodoEscolarInicio.anio }} -
+                    {% endif %}
+                    {% if estudiante.idPromocion.idPeriodoEscolarFin is not null %}
+                        {{- estudiante.idPromocion.idPeriodoEscolarFin.anio }})
+                    {% endif %}</div>
+                {% endif %}
+        {% endspaceless %}</td>
+        <td style="font-size: 9px;text-align: right;" width="11%">Plan:</td>
+        <td  align="center" style="font-size: 9px;text-align: center;" width="17%">{% spaceless %}
+            <div class="celda">{% if estudiante.idPromocion is not null%}
+                {% if estudiante.idPromocion.idProgramaDocente is not null %}
+                    {{ estudiante.idPromocion.idProgramaDocente.getAbreviatura() }}-
+                {% endif %}
+                {% if estudiante.idPromocion.idPlanEstudios is not null %}
+                    {{ estudiante.idPromocion.idPlanEstudios.getAnioInicio() }}
+                {% endif %}
+            {% endif %}</div>
+        {% endspaceless %}</td>
+        <td style="font-size: 9px;text-align: right;" width="11%">Estatus:</td>
+        <td align="center"  style="font-size: 9px;text-align: center;" width="17%">{% spaceless %}
+            <div class="celda">{% if estudiante.idEstatus is not null %}
+                {{ estudiante.idEstatus.getValor() }}
+            {% endif %}</div>
+        {% endspaceless %}</td>
+    </tr> 
+</table>
+
+<div>&nbsp;</div>
+
+<table cellspacing=0 class="tabla" style="border:gray solid 2px;">
+    <thead>
+        <tr align="center" class="titulo" >
+            <th width="10%"><div style="height: 50px;"><br></div> SEMESTRE        <div></div></th>
+            <th width="10%"><div style="height: 50px;"><br></div> PER&Iacute;ODO  <div></div></th>
+            <th width="10%"><div style="height: 50px;"><br></div> CLAVE           <div></div></th>
+            {% if not tieneCalRevision %}
+            <th width="48%"><div style="height: 50px;"><br></div> ASIGNATURA      <div></div></th>
+            {% else %}
+            <th width="36%"><div style="height: 50px;"><br></div> ASIGNATURA      <div></div></th>
+            {% endif %}
+            <th width="12%"><div style="height: 50px;"></div> CALIFICACI&Oacute;N PER&Iacute;ODO ORDINARIO <div></div></th>
+            {% if tieneCalRevision %}
+            <th width="12%"><div style="height: 50px;"></div> CALIFICACI&Oacute;N REVISI&Oacute;N RECUPERACI&Oacute;N <div></div></th>
+            {% endif %}
+            <th width="10%"><div style="height: 50px;"><br></div> CR&Eacute;DITOS <div></div></th>
+            
+            
+        </tr>
+    </thead>
+    <tbody>{% spaceless %}
+    {% for periodo in materiasPeriodos %}
+        {% for materia in periodo %}
+            {% if materia.idMateriaImpartida is not null %}
+                <tr>
+                    {% if loop.index == 1 %}
+                        <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                        border-right-width: 0.5px;border-left-width: 0.5px;" width="10%" rowspan="{{ periodo|length }}">
+                            {% for espacioV in 1..(((periodo|length)/2)|number_format(0)) %}
+                                <br>
+                                <br>
+                                <br>
+                            {% endfor %}
+                            {{- materia.idMateriaImpartida.getNumeroPeriodo() }}
+                        </td>
+                    {% endif %}
+                    <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                    border-right-width: 0.5px;border-left-width: 0.5px;" width="10%" height="15px;"><br><br>
+                        {% if materia.idMateriaImpartida.idPeriodoEscolar is not null %}
+                            {{ materia.idMateriaImpartida.idPeriodoEscolar.getAnio() }}-
+                            {{- materia.idMateriaImpartida.idPeriodoEscolar.getPeriodo() }}
+                        {% endif %}
+                    <br></td>
+                    <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                    border-right-width: 0.5px;border-left-width: 0.5px;" width="10%" height="15px;"><br><br>
+                        {% if materia.idMateriaImpartida.idCursoOptativo is not null
+                            and materia.interprograma == false %}
+                            {{ materia.idMateriaImpartida.idMateria.getClave() }}
+                        {% elseif materia.idMateriaImpartida.idMateria is not null 
+                            and materia.interprograma == false %}
+                            {{ materia.idMateriaImpartida.idMateria.getClave() }}
+                        {% endif %}
+
+                        {% if materia.idMateriaInterprograma is not null %}
+                            {% if materia.idMateriaInterprograma.idMateria is not null %}
+                                {{ materia.idMateriaInterprograma.idMateria.getClave() }}<br>
+                            {% endif %}
+                        {% endif %}
+                    <br></td>
+                    <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                    border-right-width: 0.5px;border-left-width: 0.5px;" {% if tieneCalRevision %} width="36%" {% else %} width="48%" {% endif %}><br><br>
+                        {% if materia.idMateriaImpartida.idCursoOptativo is not null
+                            and materia.interprograma == false %}
+
+                            {% if materia.idMateriaImpartida.idMateria is not null
+                                and materia.interprograma == false %}
+                                {{ materia.idMateriaImpartida.idMateria.getDescripcion() }}<br>
+                            {% endif %}
+
+                            <span style="font-style: italic;color: dimgray;">{{ materia.idMateriaImpartida.idCursoOptativo.getDescripcion() }}</span>
+                        {% elseif materia.idMateriaImpartida.idMateria is not null
+                            and materia.interprograma == false %}
+                            {{ materia.idMateriaImpartida.idMateria.getDescripcion() }}
+                        {% endif %}
+
+                        {% if materia.idMateriaInterprograma is not null %}
+                            {% if materia.idMateriaInterprograma.idMateria is not null %}
+                                {{ materia.idMateriaInterprograma.idMateria.getDescripcion() }}<br>
+                            {% endif %}
+                        {% endif %}
+                    <br></td>
+                    <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                    border-right-width: 0.5px;border-left-width: 0.5px;" width="12%"><br><br>
+                        {% if materia.getCalificacionOrdinaria() < 70 %}
+                            <span style="color: red;">{{ materia.getCalificacionOrdinaria() }}</span>
+                        {% else %}
+                            <span>{{ materia.getCalificacionOrdinaria() }}</span>
+                        {% endif %}
+                    <br></td>
+                    {% if materia.getCalificacionRevision() is not null%}
+                    <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                    border-right-width: 0.5px;border-left-width: 0.5px;" width="12%"><br><br>
+                        
+                            {% if materia.getCalificacionRevision() < 70 %}
+                                <span style="color: red;">{{ materia.getCalificacionRevision() }}</span>
+                            {% else %}
+                                <span>{{ materia.getCalificacionRevision() }}</span>
+                            {% endif %}
+                        
+                    <br></td>
+                    {% endif %}
+                    {% if materia.getCalificacionRevision() is null and tieneCalRevision %}
+                    <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                    border-right-width: 0.5px;border-left-width: 0.5px;" width="12%"><br><br>
+                         <span>-</span>
+                    <br></td>
+                    {% endif %}
+                    <td style="font-size: 7px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+                    border-right-width: 0.5px;border-left-width: 0.5px;" width="10%"><br><br>
+                        {% if materia.idMateriaImpartida.idMateria is not null %}
+                            {{ materia.idMateriaImpartida.idMateria.getCreditos() }}
+                        {% endif %}
+                    <br></td>
+                </tr>
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+    <tr>
+        <td style="font-size: 9px;text-align: center;border-top-width: 1px;border-bottom-width: 0.5px;
+            border-right-width: 0.5px;border-left-width: 0.5px;font-weight: bold;background-color: #f2f2f2"
+            width="93%">Total de cr&eacute;ditos acumulados</td>
+        <td style="font-size: 9px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+            border-right-width: 0.5px;border-left-width: 0.5px;font-weight: bold;background-color: #f2f2f2"
+            width="10%">{% spaceless %}
+            {{ creditosCursados }}/
+            {% if estudiante.idPromocion is not null and estudiante.idPromocion.idPlanEstudios is not null %}
+                {{- estudiante.idPromocion.idPlanEstudios.getTotalCreditos() }}
+            {% endif %}
+        {% endspaceless %}</td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+            border-right-width: 0.5px;border-left-width: 0.5px;font-weight: bold;background-color: #f2f2f2"
+            width="93%">Porcentaje de cr&eacute;ditos acumulado respecto del total del Plan de Estudios</td>
+        <td style="font-size: 9px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+            border-right-width: 0.5px;border-left-width: 0.5px;font-weight: bold;background-color: #f2f2f2"
+            width="10%">{{ porcentajeCreditos }}&#37;</td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+            border-right-width: 0.5px;border-left-width: 0.5px;font-weight: bold;background-color: #f2f2f2"
+            width="93%">Promedio general acumulado</td>
+        <td style="font-size: 9px;text-align: center;border-top-width: 0.5px;border-bottom-width: 0.5px;
+            border-right-width: 0.5px;border-left-width: 0.5px;font-weight: bold;background-color: #f2f2f2"
+            width="10%">{{ promedioGeneral }}</td>
+    </tr>
+    {% endspaceless %}</tbody>
+</table>
+<p style="font-size: 7px;text-align: center;color: gray;">Nota: Las calificaciones se registran con
+    base en la escala autorizada de 0 al 100 y la calificaci&oacute;n m&iacute;nima aprobatoria es de 70.
+</p>

@@ -1,0 +1,108 @@
+AppBundle\Entity\Convenios:
+    type: entity
+    table: convenios
+    indexes:
+        IDX_6A9A1DF050BDD1F3:
+            columns:
+                - id_estatus
+        IDX_6A9A1DF0EF433A34:
+            columns:
+                - id_institucion
+        IDX_6A9A1DF0FB0D0145:
+            columns:
+                - id_tipo_convenio
+        IDX_6A9A1DF07D4F281C:
+            columns:
+                - id_alcance
+        IDX_6A9A1DF06D946C05:
+            columns:
+                - id_sector
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        fechaInicio:
+            type: datetime
+            nullable: true
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: true
+            column: fecha_fin
+        detalles:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        aplicaFechaFin:
+            type: boolean
+            nullable: true
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idInstitucion:
+            targetEntity: Instituciones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_institucion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoConvenio:
+            targetEntity: CatTipoConvenio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_convenio:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idAlcance:
+            targetEntity: CatAlcanceConvenio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_alcance:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSector:
+            targetEntity: CatSector
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sector:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

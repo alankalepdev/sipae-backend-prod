@@ -1,0 +1,41 @@
+AppBundle\Entity\Evaluador:
+    type: entity
+    table: evaluador
+    indexes:
+        IDX_692D3B7F7ABBFCAE:
+            columns:
+                - id_comite_evaluador
+        IDX_692D3B7FBAFEA4C:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idComiteEvaluador:
+            targetEntity: ComiteEvaluador
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_comite_evaluador:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

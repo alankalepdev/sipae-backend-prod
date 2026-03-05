@@ -1,0 +1,161 @@
+AppBundle\Entity\MateriaImpartida:
+    type: entity
+    repositoryClass: AppBundle\Repository\MateriaImpartidaRepository
+    table: materia_impartida
+    indexes:
+        IDX_825649B0B36DFBF4:
+            columns:
+                - id_materia
+        IDX_825649B09282A50E:
+            columns:
+                - id_temario_particular
+        IDX_825649B021CF836D:
+            columns:
+                - id_periodo_escolar
+        IDX_825649B08CE6AED0:
+            columns:
+                - id_promocion
+        IDX_825649B06906181E:
+            columns:
+                - id_sala
+        IDX_825649B03CC5FAD3:
+            columns:
+                - id_horario
+        IDX_825649B0650F77B1:
+            columns:
+                - id_curso_optativo
+        IDX_825649B050BDD1F3:
+            columns:
+                - id_estatus
+        IDX_825649B09282A50E:
+             columns:
+                - id_acta_calificacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        numeroPeriodo:
+            type: integer
+            nullable: true
+            options:
+               unsigned: false
+            column: total_horas
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idMateria:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTemarioParticular:
+            targetEntity: TemarioParticular
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_temario_particular:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodoEscolar:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_escolar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSala:
+            targetEntity: Salas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sala:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idHorario:
+            targetEntity: HorariosMateria
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_horario:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idLgac:
+            targetEntity: Lgac
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_lgac:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idCursoOptativo:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_curso_optativo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idActaCalificacion:
+            targetEntity: ActaCalificacion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_acta_calificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    oneToMany:
+        profesores:
+            targetEntity: ProfesorMateria
+            mappedBy: idMateriaImpartida
+        estudiantes:
+            targetEntity: EstudianteMateriaImpartida
+            mappedBy: idMateriaImpartida
+    lifecycleCallbacks: {  }

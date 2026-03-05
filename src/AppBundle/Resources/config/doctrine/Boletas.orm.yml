@@ -1,0 +1,62 @@
+AppBundle\Entity\Boletas:
+    type: entity
+    table: boletas
+    indexes:
+        IDX_D653DB1857BB4567:
+            columns:
+                - id_periodo_escolar
+        IDX_D653DB1857BB4568:
+            columns:
+                - id_estudiante
+        IDX_D653DB1857BB4569:
+            columns:
+                - id_estudiante_movilidad
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        expedida:
+            type: boolean
+            nullable: false
+        fechaExpedicion:
+            type: datetime
+            nullable: true
+            column: fecha_expedicion
+    manyToOne:
+        idPeriodoEscolar:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_escolar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudianteMovilidad:
+            targetEntity: EstudiantesMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

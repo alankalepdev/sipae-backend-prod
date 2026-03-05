@@ -1,0 +1,75 @@
+AppBundle\Entity\DocumentosMovilidadExterna:
+    type: entity
+    table: documentos_movilidad_externa
+    indexes:
+        IDX_4A04F120EBB41DF2:
+            columns:
+                - id_archivo
+        IDX_4A04F1209EB5BF7A:
+            columns:
+                - id_estudiante_movilidad
+        IDX_4A04F12069B92C8F:
+            columns:
+                - id_tipo_documento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        otroTipoDocumento:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: otro_tipo_documento
+        valido:
+            type: boolean
+            nullable: true
+        comentarios:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed:
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudianteMovilidad:
+            targetEntity: EstudiantesMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

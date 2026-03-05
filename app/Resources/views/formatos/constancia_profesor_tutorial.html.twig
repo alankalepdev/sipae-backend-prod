@@ -1,0 +1,86 @@
+<p></p><br>
+<p style="text-align:center;">
+    <img src="img/formatos/logo.png " width="180px">
+</p><br><p style="font-size: 20px"></p><br>
+<p style="text-align: center;font-size: 15px;">
+    Otorga la presente <strong>constancia</strong>
+</p><br><p></p><br>
+<p style="font-size: 20px;text-align: center;">
+    a: <span style="color: #660000;font-size: 30px">{{nombramientoProfesor}} {{ tutor.idProfesor.getNombreCompleto() }}</span>
+</p><br><p style="font-size: 20px"></p><br>
+<p style="font-size: 15px;text-align: center;">
+    Por haber impartido
+    {{ materiaImpartida.idMateria.getHorasDocente() }}
+    horas de docencia en el {{ semestre }} semestre<br><br>
+    del (de la)
+    <i>{{ materiaImpartida.idPromocion.idProgramaDocente.getDescripcion() }}</i><br><br>
+    correspondientes a la asignatura:
+</p><br><p></p>
+<p style="font-size: 13px;text-align: center;">
+    <b>"{{ materiaImpartida.idMateria.getDescripcion() }}"</b>
+</p><br><p></p>
+<p style="font-size: 13px;text-align: center;">
+    Periodo de cursos: Del
+    {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('d') }} de
+    {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('F')|replace({
+        'January'  : 'enero',
+        'February'  : 'febrero',
+        'March'  : 'marzo',
+        'April'  : 'abril',
+        'May'  : 'mayo',
+        'June'  : 'junio',
+        'July'  : 'julio',
+        'August'  : 'agosto',
+        'September'  : 'septiembre',
+        'October'  : 'octubre',
+        'November'  : 'noviembre',
+        'December'  : 'diciembre'
+    }) }} al
+    {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('d') }} de
+    {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('F')|replace({
+        'January'  : 'enero',
+        'February'  : 'febrero',
+        'March'  : 'marzo',
+        'April'  : 'abril',
+        'May'  : 'mayo',
+        'June'  : 'junio',
+        'July'  : 'julio',
+        'August'  : 'agosto',
+        'September'  : 'septiembre',
+        'October'  : 'octubre',
+        'November'  : 'noviembre',
+        'December'  : 'diciembre'
+    }) }} de
+    {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('Y') }}
+</p><br><p style="font-size: 20px"></p><br>
+<p style="font-size: 9px;text-align: center;">
+    San Luis Potos&iacute;, S.L.P.
+</p>
+<table>
+    <tr>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+        <td style="font-size: 11px;text-align: center;" height="50px" width="40%">
+            {% if firmaDirector is not null %}
+                <img src="{{ firmaDirector }}" height="50px">
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+        <td style="font-size: 11px;text-align: center;border-top-width: 1px;" width="40%">
+            <b>
+                {% if director is not null %}
+                    {{ director.getNombreCompleto() }}
+                {% endif %}
+            </b><br>
+            Director(a)
+            <br>
+            División de Estudios Superiores
+        </td>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+    </tr>
+</table>
+<p style="font-size: 30px;text-align: left;text-indent: 0px;">
+    <img src="img/formatos/SECIHTI.png " height="28px">
+</p>

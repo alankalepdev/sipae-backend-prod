@@ -1,0 +1,47 @@
+AppBundle\Entity\NivelEstudios:
+    type: entity
+    table: nivel_estudios
+    indexes:
+        IDX_AF7E84FB50BDD1F3:
+            columns:
+                - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        clave:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            options:
+                default: CURRENT_TIMESTAMP
+            column: ultima_actualizacion
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

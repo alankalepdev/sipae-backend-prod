@@ -1,0 +1,146 @@
+<br><br>
+<table class="" cellspacing="0">
+    <tr style="height:0px;text-align: center;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+    </tr>
+</table>
+<br><br>
+<p style="font-size: 18px;text-align: center;">Otorga la
+    presente <span style="font-weight: bold;">constancia</span>
+</p>
+<br><br><p></p>
+<p style="font-size: 20px;text-align: center;">a:
+    <span style="font-size: 30px;color: #660000;">{% spaceless %}{% if participante is not null %}
+        {% if participante.idGradoAcademico is not null %}
+            {% if participante.idGradoAcademico.getId() == 1 %}
+                {% if participante.idSexo is not null %}
+                    {{ participante.idSexo.getId() == 2 ? 'Dra.' : 'Dr.' }}
+                {% else %}
+                    Dr.
+                {% endif %}
+            {% elseif participante.idGradoAcademico.getId() == 2 %}
+                {% if participante.idSexo is not null %}
+                    {{ participante.idSexo.getId() == 2 ? 'Mtra.' : 'Mtro.' }}
+                {% else %}
+                    Mtro.
+                {% endif %}
+            {% elseif participante.idGradoAcademico.getId() == 4 %}
+                Lic.
+            {% endif %}
+        {% endif %}
+        {{ participante.getNombreCompleto() }}
+    {% endif %}{% endspaceless %}</span>
+</p>
+<br><br><p></p>
+{% if papel is not null and (papel == 'Co-Director' or papel == 'Co-Directora') %}
+    <p style="font-size: 12px;text-align: center;line-height: 1.5;">Por
+        su participaci&oacute;n como {{ papel }} de la tesis
+    </p>
+    <table style="font-weight: bold;text-align: center;line-height: 1.5;">
+        <tr>
+            <td width="20%"></td>
+            <td width="60%">"{{ comiteTutorial.getTituloTesis() }}"</td>
+            <td width="20%"></td>
+        </tr>
+    </table>
+    <p style="font-size: 12px;text-align: center;line-height: 1.5;">{% spaceless %}{% if
+        comiteTutorial.idEstudiante is not null %}
+            {% if comiteTutorial.idEstudiante.idDatosPersonales.idSexo is not null %}
+                {{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ? 'de la' : 'del' }}
+            {% else %}
+                del
+            {% endif %}
+            estudiante <span
+            style="font-style: italic">{{ comiteTutorial.idEstudiante.idDatosPersonales.getNombreCompleto() }}</span> de
+            la promoci&oacute;n {% if comiteTutorial.idEstudiante.idPromocion is not null %}
+                {% if comiteTutorial.idEstudiante.idPromocion.getPlanEstudiosInicio() and
+                comiteTutorial.idEstudiante.idPromocion.getPlanEstudiosFin() %}
+                    ({{ comiteTutorial.idEstudiante.idPromocion.getPlanEstudiosInicio()|date('Y') }}-
+                    {{- comiteTutorial.idEstudiante.idPromocion.getPlanEstudiosFin()|date('Y') }})
+                {% endif %}
+                <br>{% if comiteTutorial.idEstudiante.idPromocion.idProgramaDocente is not null and
+                comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios is not null %}
+                    {{ comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3 ? 'del' : 'de la' }}
+                    {{ comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion() }}.
+                {% endif %}
+            {% endif %}
+        {% endif %}{% endspaceless %}
+    </p>
+{% else %}
+    <p style="font-size: 12px;text-align: center;line-height: 1.5;">Por
+        su participaci&oacute;n como {{ papel }} del Jurado en el examen de
+        <br>grado de {% spaceless %}{% if comiteTutorial.idEstudiante is not null and
+        comiteTutorial.idEstudiante.idPromocion is not null and
+        comiteTutorial.idEstudiante.idPromocion.idProgramaDocente is not null and
+        comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios is not null %}
+            {{ comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getDescripcion()|lower }}
+        {% endif %}{% endspaceless %}
+        sustentado por
+        {% spaceless %}{% if comiteTutorial.idEstudiante is not null %}
+            <span style="font-style: italic;">{{ comiteTutorial.idEstudiante.idDatosPersonales.getNombreCompleto() }},</span>
+        {% endif %}{% endspaceless %}
+        <br>defendiendo la tesis:
+        <br><br>
+        <table style="font-weight: bold;">
+            <tr>
+                <td width="20%"></td>
+                <td width="60%">"{{ comiteTutorial.getTituloTesis() }}"</td>
+                <td width="20%"></td>
+            </tr>
+        </table>
+    </p>
+{% endif %}
+<br><br><p></p>
+<p style="font-size: 11px;text-align: center;">San Luis Potos&iacute;,
+    S.L.P., a {% spaceless %}{% if comiteTutorial.idExamenGrado is not null and
+    comiteTutorial.idExamenGrado.getFechaExamen() %}{{ comiteTutorial.idExamenGrado.getFechaExamen()|date('d') }}
+    de {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('F')|replace({
+        'January'  : 'enero',
+        'February'  : 'febrero',
+        'March'  : 'marzo',
+        'April'  : 'abril',
+        'May'  : 'mayo',
+        'June'  : 'junio',
+        'July'  : 'julio',
+        'August'  : 'agosto',
+        'September'  : 'septiembre',
+        'October'  : 'octubre',
+        'November'  : 'noviembre',
+        'December'  : 'diciembre'
+    }) }} de {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('Y') }}.{% endif %}{% endspaceless %}
+</p>
+<br><br><p></p>
+<table style="font-size: 11px;text-align: center;">
+    <tr>
+        <td></td>
+        <td height="10px"></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td style="border-bottom-width: 1px;" height="50px">
+            {% if firmaDirector is not null %}
+                <img src="{{ firmaDirector }}" height="50px">
+            {% endif %}
+        </td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td style="font-weight: bold;">
+            {% if director is not null %}
+                {{ director.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td style="font-size: 10px;">Director(a) <br>División de Estudios Superiores</td>
+        <td></td>
+    </tr>
+</table>
+<br><br>
+<img src="img/formatos/LOGO-CONACYT.png" height="85px">

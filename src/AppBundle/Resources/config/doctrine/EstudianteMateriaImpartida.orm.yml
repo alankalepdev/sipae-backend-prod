@@ -1,0 +1,136 @@
+AppBundle\Entity\EstudianteMateriaImpartida:
+    type: entity
+    repositoryClass: AppBundle\Repository\EstudianteMateriaImpartidaRepository
+    table: estudiante_materia_impartida
+    indexes:
+        IDX_DCA4D3AE736121I5:
+            columns:
+                - id_tipo_movilidad
+        IDX_DCA4D3AE736121A8:
+            columns:
+                - id_estudiante
+        IDX_DCA4D3AE9EB5BF7A:
+            columns:
+                - id_estudiante_movilidad_externa
+        IDX_DCA4D3AEA154AF35:
+            columns:
+                - id_materia_impartida
+        IDX_DCA4D3AED5E0E796:
+            columns:
+                - id_materia_interprograma
+        IDX_DCA4D3AE73611456:
+            columns:
+                - id_boleta
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        interprograma:
+            type: boolean
+            nullable: true
+            column: interprograma
+        calificacionOrdinaria:
+            type: float
+            nullable: true
+        calificacionIncompleta:
+            type: float
+            nullable: true
+        huboCalifIncompleta:
+            type: boolean
+            nullable: true
+        calificacionRevision:
+            type: float
+            nullable: true
+        asistencia:
+            type: boolean
+            nullable: true
+        comentarioAsistencia:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        fechaCaptura:
+            type: datetime
+            nullable: true
+            column: fecha_captura
+        fechaCulminacion:
+            type: datetime
+            nullable: true
+            column: fecha_culminacion
+        ultimaActualizacion:
+            type: datetime
+            nullable: true
+            column: ultima_actualizacion
+    oneToMany:
+        firmasCalificacion:
+          targetEntity: FirmasValidacion
+          mappedBy: idEstudianteMateriaImpartida
+    manyToOne:
+        idTipoMovilidad:
+            targetEntity: CatTipoMovilidad
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudianteMovilidadExterna:
+            targetEntity: EstudiantesMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante_movilidad_externa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateriaImpartida:
+            targetEntity: MateriaImpartida
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: estudiantes
+            joinColumns:
+                id_materia_impartida:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateriaInterprograma:
+            targetEntity: MateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia_interprograma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idBoleta:
+            targetEntity: Boletas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_boleta:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

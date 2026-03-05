@@ -1,0 +1,67 @@
+AppBundle\Entity\EvaluacionDocenteAlumno:
+    type: entity
+    table: evaluacion_docente_alumno
+    indexes:
+        IDX_EF687F2F57DZ5FD:
+            columns:
+                - id_estudiante
+        IDX_EF687F2F57DZ5FE:
+            columns:
+                - id_periodo_escolar
+        IDX_DCA4D2AE9EB4BF7Z:
+            columns:
+                - id_estudiante_movilidad_externa
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        evaluacionesFinalizadas:
+            type: boolean
+            nullable: false
+        estudianteAbsuelto:
+            type: boolean
+            nullable: false
+        observaciones:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodoEscolar:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_escolar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudianteMovilidadExterna:
+            targetEntity: EstudiantesMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante_movilidad_externa:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

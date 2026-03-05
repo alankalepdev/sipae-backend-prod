@@ -1,0 +1,162 @@
+<body>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:100px">
+            <img src="img/formatos/logo.png " width="200px">
+        </td>
+        <td style="text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<p style="font-family: Book Antiqua;font-size:11px;text-align: right;">
+    <b>DIRECCI&Oacute;N DE DOCENCIA</b><br>
+    San Luis Potos&iacute;, S.L.P., a {{'now'|date('d')}} de {{'now'|date('F')|replace({
+        'January'  : 'Enero',
+        'February'  : 'Febrero',
+        'March'  : 'Marzo',
+        'April'  : 'Abril',
+        'May'  : 'Mayo',
+        'June'  : 'Junio',
+        'July'  : 'Julio',
+        'August'  : 'Agosto',
+        'September'  : 'Septiembre',
+        'October'  : 'Octubre',
+        'November'  : 'Noviembre',
+        'December'  : 'Diciembre'
+    })}} de {{'now'|date('Y')}}.<br>
+</p><br>
+
+         
+  <table class="table" border="0">
+    <tbody>
+      <tr>
+        <td style="width:10%;">&nbsp;</td>
+        <td style="width:90%;">
+
+
+
+<p style="font-family: Book Antiqua;font-size:11px;font-weight:bold;">
+    C. {{ estudiante.idDatosPersonales.getNombreCompleto() }}<br>
+    P r e s e n t e .-
+</p><br><p></p><br>
+<p style="font-family: Helvetica, Arial, Sans-Serif; font-size:10px;text-align: justify;text-indent: 20px; line-height: 20px;">
+    El Comit&eacute; Evaluador de Admisi&oacute;n al(a la)
+    {{ estudiante.idPromocion.idProgramaDocente.idNivelEstudios.getDescripcion() }}
+    despu&eacute;s de haber revisado y valorado
+    su calificaci&oacute;n y desempe&ntilde;o en el proceso de selecci&oacute;n respecto de su
+    solicitud de ingreso a la Promoci&oacute;n
+    {{ estudiante.idPromocion.idPeriodoEscolarInicio.getAnio() }}-{{ estudiante.idPromocion.idPeriodoEscolarFin.getAnio() }}
+    del (de la)
+    {{ estudiante.idPromocion.idProgramaDocente.getDescripcion() }}
+    que se imparte en esta instituci&oacute;n,
+    ha tenido a bien dictaminar favorablemente y aceptarlo(a) como alumno(a), iniciando clases el
+    {{estudiante.idPromocion.idPeriodoEscolarInicio.getInicioCurso()|date('d')}} de
+    {{estudiante.idPromocion.idPeriodoEscolarInicio.getInicioCurso()|date('F')|replace({
+        'January'  : 'Enero',
+        'February'  : 'Febrero',
+        'March'  : 'Marzo',
+        'April'  : 'Abril',
+        'May'  : 'Mayo',
+        'June'  : 'Junio',
+        'July'  : 'Julio',
+        'August'  : 'Agosto',
+        'September'  : 'Septiembre',
+        'October'  : 'Octubre',
+        'November'  : 'Noviembre',
+        'December'  : 'Diciembre'
+    })}} de {{estudiante.idPromocion.idPeriodoEscolarInicio.getInicioCurso()|date('Y')}}
+    con una duraci&oacute;n de
+    {% if duracion is not null %}
+        {{ duracion|lower }}
+    {% endif %}
+
+    {%if duracion == 'UN'%}
+        semestre.
+    {% endif %}
+    {%if duracion != 'UN'%}
+        semestres.
+    {% endif %}
+    
+</p>
+<p style="font-family: Helvetica, Arial, Sans-Serif; font-size:10px;text-align: justify;text-indent: 20px; line-height: 20px;">
+    En consecuencia, para formalizar su inscripci&oacute;n agradecer&eacute; a Usted integrar su
+    expediente y realizar los tr&aacute;mites correspondientes, en esta Direcci&oacute;n de División de Estudios Superiores.
+</p>
+{% if estudiante.idTutor is not null and estudiante.idTutor.idProfesor is not null %}
+    <p style="font-family: Helvetica, Arial, Sans-Serif; font-size:10px;text-align: justify;text-indent: 20px; line-height: 20px;">
+        Asimismo, hago de su conocimiento que {{nombramientoProfesor}}
+            {{ estudiante.idTutor.idProfesor.getNombreCompleto() }}
+        ha sido asignado(a) como su tutor(a) acad&eacute;mico(a).
+        {% if evaluacionAspirante is not null %}
+            {% if evaluacionAspirante.getConsideraciones() != '' %}
+                {{ evaluacionAspirante.getConsideraciones() }}.
+            {% endif %}
+        {% endif %}
+    </p>
+{% endif %}
+<p style="font-family: Helvetica, Arial, Sans-Serif; font-size:10px;text-align: justify;text-indent: 20px; line-height: 20px;">
+    En El Colegio de San Luis nos esforzamos por continuar fortaleciendo el car&aacute;cter de
+    excelencia acad&eacute;mica en todos nuestros programas docentes. Lo(a) exhortamos a aportar
+    su mayor esfuerzo para el logro de este prop&oacute;sito.
+</p><br><p></p><br>
+
+
+
+<table style="font-size:11px;text-align: center;">
+    <tr>
+        <td style="font-size:11px;min-width:50px;"></td>
+        <td style="font-family: Book Antiqua;font-size:11px;min-width:50px;">
+            Atentamente,
+        </td>
+        <td style="font-size:11px;min-width:50px;"></td>
+    </tr>
+    <tr>
+        <td style="font-size:11px;min-width:50px;"></td>
+        <td style="font-size:11px;min-width:50px;text-align: center;" height="70px">
+            {% if firmaDirector is not null %}
+                <img src="{{ firmaDirector }}" height="50px">
+            {% endif %}
+        </td>
+        <td style="font-size:11px;min-width:50px;"></td>
+    </tr>
+    <tr>
+        {#<td style="font-size:11px;min-width:50px;"></td>#}
+        <td style="font-family: Book Antiqua;font-size:11px;min-width:50px;text-align: center;" colspan="3">
+            <b>
+                {% if director is not null %}
+                    {{ director.getNombreCompleto() }}
+                {% endif %}
+            </b><br>
+            Director(a).-
+        </td>
+        {#<td style="font-size:11px;min-width:50px;"></td>#}
+    </tr>
+</table><br>
+<p style="font-family: Book Antiqua;font-size:10px;text-align: justify;text-indent: 0px;">
+    c.c. Exp. Pers.
+</p>
+
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+
+
+
+
+
+
+
+
+<table>
+    <tr><td style="font-size: 40px;"></td></tr>
+</table>
+</body>

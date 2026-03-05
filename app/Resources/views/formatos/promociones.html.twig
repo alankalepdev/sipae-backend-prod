@@ -1,0 +1,135 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de promociones</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Programa docente</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:8px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Abreviatura</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:8px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Consecutivo</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Plan de estudios</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Inicio plan de estudios</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Fin plan de estudios</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Cohorte</nobr>
+        </td>
+
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Período inicio</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Período fin</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:75px">
+            <nobr>Estatus</nobr>
+        </td>
+    </tr>
+    {% for promocion in promociones %}
+        <tr>
+            <td style="font-size:9px; min-width:50px">
+                {% if promocion.idProgramaDocente is not null %}
+                    {{promocion.idProgramaDocente.getDescripcion()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{promocion.getAbreviatura()}}</td>
+            <td style="font-size:9px; min-width:50px">&nbsp;{{promocion.getConsecutivo()}}</td>
+            <td style="font-size:9px; min-width:50px">
+                {% if promocion.idPlanEstudios is not null %}
+                    {{promocion.idPlanEstudios.getDescripcion()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">{{promocion.getPlanEstudiosInicio()|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">{{promocion.getPlanEstudiosFin()|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">{{promocion.getCohorte()|date("d/m/Y")}} </td>
+
+            <td style="font-size:9px; min-width:50px">
+                {% if promocion.IdPeriodoEscolarInicio is not null %}
+                    &nbsp;{{promocion.IdPeriodoEscolarInicio.getAnio()}} - {{ promocion.IdPeriodoEscolarInicio.getPeriodo()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if promocion.IdPeriodoEscolarFin is not null %}
+                    &nbsp;{{promocion.IdPeriodoEscolarFin.getAnio()}} - {{ promocion.IdPeriodoEscolarFin.getPeriodo()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if promocion.idEstatus is not null %}
+                    {{promocion.idEstatus.getValor()}}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

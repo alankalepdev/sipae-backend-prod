@@ -1,0 +1,147 @@
+<p class="MsoNormal">
+    <strong>
+    <span style="font-size: 5.0pt; font-variant: small-caps; letter-spacing: 1.0pt; mso-effects-shadow-color: black; mso-effects-shadow-alpha: 40.0%; mso-effects-shadow-dpiradius: 4.0pt; mso-effects-shadow-dpidistance: 3.0pt; mso-effects-shadow-angledirection: 2700000; mso-effects-shadow-align: topleft; mso-effects-shadow-pctsx: 100.0%; mso-effects-shadow-pctsy: 100.0%; mso-effects-shadow-anglekx: 0; mso-effects-shadow-angleky: 0; mso-ansi-language: ES-MX;">&nbsp;
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: right;" align="right">
+    <strong>
+    <span style="mso-bidi-font-size: 12.0pt; font-family: 'Calibri',sans-serif; font-variant: small-caps; color: #660033; letter-spacing: 1.0pt; mso-effects-shadow-color: black; mso-effects-shadow-alpha: 40.0%; mso-effects-shadow-dpiradius: 4.0pt; mso-effects-shadow-dpidistance: 3.0pt; mso-effects-shadow-angledirection: 2700000; mso-effects-shadow-align: topleft; mso-effects-shadow-pctsx: 100.0%; mso-effects-shadow-pctsy: 100.0%; mso-effects-shadow-anglekx: 0; mso-effects-shadow-angleky: 0; mso-ansi-language: ES-MX;">Direcci&oacute;n de Docencia
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: right;" align="right">
+    <em>
+    <span style="mso-bidi-font-size: 11.0pt; font-family: 'Calibri',sans-serif; background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217; mso-ansi-language: ES-MX;">DE/CN013/15.
+    </span>
+    </em>
+  <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+  <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+  <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+  <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; font-variant: small-caps; background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217; mso-effects-shadow-color: black; mso-effects-shadow-alpha: 40.0%; mso-effects-shadow-dpiradius: 4.0pt; mso-effects-shadow-dpidistance: 3.0pt; mso-effects-shadow-angledirection: 2700000; mso-effects-shadow-align: topleft; mso-effects-shadow-pctsx: 100.0%; mso-effects-shadow-pctsy: 100.0%; mso-effects-shadow-anglekx: 0; mso-effects-shadow-angleky: 0; mso-ansi-language: ES-MX;">{% if solicitudConstancia is not null %}{{solicitudConstancia.getDirigida()}}{% endif %}
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; font-variant: small-caps; mso-effects-shadow-color: black; mso-effects-shadow-alpha: 40.0%; mso-effects-shadow-dpiradius: 4.0pt; mso-effects-shadow-dpidistance: 3.0pt; mso-effects-shadow-angledirection: 2700000; mso-effects-shadow-align: topleft; mso-effects-shadow-pctsx: 100.0%; mso-effects-shadow-pctsy: 100.0%; mso-effects-shadow-anglekx: 0; mso-effects-shadow-angleky: 0; mso-ansi-language: ES-MX;">Presente.-
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: justify; text-indent: 35.4pt; line-height: 150%;">{% spaceless %}
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">La que suscribe
+    <em>Directora de Docencia
+    </em>de
+    <em>El Colegio de San Luis</em>, da CONSTANCIA que
+    <strong><span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{- estudiantes.idDatosPersonales.getNombreCompleto() }}
+      </span><span style="color: gray; background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">({% if estudiantes.idMatricula is not null %}
+                {{- estudiantes.idMatricula.getMatriculaCompleta() }}{% endif %})</span></strong> ha
+      concluido satisfactoriamente el plan y los programas de estudio correspondientes
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% if estudiantes.idPromocion is not null and
+        estudiantes.idPromocion.idProgramaDocente is not null and
+        estudiantes.idPromocion.idProgramaDocente.idNivelEstudios is not null %}
+        {{- estudiantes.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3 ? 'al' : 'a la' }}{% endif %}
+    </span>
+  </span>
+    <em>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217; mso-ansi-language: ES-MX;">{% if estudiantes.idPromocion is not null and estudiantes.idPromocion.idProgramaDocente is not null %}
+        {{- estudiantes.idPromocion.idProgramaDocente.getDescripcion() }}{% endif %}</span></em>
+        <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;"> (<span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% if estudiantes.idPromocion
+            is not null %}{{- estudiantes.idPromocion.getConsecutivo() }}&ordf;. Promoci&oacute;n,
+        {% if estudiantes.idPromocion.idPeriodoEscolarInicio is not null %}
+            {{- estudiantes.idPromocion.idPeriodoEscolarInicio.getAnio() }} -
+        {% endif %}
+        {% if estudiantes.idPromocion.idPeriodoEscolarFin is not null %}
+            {{- estudiantes.idPromocion.idPeriodoEscolarFin.getAnio() -}}{% endif %}{% endif %}</span>)
+      que se imparte en esta instituci&oacute;n, habiendo obtenido un promedio general de
+    <strong>
+      <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ promedioGeneral }} ({{ promedioGeneralLetra|lower }})</span>.
+    </strong>
+  </span>{% endspaceless %}
+</p>
+<p class="MsoNormal" style="text-align: justify; text-indent: 35.4pt; line-height: 150%;">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Calibri; mso-ansi-language: ES-MX;">A petici&oacute;n
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idDatosPersonales.idSexo is not null %}
+            {{ estudiantes.idDatosPersonales.idSexo.getId() == 2 ? 'de la' : 'del' }}{% endif %}
+            interesad{% if estudiantes.idDatosPersonales.idSexo is not null %}
+                {{- estudiantes.idDatosPersonales.idSexo.getId() == 2 ? 'a' : 'o' }}{% endif %}{% endspaceless %}
+    </span>se expide la presente constancia en la ciudad de San Luis Potos&iacute;, S.L.P., M&eacute;xico, a los
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ diaLetra|lower }}
+    </span>d&iacute;as del mes de
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ 'now'|date('F')|replace({
+            'January'  : 'Enero',
+            'February'  : 'Febrero',
+            'March'  : 'Marzo',
+            'April'  : 'Abril',
+            'May'  : 'Mayo',
+            'June'  : 'Junio',
+            'July'  : 'Julio',
+            'August'  : 'Agosto',
+            'September'  : 'Septiembre',
+            'October'  : 'Octubre',
+            'November'  : 'Noviembre',
+            'December'  : 'Diciembre'
+        })|lower }}
+    </span>del a&ntilde;o
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ anioLetra|lower -}}</span>.
+  </span>
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: center; line-height: 150%;" align="center">&nbsp;
+</p>
+<p class="MsoNormal" style="text-align: center; line-height: 150%;" align="center">&nbsp;
+</p>
+<p class="MsoNormal" style="text-align: center; line-height: 150%;" align="center">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">A t e n t a m e n t e
+  </span>
+  <span lang="PT-BR" style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: PT-BR;">&nbsp;
+  </span>
+  <span lang="PT-BR" style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: PT-BR;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;"><br><br><br>
+        <br>{% if director is not null %}{{ director.getNombreCompleto() }}{% endif %}
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+    <em>
+    <span style="mso-bidi-font-size: 12.0pt; font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; letter-spacing: 1.0pt; mso-ansi-language: ES-MX;">Directora.-
+    </span>
+    </em>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>&nbsp;
+</p>
+<p class="MsoNormal">
+    <em>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">c.c.&nbsp; Expediente
+    </span>
+    </em>
+    <em>
+    <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">.
+    </span>
+    </em>
+</p>
+<p class="MsoNormal">
+  <span lang="ES">&nbsp;
+  </span>
+</p>

@@ -1,0 +1,54 @@
+AppBundle\Entity\RespuestaEvaluacionDocenteIdiomas:
+    type: entity
+    table: respuesta_evaluacion_docente_idiomas
+    indexes:
+        IDX_6BFD8D43E9B9D8D:
+            columns:
+                - id_evaluacion_docente_idiomas
+        IDX_6BFD8D45F9B7D8D:
+            columns:
+                - id_respuesta_evaluacion_docente_idiomas
+        IDX_6BFD7D43E2BED7D:
+            columns:
+                - id_pregunta_evaluacion_docente_idiomas
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idEvaluacionDocenteIdiomas:
+            targetEntity: EvaluacionDocenteIdiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_evaluacion_docente_idiomas:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idRespuestaEvaluacionDocenteIdiomas:
+            targetEntity: CatRespuestaEvaluacionDocenteIdiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_respuesta_evaluacion_docente_idiomas:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPreguntaEvaluacionDocenteIdiomas:
+            targetEntity: CatPreguntaEvaluacionDocenteIdiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pregunta_evaluacion_docente_idiomas:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

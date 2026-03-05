@@ -1,0 +1,75 @@
+AppBundle\Entity\ComiteTutorial:
+    type: entity
+    table: comite_tutorial
+    indexes:
+        IDX_D56ABB796285D88B:
+            columns:
+                - id_profersor_lector_dos
+        IDX_D56ABB791CDF2D0F:
+            columns:
+                - id_profesor_lector_uno
+        IDX_D56ABB799EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_D56ABB79FEFA817C:
+            columns:
+                - id_examen_grado
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        tituloTesis:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+            column: titulo_tesis
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idExamenGrado:
+            targetEntity: ExamenGrado
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_examen_grado:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfersorLectorDos:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profersor_lector_dos:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesorLectorUno:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor_lector_uno:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

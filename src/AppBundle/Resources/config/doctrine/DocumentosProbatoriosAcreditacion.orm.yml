@@ -1,0 +1,54 @@
+AppBundle\Entity\DocumentosProbatoriosAcreditacion:
+    type: entity
+    table: documentos_probatorios_acreditacion
+    indexes:
+        IDX_FDD098A9E09D725:
+            columns:
+                - id_acreditacion
+        IDX_FDD098AEBB41DF2:
+            columns:
+                - id_archivo
+        IDX_FDD098AEBB41DG2:
+            columns:
+                - id_tipo_documento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idAcreditacion:
+            targetEntity: AcreditacionIdioma
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_acreditacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

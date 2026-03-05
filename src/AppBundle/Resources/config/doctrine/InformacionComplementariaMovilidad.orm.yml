@@ -1,0 +1,111 @@
+AppBundle\Entity\InformacionComplementariaMovilidad:
+    type: entity
+    table: informacion_complementaria_movilidad
+    indexes:
+        IDX_14B818681937970:
+            columns:
+                - id_movilidad
+        IDX_14B81868AD8B6D9D:
+            columns:
+                - id_periodo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        creditos:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        calendario:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        programaDocenteInstitucion:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        calificacionColsanEquivalencia:
+            type: float
+            nullable: true
+        observaciones:
+            type: string
+            nullable: true
+            length: 1000
+            options:
+                fixed: false
+        periodoInstitucion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        institucionReceptora:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        calendarioInstitucion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        abreviadoInstitucion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        profesorUno:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        profesorDos:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        creditosInstitucion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+               fixed: false
+    manyToOne:
+        idPeriodo:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMovilidad:
+            targetEntity: MovilidadCurricular
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

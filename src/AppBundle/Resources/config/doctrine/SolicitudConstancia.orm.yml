@@ -1,0 +1,89 @@
+AppBundle\Entity\SolicitudConstancia:
+    type: entity
+    table: solicitud_constancia
+    indexes:
+        IDX_94EBE9DB50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_94EBE9DB11BA45AC:
+            columns:
+                - id_tipo_constancia
+        IDX_94EBE9DB11BA45AZ:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        dirigida:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        proposito:
+            type: string
+            nullable: false
+            length: 3000
+            options:
+                fixed: false
+        consideraciones:
+            type: string
+            nullable: false
+            length: 3000
+            options:
+                fixed: false
+        fechaCreacion:
+            type: datetime
+            nullable: false
+            column: fecha_creacion
+        constancia:
+            type: string
+            nullable: true
+            length: 255
+            options:
+                fixed: false
+        html:
+            type: text
+            nullable: true
+            length: -1
+            options:
+                fixed: false
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoConstancia:
+            targetEntity: CatTipoConstancia
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_constancia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

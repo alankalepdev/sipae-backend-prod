@@ -1,0 +1,64 @@
+AppBundle\Entity\RegistroTitulo:
+    type: entity
+    table: registro_titulo
+    indexes:
+        IDX_8BDE4DF29EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_8BDE4DF250BDD1F3:
+            columns:
+                - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fechaExamen:
+            type: datetime
+            nullable: false
+            column: fecha_examen
+        grado:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        fechaExpedicion:
+            type: datetime
+            nullable: true
+            column: fecha_expedicion
+        fechaEnvioImpresor:
+            type: datetime
+            nullable: true
+            column: fecha_envio_impresor
+        fechaEntregaImpresor:
+            type: datetime
+            nullable: true
+            column: fecha_entrega_impresor
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

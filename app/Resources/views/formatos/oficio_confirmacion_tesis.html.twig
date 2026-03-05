@@ -1,0 +1,153 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="140px">
+        </td>
+    </tr>
+    
+</table>
+
+
+<p style="text-align: right;font-size: 10px;">
+    <span style="color: #440044;font-weight: bold;font-size: 11px;">DIRECCI&Oacute;N DE DOCENCIA</span><br>
+    San Luis Potos&iacute;, S.L.P., a {{ 'now'|date('d') }}
+    de {{ 'now'|date('F')|replace({
+        'January'  : 'enero',
+        'February'  : 'febrero',
+        'March'  : 'marzo',
+        'April'  : 'abril',
+        'May'  : 'mayo',
+        'June'  : 'junio',
+        'July'  : 'julio',
+        'August'  : 'agosto',
+        'September'  : 'septiembre',
+        'October'  : 'octubre',
+        'November'  : 'noviembre',
+        'December'  : 'diciembre'
+    }) }} de {{ 'now'|date('Y') }}.
+</p>
+<br><p></p>
+<table>
+    <tr>
+        <td>
+            <p style="text-align: left;font-size: 10px;"><span
+                style="font-weight: bold;font-size: 11px;">{% spaceless %}
+                {% if coordinador is not null %}
+                    {{ coordinador.getNombreCompleto() }}
+                {% endif %}{% endspaceless %}</span>
+                <br>{% spaceless %}{% if infoColsan is not null %}{{ infoColsan.getNombreInstitucion() }}{% endif %}{% endspaceless %}
+                <br><span style="font-weight: bold;">Presente .-</span>
+            </p>
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+<p></p>
+<p style="font-size: 11px;text-align: justify;text-indent: 15px;line-height: 2;">{% spaceless %}
+    En consecuencia a su oficio, referente a la <span style="font-weight: bold;">defensa de tesis</span> de
+    {% if comiteTutorial.idEstudiante is not null %}
+        <span style="font-style: italic;">{{ comiteTutorial.idEstudiante.idDatosPersonales.getNombreCompleto() }}</span>,
+        {% if comiteTutorial.idEstudiante.idDatosPersonales.idSexo is not null %}
+            egresad{{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ? 'a' : 'o' }}
+        {% else %}
+            egresado
+        {% endif %}
+    {% endif %}
+    de la
+    {% if comiteTutorial.idEstudiante is not null and comiteTutorial.idEstudiante.idPromocion is not null %}
+        {{ comiteTutorial.idEstudiante.idPromocion.getConsecutivo() }}&ordf;. Promoci&oacute;n de
+        {% if comiteTutorial.idEstudiante.idPromocion.idProgramaDocente is not null %}
+            <span style="font-style: italic;">{{ comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion() }}</span>,
+        {% endif %}
+    {% endif %}
+    adjunto a la presente se hace entrega
+    de la siguiente documentaci&oacute;n oficial que d&eacute; sustento a la misma este
+    {% if comiteTutorial.idExamenGrado is not null and comiteTutorial.idExamenGrado.getFechaExamen() %}
+        {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('l')|replace({
+            'Monday': 'lunes',
+            'Tuesday': 'martes',
+            'Wednesday': 'miércoles',
+            'Thursday': 'jueves',
+            'Friday': 'viernes',
+            'Saturday': 'sábado',
+            'Sunday': 'domingo'
+        }) }} {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('d') }} de
+        {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('F')|replace({
+            'January'  : 'enero',
+            'February'  : 'febrero',
+            'March'  : 'marzo',
+            'April'  : 'abril',
+            'May'  : 'mayo',
+            'June'  : 'junio',
+            'July'  : 'julio',
+            'August'  : 'agosto',
+            'September'  : 'septiembre',
+            'October'  : 'octubre',
+            'November'  : 'noviembre',
+            'December'  : 'diciembre'
+        }) }}:
+    {% endif %}
+{% endspaceless %}</p>
+<p></p>
+<p style="font-size: 11px;font-style: italic;">
+    <ul style="list-style-type: none;"> 
+    <li><img style="width: 10px; height:10px;" src="img/formatos/icon-arrow.png"> Criterios de evaluaci&oacute;n y reconocimiento.</li>
+    <li><img style="width: 10px; height:10px;" src="img/formatos/icon-arrow.png"> Tres actas de examen de grado <span style="font-weight: bold;color: #0000F0;">(*)</span>.</li>
+    <li><img style="width: 10px; height:10px;" src="img/formatos/icon-arrow.png"> Dos protestas de graduados.</li>
+    <li><img style="width: 10px; height:10px;" src="img/formatos/icon-arrow.png"> Tres constancias para sinodales.</li>
+    </ul>
+</p>
+<br><br>
+<p style="font-size: 11px;">Sin
+    otro particular, le env&iacute;o un cordial saludo.
+</p>
+<br><p></p>
+<table>
+    <tr>
+        <td style="font-size: 11px;"></td>
+        <td style="font-size: 11px;text-align: center;">Atentamente</td>
+        <td style="font-size: 11px;"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;"></td>
+        <td style="font-size: 11px;text-align: center;" height="10px"></td>
+        <td style="font-size: 11px;"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;"></td>
+        <td style="font-size: 11px;text-align: center;" height="60px">
+            {% if firmaDirector is not null %}
+                <img src="{{ firmaDirector }}" height="50px">
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;"></td>
+        <td style="font-size: 11px;text-align: center;font-weight: bold;">
+            {% if director is not null %}
+                {{ director.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 10px;"></td>
+        <td style="font-size: 10px;text-align: center;font-style: italic;">
+            Director(a) .-
+        </td>
+        <td style="font-size: 10px;"></td>
+    </tr>
+</table>
+<br>
+<p style="font-size: 9px;text-align: justify;font-style: italic;"><span
+    style="font-weight: bold;color: #0000F0;font-style: italic;">(*)</span> De acuerdo a los
+    lineamientos de obtenci&oacute;n de grado vigentes; para el llenado y firmas de
+    los miembros del tribunal en el acta de examen deber&aacute; utilizarse
+    <span style="font-weight: bold;color: #0000F0;font-style: italic;">tinta azul</span>.
+</p>
+<p style="font-size: 9px;">c.c.
+    Archivo
+</p>
+<img src="img/formatos/footer_colsan.png">

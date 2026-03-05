@@ -1,0 +1,21 @@
+<style type="text/css">
+table {border-collapse: separate;border-spacing:  0px;}
+.tabla td,tr {border:black 1px solid;}
+.celda{border-bottom-style:  solid black; font-weight: bold;}
+.talbe{margin-bottom: 10px;}
+.seccion-1{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: bolder   ; }
+.seccion-2{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-3{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-4{ font-size: 20px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-5{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: none     ; }
+.seccion-6{ font-size: 14px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-7{ font-size: 14px; font-family: Century Gothic    ; font-style : italic   ; }
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.firmas img {height: 50px; width: 150px;}
+p{font-size: 8px;  font-family: arial,sans-serif ; text-align: justify;}
+</style>
+
+{% for comentario in comentarios %}
+<p>{{comentario}}</p>
+{% endfor %}

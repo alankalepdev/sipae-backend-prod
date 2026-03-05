@@ -1,0 +1,81 @@
+AppBundle\Entity\ReportesBimestrales:
+    type: entity
+    table: reportes_bimestrales
+    indexes:
+        IDX_7B04AF0D50BDD1A8:
+            columns:
+                - id_servicio_social
+        IDX_7B04AF0DCD713779:
+            columns:
+                - id_estatus
+        IDX_8B04AF5DCD713819:
+            columns:
+                - id_documento_servicio_social
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        horas:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+        actividadesRealizadas:
+            type: string
+            nullable: true
+            length: 2000
+            options:
+                fixed: false
+            column: actividades_realizadas
+        fechaInicio:
+            type: datetime
+            nullable: true
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: true
+            column: fecha_fin
+        observaciones:
+            type: string
+            nullable: true
+            length: 2000
+            options:
+                fixed: false
+    manyToOne:
+        idServicioSocial:
+            targetEntity: ServiciosSociales
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_servicio_social:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                   referencedColumnName: id
+            orphanRemoval: false
+        idDocumentoServicioSocial:
+            targetEntity: DocumentosServicioSocial
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_documento_servicio_social:
+                   referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

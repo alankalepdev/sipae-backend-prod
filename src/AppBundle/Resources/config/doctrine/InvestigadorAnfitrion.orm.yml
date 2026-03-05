@@ -1,0 +1,57 @@
+AppBundle\Entity\InvestigadorAnfitrion:
+    type: entity
+    table: investigador_anfitrion
+    indexes:
+        IDX_323605AD9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_323605ABAFEA4C:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fechaInicio:
+            type: datetime
+            nullable: false
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: false
+            column: fecha_fin
+        tipoVinculacion:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+            column: tipo_vinculacion
+    manyToOne:
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

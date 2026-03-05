@@ -1,0 +1,65 @@
+AppBundle\Entity\DocumentosMovilidadInterprograma:
+    type: entity
+    table: documentos_movilidad_interprograma
+    indexes:
+        IDX_C7B88D62EBB41DF2:
+            columns:
+                - id_archivo
+        IDX_C7B88D621937970:
+            columns:
+                - id_movilidad
+        IDX_C7B88D921932310:
+            columns:
+                - id_tipo_documento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        otroTipoDocumento:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: otro_tipo_documento
+        valido:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idMovilidad:
+            targetEntity: MovilidadInterprograma
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

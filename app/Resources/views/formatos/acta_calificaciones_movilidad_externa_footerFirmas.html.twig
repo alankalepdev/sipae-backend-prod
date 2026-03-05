@@ -1,0 +1,129 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px;text-align: center;" colspan="2" height="50px">
+            {% if firmaProfesor is not null %}
+                <img src="{{ firmaProfesor }}" height="50px">
+            {% endif %}
+        </td>
+        <td style="min-width:50px;text-align: center;" colspan="2" height="50px">
+            {% if firmaCoordinador is not null %}
+                <img src="{{ firmaCoordinador }}" height="50px">
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:19px;">
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if profesor is not null %}
+                {{ profesor.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if coordinador is not null %}
+                {{ coordinador.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr>Profesor(a) responsable</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Coordinador(a) de {{ materiaImpartida.idPromocion.idProgramaDocente.getDescripcion() }}</nobr>
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>
+<table>
+    <tr style="height:18px;">
+        <td style="min-width:50px;text-align: center;" colspan="2" height="50px">
+            {% if firmaDirector is not null %}
+                <img src="{{ firmaDirector }}" height="50px">
+            {% endif %}
+        </td>
+        <td style="min-width:50px;text-align: center;" colspan="2" height="50px">
+            {% if firmaSecretaria is not null %}
+                <img src="{{ firmaSecretaria }}" height="50px">
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:19px;">
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if director is not null %}
+                {{ director.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if secretaria is not null %}
+                {{ secretaria.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Director(a) de División de Estudios Superiores</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Secretario(a) Académico(a)</nobr>
+        </td>
+    </tr>
+</table>
+

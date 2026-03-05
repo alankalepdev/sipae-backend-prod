@@ -1,0 +1,51 @@
+AppBundle\Entity\CalificacionesMovilidadCurricular:
+    type: entity
+    table: calificaciones_movilidad_curricular
+    indexes:
+        IDX_16A6F0261937970:
+            columns:
+                - id_movilidad
+        IDX_16A6F06F0DD990:
+            columns:
+                - id_doc_firma_simple
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        calificacion:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+        fechaCulminacion:
+            type: datetime
+            nullable: true
+            column: fecha_culminacion
+    manyToOne:
+        idMovilidad:
+            targetEntity: MovilidadCurricular
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDocFirmaSimple:
+            targetEntity: DocumentoFirmaSimple
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_doc_firma_simple:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,49 @@
+AppBundle\Entity\MateriasInteresadoMovilidadExterna:
+    type: entity
+    table: materias_interesado_movilidad_externa
+    indexes:
+        IDX_9A4FE616B36DFBF4:
+            columns:
+                - id_materia
+        IDX_9A4FE616F8D2EA7A:
+            columns:
+                - id_interesado_movilidad_externa
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        materiaConvalida:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+            column: materia_convalida
+    manyToOne:
+        idMateria:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idInteresadoMovilidadExterna:
+            targetEntity: InteresadoMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_interesado_movilidad_externa:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

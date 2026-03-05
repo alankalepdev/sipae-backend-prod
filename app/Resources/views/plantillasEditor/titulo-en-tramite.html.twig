@@ -1,0 +1,148 @@
+<p class="MsoNormal" style="text-align: right;" align="right">
+    <strong>
+    <span style="mso-bidi-font-size: 13.0pt; font-family: 'Calibri',sans-serif; font-variant: small-caps; color: #660033; letter-spacing: 1.0pt; mso-effects-shadow-color: black; mso-effects-shadow-alpha: 40.0%; mso-effects-shadow-dpiradius: 4.0pt; mso-effects-shadow-dpidistance: 3.0pt; mso-effects-shadow-angledirection: 2700000; mso-effects-shadow-align: topleft; mso-effects-shadow-pctsx: 100.0%; mso-effects-shadow-pctsy: 100.0%; mso-effects-shadow-anglekx: 0; mso-effects-shadow-angleky: 0; mso-ansi-language: ES-MX;">Direcci&oacute;n de Docencia
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: right;" align="right">
+    <em>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217; mso-ansi-language: ES-MX;">DE/CN012/16
+    </span>
+    </em>
+    <em>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">.
+    </span>
+    </em>
+  <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: right;" align="right">
+  <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+  <span style="font-family: 'Calibri',sans-serif; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; font-variant: small-caps; letter-spacing: 1.0pt; background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217; mso-ansi-language: ES-MX;">A Quien Corresponda
+    </span>
+    </strong>
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; font-variant: small-caps; letter-spacing: 1.0pt; mso-ansi-language: ES-MX;">.-
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: justify; line-height: 150%;">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; La que
+      suscribe Directora de Docencia de El Colegio de San Luis da CONSTANCIA
+      que,<strong><span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ estudiantes.idDatosPersonales.getNombreCompleto() }}</span>,
+    </strong> aprob&oacute; su examen
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idPromocion is not null and estudiantes.idPromocion.idProgramaDocente is not null and
+        estudiantes.idPromocion.idProgramaDocente.idNivelEstudios is not null %}
+        {{ estudiantes.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 1 ? 'profesional' : 'de grado' }}{% endif %}{% endspaceless %}
+    </span>de
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idPromocion is not null and
+        estudiantes.idPromocion.idProgramaDocente is not null %}
+        {{ estudiantes.idPromocion.idProgramaDocente.getDescripcion() }}{% endif %}{% endspaceless %}</span>,
+      con la defensa de la tesis:
+    <em><span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">&quot;{{ comiteTutorial.getTituloTesis() }}&quot;</span>,
+    </em>realizada el d&iacute;a
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if comiteTutorial.idExamenGrado is not null and
+        comiteTutorial.idExamenGrado.getFechaExamen() is not null%}
+        {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('d') }} de
+        {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('F')|replace({
+            'January'  : 'Enero',
+            'February'  : 'Febrero',
+            'March'  : 'Marzo',
+            'April'  : 'Abril',
+            'May'  : 'Mayo',
+            'June'  : 'Junio',
+            'July'  : 'Julio',
+            'August'  : 'Agosto',
+            'September'  : 'Septiembre',
+            'October'  : 'Octubre',
+            'November'  : 'Noviembre',
+            'December'  : 'Diciembre'
+        })|lower }} de {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('Y') }}{% endif %}{% endspaceless %}</span>,
+      seg&uacute;n consta en el acta de examen correspondiente.
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: justify; line-height: 150%;">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Asimismo, hago de su conocimiento que la expedici&oacute;n del
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idPromocion is not null and estudiantes.idPromocion.idProgramaDocente is not null and
+        estudiantes.idPromocion.idProgramaDocente.idNivelEstudios is not null%}
+        {{ estudiantes.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 1 ? 'Título' : 'Grado' }} de
+        {{ estudiantes.idPromocion.idProgramaDocente.idNivelEstudios.getDescripcion()|capitalize }}{% endif %}{% endspaceless %}
+    </span>se encuentra actualmente en tr&aacute;mite.
+  </span>
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: justify; line-height: 150%;">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; A petici&oacute;n
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{% spaceless %}{% if estudiantes.idDatosPersonales.idSexo is not null %}
+            {{ estudiantes.idDatosPersonales.idSexo.getId() == 2 ? 'de la' : 'del' }}{% endif %}
+            interesad{% if estudiantes.idDatosPersonales.idSexo is not null %}
+                {{- estudiantes.idDatosPersonales.idSexo.getId() == 2 ? 'a' : 'o' }}{% endif %}{% endspaceless %}</span>,
+      se expide la presente constancia en la ciudad de San Luis Potos&iacute;, S.L.P., M&eacute;xico a los
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ diaLetra|lower }}
+    </span>d&iacute;as del mes de
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ 'now'|date('F')|replace({
+            'January'  : 'Enero',
+            'February'  : 'Febrero',
+            'March'  : 'Marzo',
+            'April'  : 'Abril',
+            'May'  : 'Mayo',
+            'June'  : 'Junio',
+            'July'  : 'Julio',
+            'August'  : 'Agosto',
+            'September'  : 'Septiembre',
+            'October'  : 'Octubre',
+            'November'  : 'Noviembre',
+            'December'  : 'Diciembre'
+        })|lower }}
+    </span>del a&ntilde;o
+    <span style="background: #D9D9D9; mso-shading-themecolor: background1; mso-shading-themeshade: 217;">{{ anioLetra|lower }}</span>.
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: center; line-height: 150%;" align="center">&nbsp;
+</p>
+<p class="MsoNormal" style="text-align: center; line-height: 150%;" align="center">
+  <span lang="PT-BR" style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: PT-BR;">&nbsp;
+  </span>
+  <span lang="PT-BR" style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: PT-BR;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: center; line-height: 150%;" align="center">
+  <span lang="PT-BR" style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: PT-BR;">A t e n t a m e n t e
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+    <strong>
+    <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;"><br><br><br>
+        <br>{% if director is not null %}{{ director.getNombreCompleto() }}{% endif %}
+    </span>
+    </strong>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+  <span style="mso-bidi-font-size: 11.0pt; font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; letter-spacing: 1.0pt; mso-ansi-language: ES-MX;">Director(a) .-
+  </span>
+</p>
+<p class="MsoNormal" style="text-align: center;" align="center">
+  <span style="font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal">
+  <span style="font-size: 10.0pt; font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p class="MsoNormal">
+  <span style="font-size: 10.0pt; font-family: 'Calibri',sans-serif; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX;">&nbsp;
+  </span>
+</p>
+<p>
+  <span style="font-family: 'Calibri',sans-serif; mso-fareast-font-family: 'Times New Roman'; mso-bidi-font-family: Arial; mso-ansi-language: ES-MX; mso-fareast-language: ES; mso-bidi-language: AR-SA;">c.c. Expediente
+  </span>
+  <span style="font-size: 12.0pt; font-family: 'Calibri',sans-serif; mso-fareast-font-family: 'Times New Roman'; mso-bidi-font-family: 'Times New Roman'; mso-ansi-language: ES-MX; mso-fareast-language: ES; mso-bidi-language: AR-SA;">&nbsp;
+  </span>
+</p>

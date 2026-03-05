@@ -1,0 +1,115 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de solicitudes de servicio</nobr>
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;social </nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Matrícula</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Nombre completo</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Tipo de servicio</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:110px">
+            <nobr>Fecha de solicitud</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:90px">
+            <nobr>Estatus</nobr>
+        </td>
+    </tr>
+    {% for servicioSocial in servicioSociales %}
+        <tr>
+            <td style="font-size:9px; min-width:50px">
+                {% if servicioSocial.idSolicitudServicio is not null %}
+                    {{servicioSocial.idSolicitudServicio.idEstudiante.idMatricula.getMatriculaCompleta()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if servicioSocial.idSolicitudServicio is not null %}
+                    {{servicioSocial.idSolicitudServicio.idEstudiante.idDatosPersonales.getNombreCompleto()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if servicioSocial.idSolicitudServicio is not null %}
+                    {{servicioSocial.idSolicitudServicio.getInstitucion()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if servicioSocial.idSolicitudServicio is not null %}
+                    {{servicioSocial.idSolicitudServicio.getFechaSolicitud|date("d/m/Y")}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if servicioSocial.idSolicitudServicio is not null %}
+                    {{servicioSocial.idSolicitudServicio.idEstatus.getValor()}}
+                {% endif %}
+            </td>
+
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

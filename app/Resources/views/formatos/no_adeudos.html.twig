@@ -1,0 +1,231 @@
+<body>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table>
+    <tr style="height: 20px;">
+        <td>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;color: #a41e22;
+        border-top: small;border-top-color: gray;border-left: small;border-left-color: gray;border-right: small;border-right-color: gray;"
+            colspan="2">
+        </td>
+        <td>
+        </td>
+    </tr>
+    <tr style="height: 50px;">
+        <td>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:20px;font-weight:bold;min-width:50px;color: #a41e22;
+        border-left: small;border-left-color: gray;border-right: small;border-right-color: gray;"
+        colspan="2">
+            CARTA DE NO ADEUDO
+        </td>
+        <td>
+        </td>
+    </tr>
+    <tr style="height: 20px;">
+        <td>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;color: #a41e22;
+        border-bottom: small;border-bottom-color: gray;border-left: small;border-left-color: gray;border-right: small;border-right-color: gray;"
+            colspan="2">
+        </td>
+        <td>
+        </td>
+    </tr>
+</table>
+<p style="font-family:Book Antiqua;font-size:11px;">
+Motivo: <span style="color: #a41e22">{{ cartaNoAdeudo.idSolicitud.getMotivo() }}</span><br>
+Se hace constar que: <span style="color: #a41e22">{{ cartaNoAdeudo.idSolicitud.idEstudiante.idDatosPersonales.getNombreCompleto() }}</span><br>
+Con matr&iacute;cula: <span style="color: #a41e22">{{ cartaNoAdeudo.idSolicitud.idEstudiante.idMatricula.getMatriculaCompleta() }}</span><br>
+No tiene adeudo alguno en el departamento de referencia:
+</p>
+<table style="border: small;border-top-color: gray;border-bottom-color: gray;border-left-color: gray;border-right-color: gray;">
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray">
+            {% if biblioteca is not null %}
+                {{ biblioteca.idFirmaSimple.getFirma() }}<br>
+                {{ usrBiblioteca.getNombreCompleto() }}<br>
+                {% spaceless %}<span style="font-weight: normal;font-size: 8px;">
+                    {{ biblioteca.getFecha()|date('d/m/Y') }} &nbsp;&nbsp;&nbsp;&nbsp; {{ biblioteca.getHora()|date('H:i') }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ biblioteca.getIp() }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ usrBiblioteca.getUsername() }}
+                    </span>{% endspaceless %}
+            {% endif %}
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;">
+            {% if utic is not null %}
+                {{ utic.idFirmaSimple.getFirma() }}<br>
+                {{ usrUtic.getNombreCompleto() }}<br>
+                {% spaceless %}<span style="font-weight: normal;font-size: 8px;">
+                    {{ utic.getFecha()|date('d/m/Y') }} &nbsp;&nbsp;&nbsp;&nbsp; {{ utic.getHora()|date('H:i') }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ utic.getIp() }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ usrUtic.getUsername() }}
+                    </span>{% endspaceless %}
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;
+            border-right: small gray;border-bottom: small gray;">
+            BIBLIOTECA
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;
+            border-right: small gray;border-bottom: small gray;">
+            UNIDAD DE TECNOLOG&Iacute;AS DE INFORMACI&Oacute;N
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" >
+            {% if finanzas is not null %}
+                {{ finanzas.idFirmaSimple.getFirma() }}<br>
+                {{ usrFinanzas.getNombreCompleto() }}<br>
+                {% spaceless %}<span style="font-weight: normal;font-size: 8px;">
+                    {{ finanzas.getFecha()|date('d/m/Y') }} &nbsp;&nbsp;&nbsp;&nbsp; {{ finanzas.getHora()|date('H:i') }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ finanzas.getIp() }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ usrFinanzas.getUsername() }}
+                    </span>{% endspaceless %}
+            {% endif %}
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" >
+            {% if rms is not null %}
+                {{ rms.idFirmaSimple.getFirma() }}<br>
+                {{ usrRms.getNombreCompleto() }}<br>
+                {% spaceless %}<span style="font-weight: normal;font-size: 8px;">
+                    {{ rms.getFecha()|date('d/m/Y') }} &nbsp;&nbsp;&nbsp;&nbsp; {{ rms.getHora()|date('H:i') }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ rms.getIp() }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ usrRms.getUsername() }}
+                    </span>{% endspaceless %}
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+            border-right: small gray;" height="40px">
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;
+            border-right: small gray;border-bottom: small gray;">
+            PRESUPUESTO Y FINANZAS
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;
+            border-right: small gray;border-bottom: small gray;">
+            RECURSOS MATERIALES Y SERVICIOS
+        </td>
+    </tr>
+</table>
+<br><br>
+<table>
+    <tr style="height: 20px;">
+        <td>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;color: #555555;
+        border-top: small;border-top-color: gray;border-left: small;border-left-color: gray;border-right: small;border-right-color: gray;"
+            colspan="2">
+        </td>
+        <td>
+        </td>
+    </tr>
+    <tr style="height: 50px;">
+        <td>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;
+        border-left: small;border-left-color: gray;border-right: small;border-right-color: gray;"
+            colspan="2" height="100px">SELLO DE RECIBIDO<br>
+            {% if docencia is not null %}
+                {{ docencia.idFirmaSimple.getFirma() }}<br>
+                {{ usrDocencia.getNombreCompleto() }}<br>
+                {% spaceless %}<span style="font-weight: normal;font-size: 8px;">
+                    {{ docencia.getFecha()|date('d/m/Y') }} &nbsp;&nbsp;&nbsp;&nbsp; {{ docencia.getHora()|date('H:i') }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ docencia.getIp() }}
+                    &nbsp;&nbsp;&nbsp;&nbsp; {{ usrDocencia.getUsername() }}
+                </span>{% endspaceless %}
+            {% endif %}
+        </td>
+        <td>
+        </td>
+    </tr>
+    <tr style="height: 20px;">
+        <td>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:10px;font-weight:bold;min-width:50px;
+        border-bottom: small;border-bottom-color: gray;border-left: small;border-left-color: gray;border-right: small;border-right-color: gray;"
+            colspan="2">
+            DOCENCIA
+        </td>
+        <td>
+        </td>
+    </tr>
+</table>
+<p style="text-align: justify;font-family:Book Antiqua;font-size:11px;">
+    Correspondiente
+    {% spaceless %}
+        {% if cartaNoAdeudo.idSolicitud.idEstudiante.idDatosPersonales.idSexo is not null %}
+            {{ cartaNoAdeudo.idSolicitud.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ? 'a la interesada' : 'al interesado' }}
+        {% endif %}
+    {% endspaceless %}
+    recabar las firmas de constancia de no adeudo en cada una de las &aacute;reas y entregarlo por &uacute;ltimo a la
+    Direcci&oacute;n de División de Estudios Superiores.
+</p>
+<p style="text-align: right;font-family:Book Antiqua;font-size:11px;">
+    San Lu&iacute;s Potos&iacute;, S.L.P., a {{'now'|date('d')}} de {{'now'|date('F')|replace({
+        'January'  : 'Enero',
+        'February'  : 'Febrero',
+        'March'  : 'Marzo',
+        'April'  : 'Abril',
+        'May'  : 'Mayo',
+        'June'  : 'Junio',
+        'July'  : 'Julio',
+        'August'  : 'Agosto',
+        'September'  : 'Septiembre',
+        'October'  : 'Octubre',
+        'November'  : 'Noviembre',
+        'December'  : 'Diciembre'
+    })}} de {{'now'|date('Y')}}.
+</p>
+</body>

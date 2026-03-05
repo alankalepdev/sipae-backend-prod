@@ -1,0 +1,100 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td colspan="4" style="font-family:Book Antiqua;text-align:center;font-size:26px;font-weight:bold;min-width:50px;">
+            <br><br><br>
+            <img src="img/formatos/logo.png " width="140px"><br>
+            <nobr>
+                <div style="text-transform:uppercase;">CONSTANCIA</div>
+            </nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td colspan="4" style="font-family:Book Antiqua;text-align:center;font-size:18px;font-weight:bold;min-width:50px;">
+                <nobr><br>&nbsp;&nbsp;Servicio Social </nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td colspan="4" style="text-align:right;font-size:12px;min-width:50px">
+            <nobr><br><br><br><br>
+                San Luis Potos&iacute;, S.L.P. a
+                    {{'now'|date('d')}} de {{'now'|date('F')|replace({
+                        'January'  : 'Enero',
+                        'February'  : 'Febrero',
+                        'March'  : 'Marzo',
+                        'April'  : 'Abril',
+                        'May'  : 'Mayo',
+                        'June'  : 'Junio',
+                        'July'  : 'Julio',
+                        'August'  : 'Agosto',
+                        'September'  : 'Septiembre',
+                        'October'  : 'Octubre',
+                        'November'  : 'Noviembre',
+                        'December'  : 'Diciembre'
+                    })}} de {{'now'|date('Y')}}.<br>
+            </nobr>
+        </td>
+    </tr>
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td colspan="4" style="font-size:12px; min-width:50px">
+            <nobr><br><br><br>
+                Por medio de la presente hacemos constar que
+                {% if servicioSocial.idSolicitudServicio.idEstudiante.idDatosPersonales.idSexo is not null %}
+                    {{ servicioSocial.idSolicitudServicio.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ?
+                       'la Srita.' :
+                       'el Sr.'
+                    }}
+                {% endif %}
+            </nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td colspan="4" style="font-size:12px; min-width:50px;">
+            <br><br>
+            <nobr><br>&nbsp;
+                {{servicioSocial.idSolicitudServicio.idEstudiante.idDatosPersonales.getNombreCompleto()}}.
+            </nobr>
+        </td>
+    </tr>
+    <hr>
+    <tr style="height:0px;">
+        <td colspan="4" style="font-size:12px; min-width:50px">
+            <nobr><br><br><br>Cumpli&oacute; satisfactoriamente con el Servicio Social dispuesto por la legislaci&oacute;n vigente de
+                la Ley Reglamentaria del art. 5º. Constitucional para las instituciones de educaci&oacute;n superior en
+                la carrera de {{servicioSocial.idSolicitudServicio.idEstudiante.idUsuario.idProgramaDocente.getDescripcion()}}.
+            </nobr>
+        </td>
+    </tr>
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:18px;">
+        <td style="min-width:50px" colspan="4">
+            <nobr><br><br><br><br><br></nobr>
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;" colspan="4">Atentamente</td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;" height="50px" colspan="4">
+             {% if firmaCoordinador is not null %}
+                 <img src="{{ firmaCoordinador }}" height="50px">
+             {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;" colspan="4">
+            {% if coordinador is not null %}
+                {{ coordinador.getNombreCompleto }}<br>
+            {% endif %}
+            DIRECTOR(A) DE División de Estudios Superiores
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px" colspan="4">
+            <nobr><br><br><br></nobr>
+        </td>
+    </tr>
+</table>
+<p style="font-size: 8.0pt; text-transform:uppercase;">Este documento no requiere trámites adicionales de legalización de conformidad con lo establecido en el artículo 52 de la ley de ciencia y tecnología.</p>

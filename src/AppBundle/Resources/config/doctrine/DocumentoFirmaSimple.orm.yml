@@ -1,0 +1,54 @@
+AppBundle\Entity\DocumentoFirmaSimple:
+    type: entity
+    table: documento_firma_simple
+    indexes:
+        IDX_D651B6B8FB1D0199:
+            columns:
+                - id_firma_simple
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fecha:
+            type: datetime
+            nullable: true
+        hora:
+            type: datetime
+            nullable: true
+        ip:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        hostname:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        firmasSimples:
+            type: array
+            nullable: true
+            length: null
+            options:
+                fixed: false
+            column: firmas_simples
+    manyToOne:
+        idFirmaSimple:
+            targetEntity: FirmaSimple
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_firma_simple:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

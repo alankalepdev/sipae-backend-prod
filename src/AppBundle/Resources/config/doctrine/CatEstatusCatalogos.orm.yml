@@ -1,0 +1,38 @@
+AppBundle\Entity\CatEstatusCatalogos:
+    type: entity
+    table: cat_estatus_catalogos
+    indexes:
+        IDX_1E9D6637B77787D0:
+            columns:
+                - id_catalogo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        valor:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        activo:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idCatalogo:
+            targetEntity: CatCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_catalogo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

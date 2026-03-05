@@ -1,0 +1,105 @@
+<style type="text/css">
+table {border-collapse: separate;border-spacing:  0px;}
+.tabla td,tr {border:black 1px solid;}
+.celda{border-bottom-style:  solid black; font-weight: bold;}
+.talbe{margin-bottom: 10px;}
+.seccion-1{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: bolder   ; }
+.seccion-2{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-3{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-4{ font-size: 20px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-5{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: none     ; }
+.seccion-6{ font-size: 14px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-7{ font-size: 14px; font-family: Century Gothic    ; font-style : italic   ; }
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.firmas img {height: 50px; width: 150px;}
+p{font-size: 8px;  font-family: arial,sans-serif ; text-align: justify;}
+</style>
+
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px;text-align: center;" colspan="2" height="50px">
+        </td>
+        <td style="min-width:50px;text-align: center;" colspan="2" height="50px">
+            {% if firmaCoordinador is not null %}
+                <img src="{{ firmaCoordinador }}" height="50px">
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:19px;" class="firmas-1">
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            
+        </td>
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if coordinador is not null %}
+                {{ coordinador.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Coordinador(a) de {{ materiaImpartida.idPromocion.idProgramaDocente.getDescripcion() }}</nobr>
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>
+

@@ -1,0 +1,45 @@
+AppBundle\Entity\ListasAsistenciaInduccion:
+    type: entity
+    table: listas_asistencia_induccion
+    indexes:
+        IDX_F9A97A7AFB0D0145:
+            columns:
+                - id_tipo
+        IDX_F9A97A7A6906181E:
+            columns:
+                - id_sala
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        horario:
+            type: datetime
+            nullable: false
+    manyToOne:
+        idSala:
+            targetEntity: Salas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_sala:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipo:
+            targetEntity: CatTipoListaAsistencia
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

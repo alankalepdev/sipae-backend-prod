@@ -1,0 +1,67 @@
+AppBundle\Entity\Folios:
+    type: entity
+    table: folios
+    indexes:
+        IDX_6BDD5D95D6B9C1D:
+            columns:
+                - id_promocion
+        IDX_6BED8D94BB2D0148:
+            columns:
+                - id_estudiante
+        IDX_6BED9B1451BDD7F8:
+            columns:
+                - id_tipo_folio
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        consecutivo1:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        consecutivo2:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+    manyToOne:
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoFolio:
+            targetEntity: TiposFolios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_folio:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

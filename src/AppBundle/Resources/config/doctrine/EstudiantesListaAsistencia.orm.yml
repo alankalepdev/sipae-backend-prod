@@ -1,0 +1,45 @@
+AppBundle\Entity\EstudiantesListaAsistencia:
+    type: entity
+    table: estudiantes_lista_asistencia
+    indexes:
+        IDX_7F46C2F49EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_7F46C2F42A40B9B5:
+            columns:
+                - id_lista_asistencia
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        asitio:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idListaAsistencia:
+            targetEntity: ListasAsistenciaInduccion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_lista_asistencia:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

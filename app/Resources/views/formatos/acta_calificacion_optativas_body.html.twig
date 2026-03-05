@@ -1,0 +1,57 @@
+<style>
+.tabla td,tr {border:black 1px solid;}
+.celda{border-bottom-style:  solid black; font-weight: bold;}
+.talbe{margin-bottom: 10px;}
+.seccion-1{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: bolder   ; }
+.seccion-2{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-3{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-4{ font-size: 20px; font-family: Century Gothic    ; font-weight: none     ; }
+.seccion-5{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: none     ; }
+.seccion-6{ font-size: 14px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-7{ font-size: 14px; font-family: Century Gothic    ; font-style : italic   ; }
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.firmas img {height: 50px; width: 150px;}
+p{font-size: 8px;  font-family: arial,sans-serif ; text-align: justify;}
+</style>
+
+<div>&nbsp;</div>
+<div class="seccion-6">
+        {{materiaOptativaTabla}}
+    </div>
+    <table cellspacing=0 class="tabla" style="border:gray solid 1px;">
+    <tr style="height:38px; width: 20px;">
+        <td style="vertical-align:center;font-family:Century Gothic;text-align:center;font-size:12px;background-color:#E6E6E6;font-weight:bold;width:9%">No.</td>
+        <td style="vertical-align:center;font-family:Century Gothic;text-align:center;font-size:12px;background-color:#E6E6E6;font-weight:bold;width:53%">
+
+            Nombre del Alumno
+
+        </td>
+        <td style="vertical-align:center;font-family:Century Gothic;text-align:center;font-size:12px;background-color:#E6E6E6;font-weight:bold;width:20%">
+
+            Calificaci&oacute;n numérica
+
+        </td>
+        <td style="vertical-align:center;font-family:Century Gothic;text-align:center;font-size:12px;background-color:#E6E6E6;font-weight:bold;width:20%">
+            Calificaci&oacute;n con letra
+        </td>
+    </tr>
+    {% set loopIndex = arrayIndex %}
+    {% for key,estudiante in estudiantes %}
+        <tr>
+            <td style="min-width:50px">{{loopIndex}}</td>
+            <td style="min-width:50px">{{key}}</td>
+            <td style="min-width:50px">
+                {% if estudiante.getCalificacionRevision() is not null and estudiante.getCalificacionRevision() != 0 %}
+                    {{estudiante.getCalificacionRevision()|number_format(0)}}
+                {% else %}
+                    {{ estudiante.getCalificacionOrdinaria() }}
+                {% endif %}
+            </td>
+            <td style="min-width:50px">{{ estudiante.getCalificacionConLetra() }}</td>
+        </tr>
+        {% set loopIndex = loopIndex + 1 %}
+    {% endfor %}
+    </table>
+
+    <div>&nbsp;</div>

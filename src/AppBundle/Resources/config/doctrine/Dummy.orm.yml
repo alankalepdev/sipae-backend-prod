@@ -1,0 +1,65 @@
+AppBundle\Entity\Dummy:
+    type: entity
+    table: dummy
+    indexes:
+        IDX_4FF4F23F956257E0:
+            columns:
+                - id_archivo_fotografia
+        IDX_4FF4F23F50BDD1F3:
+            columns:
+                - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        primerApellido:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: primer_apellido
+        segundoApellido:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: segundo_apellido
+        activo:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idArchivoFotografia:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_fotografia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

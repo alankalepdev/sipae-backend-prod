@@ -1,0 +1,100 @@
+<body>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<p style="font-family: Book Antiqua;font-size:11px;text-align: right;">
+    <b>Coordinación {{coordinador.getIdProgramaDocente().getDescripcion()}}</b><br>
+    San Luis Potos&iacute;, S.L.P., a {{'now'|date('d')}} de {{'now'|date('F')|replace({
+        'January'  : 'Enero',
+        'February'  : 'Febrero',
+        'March'  : 'Marzo',
+        'April'  : 'Abril',
+        'May'  : 'Mayo',
+        'June'  : 'Junio',
+        'July'  : 'Julio',
+        'August'  : 'Agosto',
+        'September'  : 'Septiembre',
+        'October'  : 'Octubre',
+        'November'  : 'Noviembre',
+        'December'  : 'Diciembre'
+    })}} de {{'now'|date('Y')}}.<br>
+</p><br>
+<p style="font-family: Book Antiqua;font-size:11px;font-weight:bold;">
+    C. {{ estudiante.idDatosPersonales.getNombreCompleto() }}<br>
+    P r e s e n t e .-
+</p><br><p></p><br>
+<p style="font-family: Book Antiqua;font-size:11px;text-align: justify;text-indent: 20px;">
+    En el marco de los criterios acad&eacute;micos que sustentan el programa docente y de la
+    convocatoria p&uacute;blica emitida, el Comit&eacute; Evaluador de Admisi&oacute;n al(a la)
+    {{ estudiante.idPromocion.idProgramaDocente.getDescripcion() }}
+    ({{ estudiante.idPromocion.idPeriodoEscolarInicio.getAnio() }}-{{ estudiante.idPromocion.idPeriodoEscolarFin.getAnio() }})
+    despu&eacute;s de haber revisado, valorado y discutido los antecedentes acad&eacute;micos;
+    la pertinencia, viabilidad y sustento te&oacute;rico-metodol&oacute;gico del anteproyecto
+    de investigaci&oacute;n presentado,
+    {% if estudiante.idEstatus.id == 1101 %}
+        as&iacute; como los resultados de la entrevista con los profesores del programa,
+    {% endif %}
+    emiti&oacute; dictamen no favorable a su solicitud de ingreso; toda vez que:
+</p><br>
+{% if comentarios is not null %}
+    <ul style="font-family: Book Antiqua;font-size:10px;text-align: justify;font-style: italic;" type="square">
+        <li>
+            {{ comentarios }}
+        </li>
+    </ul>
+{% endif %}
+<p style="font-family: Book Antiqua;font-size:11px;text-align: justify;text-indent: 20px;">
+    Agradecemos el inter&eacute;s mostrado por nuestro programa docente y en adjunto le
+    remitimos los documentos presentados para participar en el proceso.
+</p><br><p></p><br>
+<table style="font-size:11px;text-align: center;">
+    <tr>
+        <td style="font-size:11px;min-width:50px;"></td>
+        <td style="font-family: Book Antiqua;font-size:11px;min-width:50px;">
+            Atentamente,
+        </td>
+        <td style="font-size:11px;min-width:50px;"></td>
+    </tr>
+    <tr>
+        <td style="font-size:11px;min-width:50px;"></td>
+        <td style="font-size:11px;min-width:50px;text-align: center;" height="70px">
+            {% if firmaCoordinador is not null %}
+                <img src="{{ firmaCoordinador }}" height="50px">
+            {% endif %}
+        </td>
+        <td style="font-size:11px;min-width:50px;"></td>
+    </tr>
+    <tr>
+        {#<td style="font-size:11px;min-width:50px;"></td>#}
+        <td style="font-family: Book Antiqua;font-size:11px;text-align:center;" colspan="3">
+            <b>
+                {% if coordinador is not null %}
+                    {{ coordinador.getNombreCompleto() }}
+                {% endif %}
+            </b>
+            
+            <br>
+            Coordinador {{coordinador.getIdProgramaDocente().getDescripcion()}}
+        </td>
+        {#<td style="font-size:11px;min-width:50px;"></td>#}
+    </tr>
+</table><br>
+<p style="font-family: Book Antiqua;font-size:10px;text-align: justify;text-indent: 0px;">
+    c.c. Expediente
+</p>
+<table>
+    <tr><td style="font-size: 100px;"></td></tr>
+</table>
+</body>

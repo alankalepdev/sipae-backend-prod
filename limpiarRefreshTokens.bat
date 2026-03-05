@@ -1,0 +1,1 @@
+php D:servicios/htdocs/sipae-backend-prod/bin/console gesdinet:jwt:clear

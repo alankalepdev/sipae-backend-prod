@@ -1,0 +1,102 @@
+AppBundle\Entity\ApoyosEconomicos:
+    type: entity
+    table: apoyos_economicos
+    indexes:
+        IDX_211A5C3A9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_211A5C3A1329CF7:
+            columns:
+                - id_beca
+        IDX_211A5C3A1329TY7:
+            columns:
+                - id_fuente_apoyo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fuenteApoyo:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: fuente_apoyo
+        conceptoApoyo:
+            type: string
+            nullable: true
+            length: 250
+            options:
+                fixed: false
+            column: concepto_apoyo
+        cantidad:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        fecha:
+            type: datetime
+            nullable: true
+        numeroBeca:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        numeroApoyo:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        cvuConacyt:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        observaciones:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idBeca:
+            targetEntity: Becas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_beca:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idFuenteApoyo:
+            targetEntity: CatFuenteApoyo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_fuente_apoyo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

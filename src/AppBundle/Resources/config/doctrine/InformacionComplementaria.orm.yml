@@ -1,0 +1,48 @@
+AppBundle\Entity\InformacionComplementaria:
+    type: entity
+    table: informacion_complementaria
+    indexes:
+        IDX_5C3052789A1F9C0B:
+            columns:
+                - id_medio_difusion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        actividades:
+            type: text
+            nullable: false
+            length: -1
+            options:
+                fixed: false
+        otro:
+            type: string
+            nullable: true
+            length: 250
+            options:
+                fixed: false
+
+        nombreAnteproyecto:
+            type: string
+            nullable: true
+            length: 1500
+            options:
+                fixed: false
+    manyToOne:
+        idMedioDifusion:
+            targetEntity: CatMediosDifusion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_medio_difusion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

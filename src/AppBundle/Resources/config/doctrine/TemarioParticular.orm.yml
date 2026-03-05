@@ -1,0 +1,53 @@
+AppBundle\Entity\TemarioParticular:
+    type: entity
+    table: temario_particular
+    indexes:
+        IDX_BF121228B36DRJ45:
+            columns:
+                - id_archivo_temario
+        IDX_BF121228B36DRJ46:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        horasCampo:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        comentarios:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+    manyToOne:
+        idArchivoTemario:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_temario:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

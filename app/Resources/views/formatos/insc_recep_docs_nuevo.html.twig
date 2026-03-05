@@ -1,0 +1,87 @@
+
+<table class="" cellspacing="0">
+<tr style="height:0px;">
+    <td style="min-width:50px">
+        <img src="img/formatos/logo.png " width="180px">
+    </td>
+    <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+        colspan="3">
+    </td>
+</tr>
+<tr style="height:25px;">
+    <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px"
+        colspan="4">
+    </td>
+</tr>
+</table>
+<p style="font-family:Book Antiqua;text-align:center;font-size:11px;">
+    FORMATO INSCRIPCI&Oacute;N-RECEPCI&Oacute;N DE DOCUMENTOS<br>
+    PARA ESTUDIANTES DE NUEVO INGRESO A LA
+</p>
+<p style="font-family:Book Antiqua;text-align:center;font-size:11px;color: #a41e22;">
+    {{ estudiante.idPromocion.getConsecutivo() }}&ordf; PROMOCI&Oacute;N DE<br>
+    {{ programa|upper }}<br>
+    <span style="font-family:Book Antiqua;text-align:center;font-size:11px;color: #6c6159;">
+        ({{ estudiante.idPromocion.idPeriodoEscolarInicio.getAnio() }}-{{ estudiante.idPromocion.idPeriodoEscolarFin.getAnio() }})
+    </span>
+</p>
+<p style="font-family:Book Antiqua;text-align:left;font-size:11px;">
+    Nombre del (de la) estudiante: <strong>{{ estudiante.idDatosPersonales.getNombreCompleto() }}</strong>
+</p>
+
+<table cellspacing=0 class="tabla" style="border:gray solid 1px; font-size: 10px;" >
+    <tr>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 25px; text-align: center; line-height: 25px; width: 43%; border:gray solid 1px;">
+            DOCUMENTOS
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 25px; text-align: center; line-height: 25px; width: 14%; border:gray solid 1px;">
+            ENTREGADO
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 25px; text-align: center; line-height: 25px; width: 43%; border:gray solid 1px;">
+            COMENTARIOS
+        </td>
+    </tr>
+    {% for documento in estudianteDocumentos %}
+        <tr>
+            <td style="font-family:Book Antiqua;text-align:left;font-size:11px;min-width:50px; border:gray solid 1px;  width: 43%;">
+                {{ documento.idTipoDocumento.getValor() }}
+            </td>
+            <td style="font-family:Book Antiqua;text-align:left;font-size:11px;min-width:50px; border:gray solid 1px;  width: 14%;text-align: center;">
+                {% if documento.getEntregado() %}
+                    X
+                {% endif %}
+            </td>
+            <td style="font-family:Book Antiqua;text-align:left;font-size:11px;min-width:50px; border:gray solid 1px;  width: 43%;">
+                {{ documento.getComentarios() }}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<p><br></p>
+<table border="0">
+    <tr>
+        <td colspan="4" style="width:25%; height:100px; text-align: center; font-family:Book Antiqua;">
+        </td>
+        <td colspan="4" style="border:gray solid 1px; font-size: 10px; width:50%; height:100px; text-align: center; font-family:Book Antiqua; color:#9a9a9a;">
+            Sello de recibido
+        </td>
+                <td colspan="4" style="width:25%; height:100px; text-align: center; font-family:Book Antiqua;">
+        </td>
+    </tr>
+</table>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<table class="table">
+    <tbody>
+        <tr colspan="2">
+            <td style="font-size: 9px; font-weight: bold;">c.c. Estudiante</td>
+            <td style="text-align: right; color:#4e4e4e; font-size: 9px; font-style: italic;">Dirección de División de Estudios Superiores</td>
+        </tr>
+    </tbody>
+</table>
+

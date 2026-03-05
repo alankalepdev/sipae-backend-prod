@@ -1,0 +1,84 @@
+AppBundle\Entity\ExperienciaProfesional:
+    type: entity
+    table: experiencia_profesional
+    indexes:
+        IDX_B1CA4C4CBA04B1D:
+            columns:
+                - id_tipo_experiencia
+        IDX_B1CA4C4C9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_B1CA4C4CBAFEA4C:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        titulo:
+            type: string
+            nullable: true
+            length: 2000
+            options:
+                fixed: false
+        institucion:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        responsabilidad:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        fechaInicio:
+            type: datetime
+            nullable: true
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: true
+            column: fecha_fin
+        actualmente:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoExperiencia:
+            targetEntity: CatTipoExperiencia
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_experiencia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

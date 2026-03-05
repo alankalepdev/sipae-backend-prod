@@ -1,0 +1,79 @@
+AppBundle\Entity\PracticasProfesionales:
+    type: entity
+    table: practicas_profesionales
+    indexes:
+        IDX_1977372316E7C0E7:
+            columns:
+                - id_solicitud
+        IDX_19773723AD8B6D9D:
+            columns:
+                - id_periodo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        embajada:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        fechaEnvioResolucion:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: fecha_envio_resolucion
+        respuestas:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        calendario:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        observaciones:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        representacion:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+    manyToOne:
+        idSolicitud:
+            targetEntity: SolicitudServicio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_solicitud:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodo:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

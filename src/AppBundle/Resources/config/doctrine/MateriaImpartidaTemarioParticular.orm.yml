@@ -1,0 +1,54 @@
+AppBundle\Entity\MateriaImpartidaTemarioParticular:
+    type: entity
+    table: materia_impartida_temario_particular
+    indexes:
+        IDX_5BED7D14D9B9C7E:
+            columns:
+                - id_materia_impartida
+        IDX_9BED7F91FB1D0173:
+            columns:
+                - id_temario_particular
+        IDX_9BED7F91FC1D1196:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idMateriaImpartida:
+            targetEntity: MateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia_impartida:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTemarioParticular:
+            targetEntity: TemarioParticular
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_temario_particular:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

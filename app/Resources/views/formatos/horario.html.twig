@@ -1,0 +1,125 @@
+<style type="text/css">
+.tabla td,tr,th {border:gray 1px solid;}
+.celda{border-bottom-style:  solid gray; width: 100px; font-weight: bold;}
+.table{margin-bottom: 10px;}
+.seccion-1{ font-size: 10px; color: gray ; }
+.seccion-2{ font-size: 14px; color: black; font-weight: bolder;}
+.seccion-3{ font-size: 10px; color: black; }
+.seccion-4{ font-size: 11px; color: black; }
+.seccion-5{ font-size: 11px; color: black; }
+p{font-size: 8px; color: gray; font-weight: bold;}
+</style>
+<table class="" cellspacing="0">
+<tr style="height:0px; margin-right: 30px;">
+    <td style="min-width:50px">
+        <img src="img/formatos/logo.png " width="180px">
+    </td>
+    <td style="font-family:Book Antiqua;text-align:right;font-size:20px;font-weight:bold;min-width:50px;"
+        colspan="4">Horario
+    </td>
+</tr>
+</table>
+<br><br>
+<table cellspacing=0 class="tabla" style="border:gray solid 1px;">
+    <thead>
+    <tr>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="7%">Clave</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="15%">Materia</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="15%">Titular</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="10%">Lunes</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="10%">Martes</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="10%">Mi&eacute;rcoles</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="10%">Jueves</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="10%">Viernes</th>
+        <th style="font-size: 10px;font-weight: bold;text-align: center;background-color: #f3f3f3; line-height: 25px;"
+            width="13%">Ubicaci&oacute;n</th>
+    </tr>
+    </thead>
+    <tbody class="tabla">
+    {% spaceless %}{% for eMateria in listaMaterias %}
+        <tr>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="7%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idMateria is not null %}
+                    {{- eMateria.idMateriaImpartida.idMateria.getClave() }}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="15%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idMateria is not null %}
+                    {{- eMateria.idMateriaImpartida.idMateria.getDescripcion() }}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="15%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idMateria is not null and
+                eMateria.idMateriaImpartida.idMateria.idTipo is not null %}
+                    {% if eMateria.idMateriaImpartida.idMateria.idTipo.getId() != 3 %}
+                        {% for key,value in profesoresTitulares %}
+                            {% if key == eMateria.idMateriaImpartida.getId() %}
+                                {{ value }}
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        {% if eMateria.idEstudiante is not null and eMateria.idEstudiante.idTutor is not null and
+                        eMateria.idEstudiante.idTutor.idProfesor is not null %}
+                            {{ eMateria.idEstudiante.idTutor.idProfesor.getNombreCompleto() }}
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="10%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idHorario is not null
+                and eMateria.idMateriaImpartida.idHorario.getLunesInicio != '' and
+                eMateria.idMateriaImpartida.idHorario.getLunesFin != '' %}
+                    {{- eMateria.idMateriaImpartida.idHorario.getLunesInicio() }} a
+                    {{ eMateria.idMateriaImpartida.idHorario.getLunesFin() }}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="10%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idHorario is not null
+                and eMateria.idMateriaImpartida.idHorario.getMartesInicio != '' and
+                eMateria.idMateriaImpartida.idHorario.getMartesFin != '' %}
+                    {{- eMateria.idMateriaImpartida.idHorario.getMartesInicio() }} a
+                    {{ eMateria.idMateriaImpartida.idHorario.getMartesFin() }}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="10%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idHorario is not null
+                and eMateria.idMateriaImpartida.idHorario.getMiercolesInicio != '' and
+                eMateria.idMateriaImpartida.idHorario.getMiercolesFin != '' %}
+                    {{- eMateria.idMateriaImpartida.idHorario.getMiercolesInicio() }} a
+                    {{ eMateria.idMateriaImpartida.idHorario.getMiercolesFin() }}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="10%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idHorario is not null
+                and eMateria.idMateriaImpartida.idHorario.getJuevesInicio != '' and
+                eMateria.idMateriaImpartida.idHorario.getJuevesFin != '' %}
+                    {{- eMateria.idMateriaImpartida.idHorario.getJuevesInicio() }} a
+                    {{ eMateria.idMateriaImpartida.idHorario.getJuevesFin() }}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="10%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idHorario is not null
+                and eMateria.idMateriaImpartida.idHorario.getViernesInicio != '' and
+                eMateria.idMateriaImpartida.idHorario.getViernesFin != '' %}
+                    {{- eMateria.idMateriaImpartida.idHorario.getViernesInicio() }} a
+                    {{ eMateria.idMateriaImpartida.idHorario.getViernesFin() }}
+                {% endif %}
+            </td>
+            <td style="font-size: 9px; line-height: 12px; text-align: center;" width="13%">
+                {% if eMateria.idMateriaImpartida is not null and eMateria.idMateriaImpartida.idSala is not null %}
+                    {{- eMateria.idMateriaImpartida.idSala.getDescripcion() }} -
+                    {{ eMateria.idMateriaImpartida.idSala.getUbicacion() }}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}{% endspaceless %}
+    </tbody>
+</table>

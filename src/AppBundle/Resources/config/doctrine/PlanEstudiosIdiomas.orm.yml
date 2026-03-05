@@ -1,0 +1,41 @@
+AppBundle\Entity\PlanEstudiosIdiomas:
+    type: entity
+    table: plan_estudios_idiomas
+    indexes:
+        IDX_B1074499E94EBA62:
+            columns:
+                - id_plan_estudios
+        IDX_B1074499169FD8E5:
+            columns:
+                - id_idioma_plan
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idiomaPlan:
+            targetEntity: Idiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_idioma_plan:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPlanEstudios:
+            targetEntity: PlanEstudios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_plan_estudios:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

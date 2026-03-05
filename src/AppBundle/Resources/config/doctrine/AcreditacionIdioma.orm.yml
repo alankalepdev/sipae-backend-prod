@@ -1,0 +1,91 @@
+AppBundle\Entity\AcreditacionIdioma:
+    type: entity
+    table: acreditacion_idioma
+    indexes:
+        IDX_6020EB0E9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_6020EB0E9EB5BFB8:
+            columns:
+                - id_idioma
+        IDX_2D7BB82A19E4902:
+            columns:
+                - id_nivel_idioma
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        calificacionEvaluacionDiagnostica:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+        puntosCertificado:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+        fechaVencimiento:
+            type: datetime
+            nullable: true
+            column: fecha_vencimiento
+        fechaEvaluacionDiagnostica:
+            type: datetime
+            nullable: true
+            column: fecha_evaluacion_diagnostica
+        documentoAcreditacion:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        aplicaVencimiento:
+            type: boolean
+            nullable: true
+        acreditado:
+            type: boolean
+            nullable: true
+        observaciones:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idIdioma:
+            targetEntity: Idiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_idioma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idNivelIdioma:
+            targetEntity: CatNivelIdioma
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_nivel_idioma:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

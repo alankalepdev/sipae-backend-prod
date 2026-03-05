@@ -1,0 +1,97 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de asistencia inducci&oacute;n</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:125px">
+            <nobr>Sala</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:125px">
+            <nobr>Fecha</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:125px">
+            <nobr>Horario</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:125px">
+            <nobr>Departamento</nobr>
+        </td>
+    </tr>
+    {% for asistenciaInduccion in listaAsistenciaInduccion %}
+        <tr>
+            <td style="font-size:12px; min-width:50px; text-align:center">
+                {% if asistenciaInduccion.idSala is not null %}
+                    {{asistenciaInduccion.idSala.getDescripcion}}
+                {% endif %}
+            </td>
+            <td style="font-size:12px; min-width:50px; text-align:center;">{{asistenciaInduccion.getHorario|date("d/m/Y")}}</td>
+            <td style="font-size:12px; min-width:50px; text-align:center">{{asistenciaInduccion.getHorario()|date("H:i")}} </td>
+            <td style="font-size:12px; min-width:50px; text-align:center">
+                {% if asistenciaInduccion.idTipo is not null %}
+                    {{asistenciaInduccion.idTipo.getValor}}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

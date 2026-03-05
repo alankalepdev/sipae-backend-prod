@@ -1,0 +1,41 @@
+AppBundle\Entity\EstudiantesActividad:
+    type: entity
+    table: estudiantes_actividad
+    indexes:
+        IDX_A59D9FA19EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_A59D9FA1DC70121:
+            columns:
+                - id_actividad
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idActividad:
+            targetEntity: ActividadesEvaluacionContinua
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_actividad:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

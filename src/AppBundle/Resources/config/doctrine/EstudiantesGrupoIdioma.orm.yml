@@ -1,0 +1,45 @@
+AppBundle\Entity\EstudiantesGrupoIdioma:
+    type: entity
+    table: estudiantes_grupo_idioma
+    indexes:
+        IDX_D653DB1857BB1346:
+            columns:
+                - id_grupo_idioma
+        IDX_D653DB1857BB1347:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        calificacion:
+            type: float
+            nullable: true
+    manyToOne:
+        idGrupoIdioma:
+            targetEntity: GruposIdiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_grupo_idioma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

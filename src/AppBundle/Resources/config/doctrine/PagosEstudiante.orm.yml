@@ -1,0 +1,96 @@
+AppBundle\Entity\PagosEstudiante:
+    type: entity
+    table: pagos_estudiante
+    indexes:
+        IDX_68AC61F89EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_68AC61F8FB0D0145:
+            columns:
+                - id_tipo
+        IDX_68AC61F8E0032B8F:
+            columns:
+                - id_forma
+        IDX_68AC61F850BDD1F3:
+            columns:
+                - id_estatus
+        IDX_68AC31F850BDD2A1:
+            columns:
+                - id_periodo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        monto:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        comentarios:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        fecha:
+            type: datetime
+            nullable: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipo:
+            targetEntity: CatTipoPago
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idForma:
+            targetEntity: CatFormaPago
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_forma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodo:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

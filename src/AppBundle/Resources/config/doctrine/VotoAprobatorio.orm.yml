@@ -1,0 +1,41 @@
+AppBundle\Entity\VotoAprobatorio:
+    type: entity
+    table: voto_aprobatorio
+    indexes:
+        IDX_DC0944CA9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_DC0944CA8BAECF5:
+            columns:
+                - id_archivo_voto
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoVoto:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_voto:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

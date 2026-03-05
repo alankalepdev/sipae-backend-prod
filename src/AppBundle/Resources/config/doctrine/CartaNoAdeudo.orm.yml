@@ -1,0 +1,65 @@
+AppBundle\Entity\CartaNoAdeudo:
+    type: entity
+    table: carta_no_adeudo
+    indexes:
+        IDX_D450A6B616E7C0E7:
+            columns:
+                - id_solicitud
+        IDX_D450A6B650BDD1F3:
+            columns:
+                - id_estatus
+        IDX_D450A6B6FB0D0145:
+            columns:
+                - id_tipo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idSolicitud:
+            targetEntity: SolicitudesNoAdeudo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_solicitud:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipo:
+            targetEntity: CatTipoNoAdeudo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDocFirmaSimple:
+            targetEntity: DocumentoFirmaSimple
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_doc_firma_simple:
+                    referencedColumnName: id
+            orphanRemoval: false
+
+    lifecycleCallbacks: {  }

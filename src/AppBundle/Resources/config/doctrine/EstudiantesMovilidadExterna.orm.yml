@@ -1,0 +1,155 @@
+AppBundle\Entity\EstudiantesMovilidadExterna:
+    type: entity
+    table: estudiantes_movilidad_externa
+    indexes:
+        IDX_3373064250BDD1F3:
+            columns:
+                - id_estatus
+        IDX_33730642646F7C91:
+            columns:
+                - id_datos_personales
+        IDX_33730642FCF8192D:
+            columns:
+                - id_usuario
+        IDX_337306425D68A5AB:
+            columns:
+                - id_datos_academicos
+        IDX_337306423F2D7CD:
+            columns:
+                - id_investigador_anfitrion
+        IDX_3373064295EAA4A2:
+            columns:
+                - id_matricula
+        IDX_337306428CE6AED0:
+            columns:
+                - id_promocion
+        IDX_337306428CE6AED3:
+            columns:
+                - id_contacto_emergencia
+        IDX_337309028CE6AEM9:
+            columns:
+                - id_programa_docente
+        IDX_337302028CE9AEM1:
+            columns:
+                - id_periodo_actual
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        numPeriodoActual:
+            type: integer
+            nullable: true
+        ultimaActualizacion:
+            type: datetime
+            nullable: true
+            options:
+                default: CURRENT_TIMESTAMP
+            column: ultima_actualizacion
+    manyToOne:
+        idInvestigadorAnfitrion:
+            targetEntity: InvestigadorAnfitrion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_investigador_anfitrion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDatosPersonales:
+            targetEntity: DatosPersonales
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_datos_personales:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idUsuario:
+            targetEntity: Usuarios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_usuario:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDatosAcademicos:
+            targetEntity: DatosAcademicosMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_datos_academicos:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMatricula:
+            targetEntity: Matriculas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_matricula:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idContactoEmergencia:
+            targetEntity: ContactosEmergencia
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_contacto_emergencia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodoActual:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_actual:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

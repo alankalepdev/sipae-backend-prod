@@ -1,0 +1,165 @@
+AppBundle\Entity\MovilidadInterprograma:
+    type: entity
+    table: movilidad_interprograma
+    indexes:
+        IDX_4B393A2B1168098C:
+            columns:
+                - id_programa_docente_cursar
+        IDX_4B393A2B50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_4B393A2B1BE1987A:
+            columns:
+                - id_materia_cambiar
+        IDX_4B393A2B23CE051B:
+            columns:
+                - id_materia_cursar
+        IDX_4B393A2B9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_4B393A2B1929CF49:
+            columns:
+                - id_archivo_carta_motivo
+        IDX_4B393A2B1929CF74:
+            columns:
+                - id_periodo_escolar
+        IDX_4B393A2B1929CC58:
+            columns:
+                - id_archivo
+        IDX_4B393A2B1929CZ87:
+            columns:
+                - id_tipo_documento
+        IDX_4B393A2B1929CC87:
+            columns:
+                - id_estatus_director
+        IDX_4B823A2Z1929CC91:
+            columns:
+                - id_estatus_movilidad
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        comentarios:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoCartaMotivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_carta_motivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocenteCursar:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente_cursar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateriaCambiar:
+            targetEntity: EstudianteMateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia_cambiar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateriaCursar:
+            targetEntity: MateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia_cursar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodoEscolar:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_escolar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatusDirector:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus_director:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatusMovilidad:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

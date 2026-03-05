@@ -1,0 +1,111 @@
+<br><br><br><br><br><br>
+<table cellspacing=0 border="1">
+<thead>
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Nombre</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Sexo</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Curp</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Correo electrónico</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Celular</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Fecha de nacimiento</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Fecha de registro</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Tipo de tiempo trabajado</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Clasificación</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;min-width:50px">
+            <nobr>Grado académico</nobr>
+        </td>
+    </tr>
+    </thead>
+    {% for profesor in profesores %}
+        <tr>
+            <td style="font-size:9px; min-width:50px">{{profesor.getNombreCompleto()}}</td>
+            <td style="font-size:9px; min-width:50px">
+                {% if profesor.idSexo is not null %}
+                    {{profesor.idSexo.getValor()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">{{profesor.getCurp()}} </td>
+            <td style="font-size:9px; min-width:50px">{{profesor.getEmail()}} </td>
+            <td style="font-size:9px; min-width:50px">{{profesor.getCelular()}} </td>
+            <td style="font-size:9px; min-width:50px">{{profesor.getFechaNacimiento()}} </td>
+            <td style="font-size:9px; min-width:50px">{{profesor.getFechaIngreso()}} </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if profesor.idTipoTiempoTrabajo is not null %}
+                    {{profesor.idTipoTiempoTrabajo.getValor()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if profesor.idClasificacion is not null %}
+                    {{profesor.idClasificacion.getValor()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if profesor.idGradoAcademico is not null %}
+                    {{profesor.idGradoAcademico.getValor()}}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

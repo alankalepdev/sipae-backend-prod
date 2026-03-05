@@ -1,0 +1,228 @@
+<body>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table><br>
+<p style="text-align: center;font-size: 11px;">
+    ACTA DEL COMIT&Eacute; EVALUADOR DE ADMISI&Oacute;N
+    {% if promocion.idProgramaDocente.idNivelEstudios.getId() == 2 %}
+        AL POSGRADO<br> DE LA
+    {% else %}
+        A LA<br>
+    {% endif %}
+    {{ programa }}<br>
+    {{ promocion.getConsecutivo() }}&ordf; PROMOCI&Oacute;N
+    ({{ promocion.idPeriodoEscolarInicio.getAnio() }}-
+    {{ promocion.idPeriodoEscolarFin.getAnio() }})
+</p><br>
+<p style="text-align: justify;font-size: 11px;text-indent: 0px;">
+    En la ciudad de San Luis Potos&iacute;, capital del estado del mismo nombre, siendo las
+    {{ 'now'|date('H:i','America/Mexico_City') }} horas del
+    {{ 'now'|date('l','America/Mexico_City')|replace({
+        'Monday' : 'lunes',
+        'Tuesday' : 'martes',
+        'Wednesday' : 'miércoles',
+        'Thursday' : 'jueves',
+        'Friday' : 'viernes',
+        'Saturday' : 'sábado',
+        'Sunday' : 'domingo'
+    }) }} {{ 'now'|date('d','America/Mexico_City') }} de {{'now'|date('F','America/Mexico_City')|replace({
+        'January'  : 'enero',
+        'February'  : 'febrero',
+        'March'  : 'marzo',
+        'April'  : 'abril',
+        'May'  : 'mayo',
+        'June'  : 'junio',
+        'July'  : 'julio',
+        'August'  : 'agosto',
+        'September'  : 'septiembre',
+        'October'  : 'octubre',
+        'November'  : 'noviembre',
+        'December'  : 'diciembre'
+    })}} de {{'now'|date('Y','America/Mexico_City')}},
+    se reunieron en el domicilio de {{ infoColsan.getNombreInstitucion() }}, situado en
+    {{ infoColsan.getVialidadPrincipal() }} No. {{ infoColsan.getNumeroExterior() }},
+    {{ infoColsan.getLocalidad() }}
+    de esta ciudad, los profesores-investigadores miembros del N&uacute;cleo Acad&eacute;mico
+    del Programa de {{ promocion.idProgramaDocente.getDescripcion() }}:
+    {% for integrante in integrantes %}
+        {#{% if integrante == integrantes|last %}#}
+            {{ integrante.idProfesor.getNombreCompleto() }},
+        {#{% elseif loop.index + 1 < integrantes|length %}
+            {{ integrante.idProfesor.getNombreCompleto() }},
+        {% else %}
+            {{ integrante.idProfesor.getNombreCompleto() }}
+        {% endif %}#}
+    {% endfor %}
+    cuyas firmas aparecen al calce para constancia. En atenci&oacute;n a la convocatoria que
+    formul&oacute; el Coordinador del Programa, los profesores-investigadores se erigieron en
+    <span style="font-style: italic">
+        Comit&eacute; Evaluador de Admisi&oacute;n
+        {% if promocion.idProgramaDocente.idNivelEstudios.getId() == 2 %}
+            al Posgrado
+    {% else %}
+            a la
+        {% endif %}
+    </span>
+    de la {{ promocion.getConsecutivo() }}&ordf; Promoci&oacute;n de la
+    {{ promocion.idProgramaDocente.getDescripcion() }}.
+</p><br>
+<p style="text-align: justify;font-size: 11px;text-indent: 0px;">
+    En el marco de los criterios acad&eacute;micos que sustentan el programa docente y de la
+    convocatoria p&uacute;blica emitida; despu&eacute;s de haber revisado, valorado y discutido
+    los antecedentes acad&eacute;micos, los dict&aacute;menes de la evaluaci&oacute;n de los
+    anteproyectos con los profesores, se establecieron los siguientes acuerdos:
+</p><br><p></p><br>
+<p style="text-align: justify;font-size: 11px;text-indent: 0px;">
+    <b>PRIMERO</b><br>
+    La relaci&oacute;n de los aspirantes y los resultados del proceso de admisi&oacute;n se
+    registran enseguida:
+</p><br>
+<table cellspacing=0 border="1">
+    <tr nobr="true">
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">ASPIRANTE</td>
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">CONSIDERACIONES</td>
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">DECISI&Oacute;N</td>
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">PRIORIDAD</td>
+    </tr>
+    {% for aspirante in aspirantes %}
+        <tr nobr="true" >
+            <td style="font-size: 11px;text-align: left;">
+                    {{ aspirante.idEstudiante.idDatosPersonales.getNombreCompleto() }}
+            </td>
+            <td style="font-size: 9px;text-align: center;">
+                {{ aspirante.getConsideraciones() }}
+            </td>
+            <td style="font-size: 11px;text-align: center;">
+                {% if aspirante.getDictamen() %}
+                    Aceptado(a)
+                {% else %}
+                    No Aceptado(a)
+                {% endif %}
+            </td>
+            <td style="font-size: 11px;text-align: center;">
+                {% if aspirante.getPrioridad() %}
+                    {{ aspirante.getPrioridad() }}
+                {% else %}
+                    ----
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table><br><p></p><br>
+<p style="text-align: justify;font-size: 11px;text-indent: 0px;">
+    <b>SEGUNDO</b><br>
+    La asignaci&oacute;n de los tutores acad&eacute;micos se realiz&oacute; acorde con las
+    l&iacute;neas de investigaci&oacute;n del programa y el anteproyecto de investigaci&oacute;n
+    de los aspirantes aceptados, como se registra en la siguiente relaci&oacute;n:
+</p><br>
+<table cellspacing=0 border="1">
+    <tr nobr="true">
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">ESTUDIANTE</td>
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">ANTEPROYECTO</td>
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">L&Iacute;NEA DE INVESTIGACI&Oacute;N</td>
+        <td style="font-weight: bold;text-align: center;font-size: 11px;">TUTOR</td>
+    </tr>
+    {% for aspirante in aspirantes %}
+        {% if aspirante.idEstudiante is not null and
+            aspirante.idEstudiante.idTutor is not null and
+            aspirante.idEstudiante.idTutor.idProfesor is not null %}
+            <tr nobr="true">
+                <td style="font-size: 10px;text-align: left;">
+                    {{ aspirante.idEstudiante.idDatosPersonales.getNombreCompleto() }}
+                </td>
+                <td style="font-size: 9px;text-align: center;">
+                    {{ aspirante.idEstudiante.idTutor.getNombreTrabajo() }}
+                </td>
+                <td style="font-size: 10px;text-align: center;">
+                    {% if aspirante.idEstudiante.idTutor.idLgac is not null %}
+                        {{ aspirante.idEstudiante.idTutor.idLgac.getDenominacion() }}
+                    {% endif %}
+                </td>
+                <td style="font-size: 10px;text-align: center;">
+                    {% if aspirante.idEstudiante.idTutor.idProfesor is not null %}
+                        {{ aspirante.idEstudiante.idTutor.idProfesor.getNombreCompleto() }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+</table><br><p></p><br>
+<p style="text-align: justify;font-size: 11px;text-indent: 0px;">
+    El nivel de comprensi&oacute;n del idioma ingl&eacute;s de los estudiantes aceptados, se
+    evaluar&aacute; con la aplicaci&oacute;n de un examen escrito. Quienes obtengan una
+    calificaci&oacute;n no satisfactoria, deber&aacute;n inscribirse a los cursos que, para
+    esa finalidad, programe la instituci&oacute;n.
+</p><br>
+<p style="text-align: justify;font-size: 11px;text-indent: 0px;">
+    Sin otro asunto que tratar y una vez que fueron desahogados los puntos del orden del
+    d&iacute;a, se dio por terminada la sesi&oacute;n.
+</p><br><p></p><br>
+<table>
+    <tr>
+        <td width="50%">
+            <table>
+                {% for integrante in integrantesFirmas1 %}
+                    <tr>
+                        <td width="80%" height="60px" style="text-align: center">
+                            {% for key,value in firmas %}
+                                {% if key == integrante.idProfesor.getId() %}
+                                    <img src="{{ value }}" height="50px">
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td width="20%" height="50px"></td>
+                    </tr>
+                    <tr>
+                        <td width="80%" style="font-size: 10px;text-align: left;border-top-width: 1px;">
+                            {{ integrante.idProfesor.getNombreCompleto() }}<br>
+                            Profesor(a)-Investigador(a)<br>
+                            {% if coordinadorId == integrante.idProfesor.idUsuario.getId() %}
+                                Coordinador(a)
+                            {% endif %}
+                        </td>
+                        <td width="20%"></td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </td>
+        <td width="50%">
+            <table>
+                {% for integrante in integrantesFirmas2 %}
+                    <tr>
+                        <td width="20%" height="50px"></td>
+                        <td width="80%" height="60px" style="text-align: center">
+                            {% for key,value in firmas %}
+                                {% if key == integrante.idProfesor.getId() %}
+                                    <img src="{{ value }}" height="50px">
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="20%"></td>
+                        <td width="80%" style="font-size: 10px;text-align: left;border-top-width: 1px;">
+                            {{ integrante.idProfesor.getNombreCompleto() }}<br>
+                            Profesor(a)-Investigador(a)<br>
+                            {% if coordinadorId == integrante.idProfesor.idUsuario.getId() %}
+                                Coordinador(a)
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </td>
+    </tr>
+</table>
+</body>

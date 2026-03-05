@@ -1,0 +1,101 @@
+AppBundle\Entity\GruposIdiomas:
+    type: entity
+    table: grupos_idiomas
+    indexes:
+        IDX_4AC5E471AD8B6D9D:
+            columns:
+                - id_periodo
+        IDX_4AC5E471DB371E79:
+            columns:
+                - id_archivo_programa
+        IDX_4AC5E4713BFFEBE1:
+            columns:
+                - id_idioma
+        IDX_4AC5E471447961FB:
+            columns:
+                - id_nivel
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        horario:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        fechaInicio:
+            type: datetime
+            nullable: false
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: false
+            column: fecha_fin
+        diasSemana:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: dias_semana
+        institucion:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        profesor:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+    manyToOne:
+        idIdioma:
+            targetEntity: Idiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_idioma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodo:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoPrograma:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_programa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idNivel:
+            targetEntity: CatNivelCursoIdioma
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_nivel:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

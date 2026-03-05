@@ -1,0 +1,218 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px" colspan="2">
+            <img src="{{ asset('img/formatos/logo.png') }}" width="180px">
+        </td>
+        <td style="font-family:Arial Black;text-align:right;font-size:14px;font-weight:bold;min-width:50px;" colspan="2">
+            <br>
+            <br>
+            <br>
+            <br>
+            <nobr>Acta No. EI-{{materiaImpartida.idPromocion.idProgramaDocente.getAbreviatura() }}-{{ materiaImpartida.idActaCalificacion.getConsecutivo()}}</nobr>
+        </td>
+    </tr>
+    <tr style="height:30px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:right;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr>{{ programaDocente|upper }}</nobr>
+            <br>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Book Antiqua;text-align:right;font-size:12px;font-weight:bold;min-width:50px">
+            <nobr></nobr>
+        </td>
+    </tr>
+    
+    <tr style="height:35px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr>Acta de calificaciones finales</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:24px;">
+        <td style="font-family:Arial;text-align:center;font-size:16px;min-width:50px" colspan="4">
+            <nobr>(Programa intercambio estudiantil)</nobr>
+            <br>
+        </td>
+    </tr>
+    <tr style="height:24px;">
+        <td style="font-family:Arial;text-align:center;font-size:14px;min-width:50px" colspan="4">
+            <nobr>Del
+                {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('d') }} de
+                {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('F')|replace({
+                    'January'  : 'enero',
+                    'February'  : 'febrero',
+                    'March'  : 'marzo',
+                    'April'  : 'abril',
+                    'May'  : 'mayo',
+                    'June'  : 'junio',
+                    'July'  : 'julio',
+                    'August'  : 'agosto',
+                    'September'  : 'septiembre',
+                    'October'  : 'octubre',
+                    'November'  : 'noviembre',
+                    'December'  : 'diciembre'
+                }) }} al
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('d') }} de
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('F')|replace({
+                    'January'  : 'enero',
+                    'February'  : 'febrero',
+                    'March'  : 'marzo',
+                    'April'  : 'abril',
+                    'May'  : 'mayo',
+                    'June'  : 'junio',
+                    'July'  : 'julio',
+                    'August'  : 'agosto',
+                    'September'  : 'septiembre',
+                    'October'  : 'octubre',
+                    'November'  : 'noviembre',
+                    'December'  : 'diciembre'
+                }) }} de
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('Y') }}</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr></nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr>
+                {% if materiaImpartida.idCursoOptativo is not null %}
+                    {{ materiaImpartida.idMateria.getDescripcion()|upper }}
+                    <br><span style="font-weight: normal;font-style: italic;">({{ materiaImpartida.idCursoOptativo.getDescripcion()|upper }})</span>
+                {% elseif materiaImpartida.idMateria is not null %}
+                    {{ materiaImpartida.idMateria.getDescripcion()|upper }}
+                {% endif %}
+            </nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+            <nobr>
+                {% if materiaImpartida.idCursoOptativo is not null %}
+                    {{ materiaImpartida.idCursoOptativo.getClave() }}
+                {% elseif materiaImpartida.idMateria is not null %}
+                    {{ materiaImpartida.idMateria.getClave() }}
+                {% endif %}
+            </nobr>
+        </td>
+    </tr>
+    
+    <tr style="height:20px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:9%">
+            <nobr>No.</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:35%">
+            <nobr>Nombre del Alumno</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:30%">
+            <nobr>Calificaci&oacute;n numérica</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:12px;background-color:#C0C0C0;font-weight:bold;width:30%">
+            <nobr>Calificaci&oacute;n con letra</nobr>
+        </td>
+    </tr>
+    {% set loopIndex = arrayIndex %}
+    {% for key,estudiante in estudiantes %}
+        {% if estudiante.getIdEstudianteMovilidadExterna() is not null %}
+            <tr>
+            <td style="min-width:50px;text-align:center;">{{loopIndex}}</td>
+            <td style="min-width:50px">{{key}}</td>
+            <td style="min-width:50px;text-align:center;">
+                {% if estudiante.getCalificacionRevision() is not null and estudiante.getCalificacionRevision() != 0 %}
+                    {{estudiante.getCalificacionRevision()|number_format(0)}}
+                {% else %}
+                    {{ estudiante.getCalificacionOrdinaria() }}
+                {% endif %}
+            </td>
+            <td style="min-width:50px;text-align:center;">{{ estudiante.getCalificacionConLetra() }}</td>
+        </tr>
+        {% endif %}
+        {% set loopIndex = loopIndex + 1 %}
+    {% endfor %}
+</table>

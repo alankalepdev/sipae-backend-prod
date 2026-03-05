@@ -1,0 +1,45 @@
+AppBundle\Entity\Archivos:
+    type: entity
+    table: archivos
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+        extencion:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+        mimeType:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+            column: mime_type
+        md5:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+            column: MD5
+        isPerfil:
+            type: boolean
+            nullable: true
+            options:
+                default: false
+    lifecycleCallbacks: {  }

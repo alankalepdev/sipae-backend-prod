@@ -1,0 +1,50 @@
+AppBundle\Entity\CatTipoDocumentos:
+    type: entity
+    table: cat_tipo_documentos
+    indexes:
+        IDX_287B9F964EB64406:
+            columns:
+                - id_area_documento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        valor:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        descripcion:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        activo:
+            type: boolean
+            nullable: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            options:
+                default: CURRENT_TIMESTAMP
+            column: ultima_actualizacion
+    manyToOne:
+        idAreaDocumento:
+            targetEntity: CatAreaDocumento
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_area_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,61 @@
+AppBundle\Entity\IdiomasEstudiante:
+    type: entity
+    table: idiomas_estudiante
+    indexes:
+        IDX_2D7BB829EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_2D7BB823BFFEBE1:
+            columns:
+                - id_idioma
+        IDX_2D7BB82A19E4687:
+            columns:
+                - id_nivel_idioma
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        otro:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+    manyToOne:
+        idIdioma:
+            targetEntity: Idiomas
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_idioma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idNivelIdioma:
+            targetEntity: CatNivelIdioma
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_nivel_idioma:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

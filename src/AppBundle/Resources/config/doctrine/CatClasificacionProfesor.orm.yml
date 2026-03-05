@@ -1,0 +1,38 @@
+AppBundle\Entity\CatClasificacionProfesor:
+    type: entity
+    table: cat_clasificacion_profesor
+    indexes:
+        IDX_4E5CE64A6A026080:
+            columns:
+                - id_tipo_clasificacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        valor:
+            type: string
+            nullable: false
+            length: 100
+            options:
+                fixed: false
+        activo:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idTipoClasificacion:
+            targetEntity: CatTipoClasificacionProfesor
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_clasificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

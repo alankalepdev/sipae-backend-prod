@@ -1,0 +1,120 @@
+AppBundle\Entity\ContactosEmergencia:
+    type: entity
+    table: contactos_emergencia
+    indexes:
+        IDX_CA56163E29C56C91:
+            columns:
+                - id_entidad_federativa
+        IDX_CA56163E7EAD49C7:
+            columns:
+                - id_municipio
+        IDX_CA56163EF57D32FD:
+            columns:
+                - id_pais
+        IDX_CA56163E3B94B0C1:
+            columns:
+                - id_parentesco
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        padecimiento:
+            type: string
+            nullable: true
+            length: 255
+            options:
+                fixed: false
+        nombreCompleto:
+            type: string
+            nullable: false
+            length: 100
+            options:
+                fixed: false
+            column: nombre_completo
+        calleNumero:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: calle_numero
+        colonia:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        codigoPostal:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: codigo_postal
+        telefono:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        celular:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        correoElectronico:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: correo_electronico
+    manyToOne:
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idParentesco:
+            targetEntity: CatParentesco
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_parentesco:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEntidadFederativa:
+            targetEntity: CatEntidadFederativa
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_entidad_federativa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMunicipio:
+            targetEntity: CatMunicipio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_municipio:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

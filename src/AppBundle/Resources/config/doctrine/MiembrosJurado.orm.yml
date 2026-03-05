@@ -1,0 +1,64 @@
+AppBundle\Entity\MiembrosJurado:
+    type: entity
+    table: miembros_jurado
+    indexes:
+        IDX_7D20F94AF08BC2A5:
+            columns:
+                - id_tipo_jurado
+        IDX_7D20F94ABAFEA4C:
+            columns:
+                - id_profesor
+        IDX_D56ABB795B174CA7:
+            columns:
+                - id_comite_tutorial
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        presencial:
+            type: boolean
+            nullable: false
+        otro:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+    manyToOne:
+        idTipoJurado:
+            targetEntity: CatTipoJurado
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_jurado:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idComiteTutorial:
+            targetEntity: ComiteTutorial
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_comite_tutorial:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

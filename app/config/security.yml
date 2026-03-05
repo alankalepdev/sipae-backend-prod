@@ -1,0 +1,112 @@
+# To get started with security, check out the documentation:
+# http://symfony.com/doc/current/book/security.html
+security:
+    encoders:
+        FOS\UserBundle\Model\UserInterface: bcrypt
+        Symfony\Component\Security\Core\User\User: bcrypt
+
+    role_hierarchy:
+        ROLE_ADMIN:       ROLE_USER
+        ROLE_SUPER_ADMIN: ROLE_ADMIN
+
+    providers:
+        fos_userbundle:
+            id: fos_user.user_provider.username_email
+        ldap_users:
+            ldap:
+                service: app.ldap
+                base_dn: CN=Users,DC=colsan,DC=edu,DC=mx
+                search_dn: "sipae_adm@colsan.edu.mx"
+                search_password: "Alebrij3359"
+                filter: (&(ObjectClass=*)(userPrincipalName={username}))
+                default_roles: ROLE_USER
+
+    firewalls:
+        auth:
+            pattern:  ^/auth/login
+            stateless: true
+            provider: fos_userbundle
+            form_login:
+                check_path: /auth/login_check
+                require_previous_session: false
+                username_parameter: username
+                password_parameter: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+            logout:
+                path: /auth/logout
+                target: http://colsan.com:8080/#/login
+                invalidate_session: true
+        ldap:
+            pattern:  ^/ldap/login
+            stateless: true
+            provider: ldap_users
+            form_login_ldap:
+                service: app.ldap
+                dn_string: "{username}"
+                check_path: /ldap/login_check
+                require_previous_session: false
+                username_parameter: username
+                password_parameter: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+            logout:
+                path: /ldap/logout
+                target: http://colsan.com:8080/#/login
+                invalidate_session: true
+        refresh:
+            pattern: ^/api/token/refresh
+            stateless: true
+            anonymous: true
+        api:
+            pattern:   ^/api
+            stateless: true
+            anonymous: true
+            lexik_jwt:
+                throw_exceptions: true
+    access_control:
+        - { path: ^/api/token/refresh, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/auth/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/ldap/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/api/v1/archivodescargar, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/api/v1/archivovisualizacion, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        #- { path: ^/api, roles: ROLE_USER } # IS_AUTHENTICATED_ANONYMOUSLY
+        - { path: ^/api/v1/usuario, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST,GET]} # IS_AUTHENTICATED_ANONYMOUSLY
+        - { path: ^/api/v1/archivo, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST,DELETE]}
+        - { path: ^/api/v1/movilidadexternamateria, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST,DELETE,GET]}
+        - { path: ^/api/v1/interesadosmovilidadesexternas, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST, PUT, GET]}
+        - { path: ^/api/v1/interesadomovilidadesexternas, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST, PUT, GET]}
+        - { path: ^/api/v1/interesadomovilidadexterna, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST, PUT, GET]}
+        - { path: ^/api/v1/estudiantemovilidadexternacredencialpdfticket, roles: ROLE_USER, methods: [POST]}
+        - { path: ^/api/v1/estudiantemovilidadexterna, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST]}
+        - { path: ^/api/v1/estudiantemovilidadexternacredencialpdf, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/estudiantecredencialpdfticket, roles: ROLE_USER, methods: [POST]}
+        - { path: ^/api/v1/estudiante, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST]}
+        - { path: ^/api/v1/estudiantecredencialpdf, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/datopersonal, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST]}
+        - { path: ^/api/v1/programasdocentes, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/programadocente, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/programadocente/select/activos, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/catalogo/paises, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/catalogo/pais/select, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/catalogo/mediosdifusion, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/catalogo/mediosdifusion/select, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/interesado, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST, GET]}
+        - { path: ^/api/v1/correo, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST]}
+        - { path: ^/api/v1/convocatorias, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/convocatoria, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/preguntasfrecuentes, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/materias, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/materiainteresadomovilidadexterna, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST, DELETE]}
+        - { path: ^/api/v1/promocion, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET]}
+        - { path: ^/api/v1/exportar, roles: IS_AUTHENTICATED_ANONYMOUSLY  }
+        - { path: ^/api/v1/imagenperfil, roles: IS_AUTHENTICATED_ANONYMOUSLY  }
+        - { path: ^/api/v1/reporte/, roles: IS_AUTHENTICATED_ANONYMOUSLY  }
+        - { path: ^/api/v1/estudiantecredencialpdf, roles: IS_AUTHENTICATED_ANONYMOUSLY  }
+        - { path: ^/api/v1/convocatoria/select/activas, roles: IS_AUTHENTICATED_ANONYMOUSLY  }
+        - { path: ^/api/v1/solicitante/crear, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST]}
+        - { path: ^/api/v1/bitacora, roles: ROLE_ADMINISTRADOR } # IS_AUTHENTICATED_ANONYMOUSLY 
+        - { path: ^/api/v1/passworreset, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST] } # IS_AUTHENTICATED_ANONYMOUSLY
+        - { path: ^/api/v1/resetpassword, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [POST] } # IS_AUTHENTICATED_ANONYMOUSLY
+        - { path: ^/api, roles: ROLE_USER  } # IS_AUTHENTICATED_FULLY
+

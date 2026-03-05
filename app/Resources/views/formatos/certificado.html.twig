@@ -1,0 +1,362 @@
+<table>
+    <tr>
+        <td rowspan="4"><img src="{{ asset('img/formatos/logo.png') }}" width="130px"></td>
+        <td style="font-size: 10px;font-weight: bold;" rowspan="4"></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+    </tr>
+    <tr>
+        <td style="text-align: right;font-size: 9px;font-weight: bold;">{% spaceless %}{% if estudiante.idPromocion is not null and
+            estudiante.idPromocion.idProgramaDocente is not null %}
+                {{ estudiante.idPromocion.idProgramaDocente.getNomenclatura() }}
+            {% endif %}{% endspaceless %}</td>
+    </tr>
+    <tr>
+        <td></td>
+    </tr>
+</table>
+<br><br>
+<table style="font-size: 8px;">
+    <tr>
+        {% spaceless %}{% if foto is not null %}
+            <td style="text-align: center;" width="14%" height="80px" rowspan="3">
+                <!--<img src="{{ foto }}" height="80px" style="border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;">-->
+            </td>
+        {% else %}
+            <td style="text-align: center;border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="14%" height="80px" rowspan="3">
+            </td>
+        {% endif %}{% endspaceless %}
+        <td width="5%" rowspan="3"></td>
+        <td width="70%" colspan="2">La Direcci&oacute;n de División de Estudios Superiores de El Colegio de San Luis CERTIFICA que,
+            <br>seg&uacute;n constancias que obran en el archivo de este Plantel,
+            {% spaceless %}{% if estudiante.idDatosPersonales.idSexo is not null %}
+                {{ estudiante.idDatosPersonales.idSexo.getId() == 2 ? 'la' : 'el' }}
+            {% else %}
+                el (la)
+            {% endif %}{% endspaceless %} C.
+            <br>
+        </td>
+        <td width="11%" rowspan="3"></td>
+    </tr>
+    <tr>
+        <td style="font-weight: bold;font-style: italic;text-align: center;" width="50%">{{ estudiante.idDatosPersonales.getNombreCompleto() }}</td>
+        <td width="20%"></td>
+    </tr>
+    <tr>
+        <td width="70%" colspan="2">
+            <br><br>curs&oacute; y aprob&oacute; las asignaturas que integran el Plan de Estudios vigente
+            <br>{% spaceless %}{% if estudiante.idPromocion is not null and estudiante.idPromocion.idProgramaDocente is not null %}
+                {{ estudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3 ? 'del' : 'de la' }}
+                {{ estudiante.idPromocion.idProgramaDocente.getDescripcion()|upper }}
+            {% endif %}{% endspaceless %}
+            <br>en los t&eacute;rminos que enseguida se detallan.
+        </td>
+    </tr>
+</table>
+<br><br>
+<table style="font-size: 7px;">{% spaceless %}
+    {% for key,periodo in materiasPeriodos %}
+        <tr>
+            <td colspan="2" width="50%"></td>
+            <td colspan="3" width="35%">{{ key|replace({
+                    '1': 'PRIMER SEMESTRE',
+                    '2': 'SEGUNDO SEMESTRE',
+                    '3': 'TERCER SEMESTRE',
+                    '4': 'CUARTO SEMESTRE',
+                    '5': 'QUINTO SEMESTRE',
+                    '6': 'SEXTO SEMESTRE',
+                    '7': 'SÉPTIMO SEMESTRE',
+                    '8': 'OCTAVO SEMESTRE',
+                    '9': 'NOVENO SEMESTRE',
+                    '10': 'DÉCIMO SEMESTRE',
+                }) }}</td>
+            <td colspan="2" width="15%"></td>
+        </tr>
+        <tr>
+            <td style="border-bottom-width: 1px;border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;" rowspan="2"
+                width="10%"><div></div>CLAVES</td>
+            <td style="border-bottom-width: 1px;border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;" rowspan="2"
+                width="40%"><div></div>ASIGNATURAS</td>
+            <td style="border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;"
+                width="10%">PERIODO</td>
+            <td style="border-bottom-width: 1px;border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;" colspan="2"
+                width="25%">CALIFICACI&Oacute;N</td>
+            <td style="border-bottom-width: 1px;border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;" rowspan="2"
+                width="5%"><div></div>HRS.</td>
+            <td style="border-bottom-width: 1px;border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;" rowspan="2"
+                width="10%"><div></div>CR&Eacute;DITOS</td>
+        </tr>
+        <tr>
+            <td style="border-bottom-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;"
+                width="10%">ESCOLAR</td>
+            <td style="border-bottom-width: 1px;border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;"
+                width="10%">N&uacute;mero</td>
+            <td style="border-bottom-width: 1px;border-top-width: 1px;
+                border-left-width: 1px;border-right-width: 1px;
+                text-align: center;"
+                width="15%">Letra</td>
+        </tr>
+        {% for materia in periodo %}
+            <tr>
+                <!-- clave materia -->
+                {% if loop.index == 1 and loop.index == periodo|length %}
+                    <td style="border-bottom-width: 1px;border-top-width: 1px;
+                        border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% elseif loop.index == 1 %}
+                    <td style="border-top-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% elseif loop.index != periodo|length %}
+                    <td style="border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% else %}
+                    <td style="border-bottom-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% endif %}
+                    {% if materia.idMateriaImpartida.idCursoOptativo is not null
+                            and materia.interprograma == false %}
+                            {{ materia.idMateriaImpartida.idMateria.getClave() }}
+                        {% elseif materia.idMateriaImpartida.idMateria is not null 
+                            and materia.interprograma == false %}
+                            {{ materia.idMateriaImpartida.idMateria.getClave() }}
+                        {% endif %}
+
+                        {% if materia.idMateriaInterprograma is not null %}
+                            {% if materia.idMateriaInterprograma.idMateria is not null %}
+                                {{ materia.idMateriaInterprograma.idMateria.getClave() }}<br>
+                            {% endif %}
+                    {% endif %}
+                </td>
+                <!-- nombre materia -->
+                {% if loop.index == 1 and loop.index == periodo|length %}
+                    <td style="border-bottom-width: 1px;border-top-width: 1px;
+                        border-left-width: 1px;border-right-width: 1px;"
+                        width="40%">
+                {% elseif loop.index == 1 %}
+                    <td style="border-top-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;"
+                    width="40%">
+                {% elseif loop.index != periodo|length %}
+                    <td style="border-left-width: 1px;border-right-width: 1px;"
+                    width="40%">
+                {% else %}
+                    <td style="border-bottom-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;"
+                    width="40%">
+                {% endif %}
+                    {% spaceless %}
+                        {% if materia.idMateriaImpartida.idCursoOptativo is not null
+                            and materia.interprograma == false %}
+                                {% if materia.idMateriaImpartida.idMateria is not null
+                                    and materia.interprograma == false %}
+                                    {{ materia.idMateriaImpartida.idMateria.getDescripcion() }}<br>
+                                {% endif %}
+                                &nbsp;<span style="font-style: italic;color: dimgray;">{{ materia.idMateriaImpartida.idCursoOptativo.getDescripcion() }}</span>
+                            {% elseif materia.idMateriaImpartida.idMateria is not null
+                                and materia.interprograma == false %}
+                                {{ materia.idMateriaImpartida.idMateria.getDescripcion() }}
+                        {% endif %}
+
+                        {% if materia.idMateriaInterprograma is not null %}
+                            {% if materia.idMateriaInterprograma.idMateria is not null %}
+                                {{ materia.idMateriaInterprograma.idMateria.getDescripcion() }}<br>
+                            {% endif %}
+                        {% endif %}
+                    {% endspaceless %}
+                </td>
+                <!-- periodo escolar -->
+                {% if loop.index == 1 and loop.index == periodo|length %}
+                    <td style="border-bottom-width: 1px;border-top-width: 1px;
+                        border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                        width="10%">
+                {% elseif loop.index == 1 %}
+                    <td style="border-top-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% elseif loop.index != periodo|length %}
+                    <td style="border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% else %}
+                    <td style="border-bottom-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% endif %}
+                    {{ materia.idMateriaImpartida.idPeriodoEscolar.getAnio() }}-
+                    {{- materia.idMateriaImpartida.idPeriodoEscolar.getPeriodo() }}
+                </td>
+                <!-- calificacion numero -->
+                {% if loop.index == 1 and loop.index == periodo|length %}
+                    <td style="border-bottom-width: 1px;border-top-width: 1px;
+                        border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                        width="10%">
+                {% elseif loop.index == 1 %}
+                    <td style="border-top-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% elseif loop.index != periodo|length %}
+                    <td style="border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% else %}
+                    <td style="border-bottom-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% endif %}
+                    {% if materia.getCalificacionRevision() is not null %}
+                        {{ materia.getCalificacionRevision() }}
+                    {% else %}
+                        {{ materia.getCalificacionOrdinaria() }}
+                    {% endif %}
+                </td>
+                <!-- calificacion letra -->
+                {% if loop.index == 1 and loop.index == periodo|length %}
+                    <td style="border-bottom-width: 1px;border-top-width: 1px;
+                        border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                        width="15%">
+                {% elseif loop.index == 1 %}
+                    <td style="border-top-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="15%">
+                {% elseif loop.index != periodo|length %}
+                    <td style="border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="15%">
+                {% else %}
+                    <td style="border-bottom-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="15%">
+                {% endif %}
+                        {{ materia.getCalificacionConLetra() }}
+                </td>
+                <!-- horas -->
+                {% if loop.index == 1 and loop.index == periodo|length %}
+                    <td style="border-bottom-width: 1px;border-top-width: 1px;
+                        border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                        width="5%">
+                {% elseif loop.index == 1 %}
+                    <td style="border-top-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="5%">
+                {% elseif loop.index != periodo|length %}
+                    <td style="border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="5%">
+                {% else %}
+                    <td style="border-bottom-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="5%">
+                {% endif %}
+                    {{ materia.idMateriaImpartida.idMateria.getTotalHoras() }}
+                </td>
+                <!-- creditos -->
+                {% if loop.index == 1 and loop.index == periodo|length %}
+                    <td style="border-bottom-width: 1px;border-top-width: 1px;
+                        border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                        width="10%">
+                {% elseif loop.index == 1 %}
+                    <td style="border-top-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% elseif loop.index != periodo|length %}
+                    <td style="border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% else %}
+                    <td style="border-bottom-width: 1px;
+                    border-left-width: 1px;border-right-width: 1px;text-align: center;"
+                    width="10%">
+                {% endif %}
+                    {{ materia.idMateriaImpartida.idMateria.getCreditos() }}
+                </td>
+            </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="7"></td>
+        </tr>
+    {% endfor %}
+{% endspaceless %}</table>
+<p style="font-size: 8px;">Nota:
+    Las Calificaciones se registran con base en la escala autorizada, de 0 a
+    100 y la calificaci&oacute;n m&iacute;nima
+    <br>aprobatoria es de 70.
+</p>
+<p style="font-size: 8px;">En cumplimiento de las disposiciones legales se
+    extiende el presente CERTIFICADO TOTAL que ampara las
+    <br>{% spaceless %}{% if estudiante.idPromocion is not null and
+    estudiante.idPromocion.idPlanEstudios is not null %}
+        {{ estudiante.idPromocion.idPlanEstudios.getNumeroAsignaturas() }}
+    {% endif %}{% endspaceless %}
+    asignaturas que conforman el Plan de Estudios vigente, las cuales cubren
+    &iacute;ntegramente los {% spaceless %}{% if estudiante.idPromocion is not null and
+    estudiante.idPromocion.idPlanEstudios is not null %}
+        {{ estudiante.idPromocion.idPlanEstudios.getTotalCreditos() }}
+    {% endif %}{% endspaceless %} cr&eacute;ditos
+    <br>que se requieren para la obtenci&oacute;n del {% spaceless %}{% if estudiante.idPromocion is not null and
+        estudiante.idPromocion.idProgramaDocente is not null and
+        estudiante.idPromocion.idProgramaDocente.idNivelEstudios is not null %}
+        {{ estudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 1 ? 'título' : 'grado académico' }},
+    {% endif %}{% endspaceless %}
+    obteniendo un promedio general de <strong> {{ promedioGeneral }} </strong>.
+</p>
+<p style="font-size: 8px;">En San Luis Potos&iacute;, S.L.P., a los {{ 'now'|date('d') }} d&iacute;as
+    del mes de {{ 'now'|date('F')|replace({
+        'January'  : 'enero',
+        'February'  : 'febrero',
+        'March'  : 'marzo',
+        'April'  : 'abril',
+        'May'  : 'mayo',
+        'June'  : 'junio',
+        'July'  : 'julio',
+        'August'  : 'agosto',
+        'September'  : 'septiembre',
+        'October'  : 'octubre',
+        'November'  : 'noviembre',
+        'December'  : 'diciembre'
+    }) }} del a&ntilde;o {{ 'now'|date('Y') }}.
+</p>
+<br>
+<table style="font-size: 8px;">
+    <tr>
+        <td width="50%">RESPONSABLE DE SERVICIOS ESCOLARES</td>
+        <td width="10%"></td>
+        <td width="35%">LA PRESIDENTA</td>
+        <td width="5%"></td>
+    </tr>
+    <tr>
+        <td width="50%" height="50px" style="border-bottom-width: 1px;"></td>
+        <td width="10%"></td>
+        <td width="35%" style="border-bottom-width: 1px;"></td>
+        <td width="5%"></td>
+    </tr>
+    <tr>
+        <td width="50%">{% spaceless %}{% if director is not null %}
+                {{ director.getNombreCompleto() }}
+        {% endif %}{% endspaceless %}</td>
+        <td width="10%"></td>
+        <td width="35%">Dra. Mar&iacute;a Isabel Monroy Castillo</td>
+        <td width="5%"></td>
+    </tr>
+    <tr>
+        <td width="50%">Director(a) de División de Estudios Superiores</td>
+        <td width="10%"></td>
+        <td width="35%"></td>
+        <td width="5%"></td>
+    </tr>
+</table>
+<br>

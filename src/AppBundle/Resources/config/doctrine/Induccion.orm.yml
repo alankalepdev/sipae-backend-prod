@@ -1,0 +1,78 @@
+AppBundle\Entity\Induccion:
+    type: entity
+    table: induccion
+    indexes:
+        IDX_FD6FBB4EBB41DF2:
+            columns:
+                - id_archivo
+        IDX_FD6FBB4EAC3B93A:
+            columns:
+                - id_tema
+        IDX_FD6FBB466CB7EC3:
+            columns:
+                - id_subtema
+        IDX_FD6FBB450BDD1F3:
+            columns:
+                - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idTema:
+            targetEntity: CatTemaInduccion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tema:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSubtema:
+            targetEntity: CatSubtemaInduccion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_subtema:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

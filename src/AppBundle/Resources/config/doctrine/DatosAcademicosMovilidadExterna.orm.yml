@@ -1,0 +1,50 @@
+AppBundle\Entity\DatosAcademicosMovilidadExterna:
+    type: entity
+    table: datos_academicos_movilidad_externa
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        programaAcademico:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: programa_academico
+        institucion:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        facultad:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        totalSemestre:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: total_semestre
+        semestre:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        promedioGeneral:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+    lifecycleCallbacks: {  }

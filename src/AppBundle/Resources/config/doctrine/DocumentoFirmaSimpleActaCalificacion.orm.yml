@@ -1,0 +1,52 @@
+AppBundle\Entity\DocumentoFirmaSimpleActaCalificacion:
+    type: entity
+    repositoryClass: AppBundle\Repository\DocumentoFirmaSimpleActaCalificacionRepository
+    table: documento_firma_simple_acta_calificacion
+    indexes:
+        IDX_6BEC5D13D3B3C8D:
+            columns:
+                - id_acta_calificacion
+        IDX_6BED7D13FB1D2974:
+            columns:
+                - id_documento_firma_simple
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idActaCalificacion:
+            targetEntity: ActaCalificacion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_acta_calificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDocumentoFirmaSimple:
+            targetEntity: DocumentoFirmaSimple
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_documento_firma_simple:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idRol:
+            targetEntity: Roles
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_rol:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,47 @@
+AppBundle\Entity\Bitacora:
+    type: entity
+    table: bitacora
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        accion:
+            type: string
+            nullable: true
+            length: 10
+            options:
+                fixed: false
+        usuario:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        tabla:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        idObjeto:
+            type: integer
+            nullable: true
+            options:
+                fixed: false
+        descripcion:
+            type: json_array
+            nullable: true
+            options:
+                fixed: false
+        fechaCreacion:
+            type: datetime
+            nullable: true
+            options:
+                fixed: false
+    lifecycleCallbacks: {  }

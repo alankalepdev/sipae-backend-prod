@@ -1,0 +1,154 @@
+AppBundle\Entity\Materias:
+    type: entity
+    table: materias
+    indexes:
+        IDX_F1B67860FB0D0145:
+            columns:
+                - id_tipo
+        IDX_F1B6786050BDD1F3:
+            columns:
+                - id_estatus
+        IDX_F1B67860AD7F6E02:
+            columns:
+                - id_archivo_temas_desarrollar
+        IDX_F1B678609A7DC3A9:
+            columns:
+                - id_archivo_programa_base
+        IDX_F1B67860D9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_F1B67260D5B9C7D:
+            columns:
+                - id_seriacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        clave:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        creditos:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        horasDocente:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: horas_docente
+        horasIndependiente:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: horas_independiente
+        totalHoras:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: total_horas
+        modalidad:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        objectivo:
+            type: string
+            nullable: false
+            length: 1000
+            options:
+                fixed: false
+        sesiones:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idArchivoTemasDesarrollar:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_temas_desarrollar:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipo:
+            targetEntity: CatTipoMaterias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivoProgramaBase:
+            targetEntity: PlantillaEditor
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_programa_base:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSeriacion:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: childrenMateria
+            joinColumns:
+                id_seriacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    oneToMany:
+        childrenMateria:
+            targetEntity: Materias
+            mappedBy: idSeriacion
+    lifecycleCallbacks: {  }

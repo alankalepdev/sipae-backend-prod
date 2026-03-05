@@ -1,0 +1,58 @@
+AppBundle\Entity\Expediente:
+    type: entity
+    table: expediente
+    indexes:
+        IDX_E744C83B9EB5BF8Z:
+            columns:
+                - id_estudiante
+        IDX_E744C13B9ED3BF4Z:
+            columns:
+                - id_solicitud_constancia
+        IDX_E744C13B9ED5BF4Z:
+            columns:
+                - id_archivo
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        html:
+                type: text
+                nullable: true
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSolicitudConstancia:
+            targetEntity: SolicitudConstancia
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_solicitud_constancia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

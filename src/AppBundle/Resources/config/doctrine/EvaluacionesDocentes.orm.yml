@@ -1,0 +1,41 @@
+AppBundle\Entity\EvaluacionesDocentes:
+    type: entity
+    table: evaluaciones_docentes
+    indexes:
+        IDX_3D4F4294F77B2F1:
+            columns:
+                - id_estudiante_materia_impartida
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        idProfesor:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: id_profesor
+        observaciones:
+            type: string
+            nullable: true
+            length: 1000
+            options:
+                fixed: false
+    manyToOne:
+        idEstudianteMateriaImpartida:
+            targetEntity: EstudianteMateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante_materia_impartida:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

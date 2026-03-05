@@ -1,0 +1,41 @@
+AppBundle\Entity\ReinscripcionEstudiante:
+    type: entity
+    table: reinscripcion_estudiante
+    indexes:
+        IDX_FEDB54050BDD1L3:
+            columns:
+                - id_reinscripcion
+        IDX_FEDB54050BDD1L4:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idReinscripcion:
+            targetEntity: Reinscripcion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_reinscripcion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

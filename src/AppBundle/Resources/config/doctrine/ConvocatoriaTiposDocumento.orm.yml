@@ -1,0 +1,54 @@
+AppBundle\Entity\ConvocatoriaTiposDocumento:
+    type: entity
+    table: convocatoria_tipos_documento
+    indexes:
+        IDX_287B9F964EB64553:
+            columns:
+                - id_convocatoria
+        IDX_287B9F9669B92C8F:
+            columns:
+                - id_tipo_documento
+        IDX_287B9F9669321DFS:
+            columns:
+                - id_clasificacion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idConvocatoria:
+            targetEntity: Convocatoria
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_convocatoria:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idClasificacion:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_clasificacion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

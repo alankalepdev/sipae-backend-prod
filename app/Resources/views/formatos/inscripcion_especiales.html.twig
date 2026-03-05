@@ -1,0 +1,571 @@
+<body>
+<table cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing="0">
+    <tr>
+        <td width="14%"></td>
+        <td width="72%">
+        </td>
+        {% if foto is not null %}
+        <td style="text-align: center;" width="14%" height="80px" rowspan="3">
+            <img src="{{ foto }}" height="80px" style="border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;">
+        </td>
+        {% else %}
+        <td style="text-align: center;border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="14%" height="80px" rowspan="3">
+        </td>
+        {% endif %}
+    </tr>
+    <tr>
+        <td style="text-align: center;" width="14%"></td>
+        <td style="text-align: center;font-size: 14px;color: #000088;font-style: italic;font-weight: bold;" width="72%">
+            Formato de Inscripci&oacute;n<br>
+            <span style="font-size: 12px;">Estudiantes especiales</span><br>
+            <span style="font-size: 11px;">(Intercambios)</span>
+        </td>
+    </tr>
+    <tr>
+        <td width="14%"></td>
+        <td width="72%">
+        </td>
+    </tr>
+</table>
+<p style="font-size: 12px;color: #000088;font-weight: bold;">
+    I. DATOS PERSONALES
+</p><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;color: #000088;" width="10%">Nombre:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%">
+            {{ estudiante.idDatosPersonales.getPrimerApellido() }}
+        </td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%">
+            {{ estudiante.idDatosPersonales.getSegundoApellido() }}
+        </td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%">
+            {{ estudiante.idDatosPersonales.getNombre() }}
+        </td>
+        <td style="font-size: 11px;color: #000088;" width="10%">Sexo:</td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="4%">M</td>
+        <td style="font-size: 11px;border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="4%">
+            {% if estudiante.idDatosPersonales.idSexo is not null and estudiante.idDatosPersonales.idSexo.getId() == 1 %}
+                X
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;" width="4%"></td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="4%">F</td>
+        <td style="font-size: 11px;border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="4%">
+            {% if estudiante.idDatosPersonales.idSexo is not null and estudiante.idDatosPersonales.idSexo.getId() == 2 %}
+                X
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;color: #000088;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="20%">
+            apellido paterno
+        </td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="20%">
+            materno
+        </td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="20%">
+            nombre(s)
+        </td>
+        <td style="font-size: 11px;color: #000088;" width="10%"></td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="4%"></td>
+        <td style="font-size: 11px;" width="4%">
+        </td>
+        <td style="font-size: 11px;" width="4%"></td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="4%"></td>
+        <td style="font-size: 11px;" width="4%">
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;color: #000088;" width="15%" rowspan="2">Fecha de nacimiento:</td>
+        <td style="font-size: 11px;text-align: center;" width="20%">
+        </td>
+        <td style="font-size: 11px;color: #000088;text-align: right;" width="25%">Lugar de nacimiento:</td>
+        <td style="font-size: 11px;text-align: center;" width="20%"></td>
+        <td style="font-size: 11px;text-align: center;" width="20%"></td>
+    </tr>
+    <tr>
+        <!--td style="font-size: 11px;color: #000088;" width="15%"></td-->
+        <td style="font-size: 11px;border-bottom-width: 1px;text-align: center;vertical-align: bottom;" width="20%">
+            {{ estudiante.idDatosPersonales.getFechaNacimiento()|date('d/m/Y') }}
+        </td>
+        <td style="font-size: 11px;color: #000088;text-align: right;" width="25%"></td>
+        <td style="font-size: 11px;border-bottom-width: 1px;text-align: center;" width="40%">
+            {{ estudiante.idDatosPersonales.getLugarNacimiento() }}
+        </td>
+        <td style="font-size: 11px;border-bottom-width: 1px;text-align: center;" width="0%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;color: #000088;" width="15%"></td>
+        <td style="font-size: 11px;color: #000088;text-align: center;font-weight: bold;" width="20%">D&iacute;a Mes A&ntilde;o</td>
+        <td style="font-size: 11px;color: #000088;" width="25%"></td>
+        <td style="font-size: 11px;color: #000088;text-align: center;font-weight: bold;" width="20%">Ciudad</td>
+        <td style="font-size: 11px;color: #000088;text-align: center;font-weight: bold;" width="20%">Estado</td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;color: #000088;text-align: left;" width="8%">Edad:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%">
+            {{ estudiante.idDatosPersonales.getEdad() }}
+        </td>
+        <td style="font-size: 11px;color: #000088;text-align: right;" width="16%">Nacionalidad:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%">
+            {% if estudiante.idDatosPersonales.idNacionalidad is not null %}
+                {{ estudiante.idDatosPersonales.idNacionalidad.getValor() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;color: #000088;text-align: right;" width="16%">Estado Civil:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%">
+            {% if estudiante.idDatosPersonales.idEstadoCivil is not null %}
+                {{ estudiante.idDatosPersonales.idEstadoCivil.getValor() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;color: #000088;text-align: left;" width="10%">CURP:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="40%">
+            {{ estudiante.idDatosPersonales.getCurp() }}
+        </td>
+        <td style="font-size: 11px;color: #000088;text-align: right;" width="20%">RFC:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="30%">
+            {{ estudiante.idDatosPersonales.getRfc() }}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="10%">Celular:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="25%">
+            {{ estudiante.idDatosPersonales.getCelular() }}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;color: #000088;text-align: left;">Direcci&oacute;n Actual:</td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;color: #000088;text-align: left;" width="10%" rowspan="2">Calle y N&uacute;m.:</td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="30%"></td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="15%">Colonia:</td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="25%"></td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="10%">C.P.</td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="10%"></td>
+    </tr>
+    <tr>
+        <!--td style="font-size: 11px;color: #000088;text-align: left;" width="10%"></td-->
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="30%">
+            {% if direccion is not null %}
+                {{ direccion.getCalle() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="15%"></td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="25%">
+            {% if direccion is not null %}
+                {{ direccion.getColonia() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;color: #000088;text-align: center;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="10%">
+            {% if direccion is not null %}
+                {{ direccion.getCodigoPostal() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="10%">Municipio:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="45%">
+            {% if direccion is not null and direccion.idMunicipio is not null%}
+                {{ direccion.idMunicipio.getValor() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;text-align: right;color: #000088;" width="15%">Estado:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="30%">
+            {% if direccion is not null and direccion.idEntidadFederativa is not null%}
+                {{ direccion.idEntidadFederativa.getValor() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="10%">Tel. casa:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="25%">
+            {% if direccion is not null %}
+                {{ direccion.getTelefono() }}
+            {% endif %}
+
+        </td>
+        <td style="font-size: 11px;text-align: center;color: #000088;" width="25%">Correo electr&oacute;nico:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="40%">
+            {{ estudiante.idDatosPersonales.getEmail() }}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="25%">Clave lada y n&uacute;mero</td>
+        <td style="font-size: 11px;text-align: right;color: #000088;" width="25%"></td>
+        <td style="font-size: 11px;text-align: center;" width="40%"></td>
+    </tr>
+</table><br><p style="page-break-after: always;"></p><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;">Indique si
+            tiene alg&uacute;n padecimiento o enfermedad cr&oacute;nica que considere
+            importante y que debamos conocer para cualquier urgencia o eventualidad.
+        </td>
+    </tr>
+    {% if estudiante.idContactoEmergencia is not null %}
+        <tr>
+            <td style="font-size: 11px;text-align: justify;border-bottom-width: 1px;">
+                {{ estudiante.idContactoEmergencia.getPadecimiento() }}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td style="font-size: 11px;text-align: justify;border-bottom-width: 1px;"></td>
+        </tr>
+        <tr>
+            <td style="font-size: 11px;text-align: justify;border-bottom-width: 1px;"></td>
+        </tr>
+    {% endif %}
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;">Indicar los datos de una
+            persona a la que se pueda acudir en caso de emergencia:
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="30%" rowspan="2">Nombre
+            y relaci&oacute;n con esa persona:
+        </td>
+        <td style="font-size: 11px;text-align: left;" width="70%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="70%">
+            {% if estudiante.idContactoEmergencia is not null %}
+                {{ estudiante.idContactoEmergencia.getNombreCompleto() }}&nbsp;
+                {% if estudiante.idContactoEmergencia.idParentesco is not null %}
+                    {{ estudiante.idContactoEmergencia.idParentesco.getValor() }}
+                {% endif %}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    {% if estudiante.idContactoEmergencia is not null %}
+        {% if estudiante.idContactoEmergencia.idPais is not null and
+            estudiante.idContactoEmergencia.idPais.getId() == 82 %}
+            <tr>
+                <td style="font-size: 11px;text-align: left;color: #000088;" width="10%">Direcci&oacute;n:</td>
+                <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="18%">
+                        {{ estudiante.idContactoEmergencia.getCalleNumero() }}
+                </td>
+                <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="18%">
+                        {{ estudiante.idContactoEmergencia.getColonia() }}
+                </td>
+                <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="18%">
+                    {% if estudiante.idContactoEmergencia.idMunicipio is not null %}
+                        {{ estudiante.idContactoEmergencia.idMunicipio.getValor() }}
+                    {% endif %}
+                </td>
+                <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="18%">
+                    {% if estudiante.idContactoEmergencia.idEntidadFederativa is not null %}
+                        {{ estudiante.idContactoEmergencia.idEntidadFederativa.getValor() }}
+                    {% endif %}
+                </td>
+                <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="18%">
+                        {{ estudiante.idContactoEmergencia.getCodigoPostal() }}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td style="font-size: 11px;text-align: left;color: #000088;" width="10%">Direcci&oacute;n:</td>
+                <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="90%">
+                    {{ estudiante.idContactoEmergencia.getCalleNumero() }}
+                </td>
+            </tr>
+        {% endif %}
+    {% else %}
+        <tr>
+            <td style="font-size: 11px;text-align: left;color: #000088;" width="10%">Direcci&oacute;n:</td>
+            <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="90%">
+            </td>
+        </tr>
+    {% endif %}
+    <tr>
+        <td style="font-size: 11px;text-align: center;color: #000088;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="18%">Calle y No.</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="18%">Colonia</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="18%">Municipio</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="18%">Estado</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="18%">C&oacute;digo Postal</td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="11%">Tel&eacute;fonos:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="69%">
+            {% if estudiante.idContactoEmergencia is not null %}
+                {% if estudiante.idContactoEmergencia.getTelefono() is not null %}
+                    tel&eacute;fono: {{ estudiante.idContactoEmergencia.getTelefono() }}&nbsp;&nbsp;&nbsp;
+                {% endif %}
+                {% if estudiante.idContactoEmergencia.getCelular is not null %}
+                    celular: {{ estudiante.idContactoEmergencia.getCelular() }}
+                {% endif %}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;text-align: center;color: #000088;" width="20%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;color: #000088;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="70%">Clave y N&uacute;mero</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;" width="20%"></td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="25%">Correo electr&oacute;nico:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="40%">
+            {% if estudiante.idContactoEmergencia is not null %}
+                {{ estudiante.idContactoEmergencia.getCorreoElectronico() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;text-align: center;color: #000088;" width="35%"></td>
+    </tr>
+</table><br><br><p></p><br>
+<p style="font-size: 12px;color: #000088;font-weight: bold;">
+    II. DATOS ACAD&Eacute;MICOS
+</p><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 12px;font-weight: bold;color: #000088;text-align: left;">Programa
+            acad&eacute;mico que cursa actualmente:
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: left;border-bottom-width: 1px;">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getProgramaAcademico() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 12px;font-weight: bold;color: #000088;text-align: left;">Instituci&oacute;n:
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: left;border-bottom-width: 1px;">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getInstitucion() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 12px;font-weight: bold;color: #000088;text-align: left;">Facultad:
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: left;border-bottom-width: 1px;">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getFacultad() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td width="20%"></td>
+        <td style="font-size: 10px;font-weight: bold;color: #000088;text-align: center;
+            border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;" width="20%">
+        </td>
+        <td style="font-size: 10px;font-weight: bold;color: #000088;text-align: center;
+            border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;" width="20%">
+        </td>
+        <td style="font-size: 10px;font-weight: bold;color: #000088;text-align: center;
+            border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;" width="20%">
+        </td>
+        <td width="20%"></td>
+    </tr>
+    <tr>
+        <td width="20%"></td>
+        <td style="font-size: 10px;font-weight: bold;color: #000088;text-align: center;
+            border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="20%">Total
+            de semestres
+        </td>
+        <td style="font-size: 10px;font-weight: bold;color: #000088;text-align: center;
+            border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="20%">Semestre
+            que cursa
+        </td>
+        <td style="font-size: 10px;font-weight: bold;color: #000088;text-align: center;
+            border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="20%">Promedio
+            general obtenido
+        </td>
+        <td width="20%"></td>
+    </tr>
+    <tr>
+        <td width="20%"></td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;
+            border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;" width="20%">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getTotalSemestre() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;
+            border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;" width="20%">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getSemestre() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;
+            border-top-width: 1px;border-left-width: 1px;border-right-width: 1px;" width="20%">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getPromedioGeneral() }}
+            {% endif %}
+        </td>
+        <td width="20%"></td>
+    </tr>
+    <tr>
+        <td width="20%"></td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;
+            border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="20%">
+        </td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;
+            border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="20%">
+        </td>
+        <td style="font-size: 10px;font-weight: bold;text-align: center;
+            border-left-width: 1px;border-right-width: 1px;border-bottom-width: 1px;" width="20%">
+        </td>
+        <td width="20%"></td>
+    </tr>
+</table><br><br><p style="page-break-after: always;"></p><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 12px;font-weight: bold;text-align: left;color: #000088;">Datos del
+            Investigador anfitri&oacute;n:
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="15%">Nombre:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="85%">
+            {% if estudiante.idInvestigadorAnfitrion is not null and
+                estudiante.idInvestigadorAnfitrion.idProfesor is not null %}
+                {{ estudiante.idInvestigadorAnfitrion.idProfesor.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;" width="15%">Programa:</td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="85%">
+            {% if estudiante.idInvestigadorAnfitrion is not null and
+                estudiante.idInvestigadorAnfitrion.idProgramaDocente is not null %}
+                {{ estudiante.idInvestigadorAnfitrion.idProgramaDocente.getDescripcion() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;">Fecha de inicio y
+            t&eacute;rmino de la estancia:
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;">
+            {% if estudiante.idInvestigadorAnfitrion is not null %}
+                {{ estudiante.idInvestigadorAnfitrion.getFechaInicio()|date('d/m/Y') }}
+                {{ estudiante.idInvestigadorAnfitrion.getFechaFin()|date('d/m/Y') }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: left;color: #000088;">Tipo de vinculaci&oacute;n
+            acad&eacute;mica que realizar&aacute; con el investigador:
+        </td>
+    </tr>
+    {% if estudiante.idInvestigadorAnfitrion is not null and
+        estudiante.idInvestigadorAnfitrion.getTipoVinculacion() is not null %}
+        <tr>
+            <td style="font-size: 11px;text-align: left;border-bottom-width: 1px;">
+                {{ estudiante.idInvestigadorAnfitrion.getTipoVinculacion() }}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td style="font-size: 11px;border-bottom-width: 1px;"></td>
+        </tr>
+        <tr>
+            <td style="font-size: 11px;border-bottom-width: 1px;"></td>
+        </tr>
+        <tr>
+            <td style="font-size: 11px;border-bottom-width: 1px;"></td>
+        </tr>
+        <tr>
+            <td style="font-size: 11px;border-bottom-width: 1px;"></td>
+        </tr>
+    {% endif %}
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: justify;font-weight: bold;color: #000088;">DECLARO
+            QUE TODOS LOS DATOS ASENTADOS EN ESTA SOLICITUD Y EN LOS FORMULARIOS ANEXOS SON VERACES.
+        </td>
+    </tr>
+</table><br><br><p></p><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="30%">
+            {{ estudiante.idDatosPersonales.getNombreCompleto() }}
+        </td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="30%"></td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%"></td>
+        <td style="font-size: 11px;text-align: center;border-bottom-width: 1px;" width="20%">
+            {{ 'now'|date('d/m/Y') }}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="30%">Nombre</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="30%">Firma</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="20%">Lugar</td>
+        <td style="font-size: 11px;text-align: center;color: #000088;font-weight: bold;" width="20%">Fecha</td>
+    </tr>
+</table>
+</body>

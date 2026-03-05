@@ -1,0 +1,81 @@
+AppBundle\Entity\DocumentosServicioSocial:
+    type: entity
+    table: documentos_servicio_social
+    indexes:
+        IDX_50D709E1EBB41DF2:
+            columns:
+                - id_archivo
+        IDX_50D709E19B5D1EBF:
+            columns:
+                - id_servicio
+        IDX_C7J88D121532628:
+             columns:
+                 - id_tipo_documento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fechaInicio:
+            type: datetime
+            nullable: true
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: true
+            column: fecha_fin
+        otroTipoDocumento:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: otro_tipo_documento
+        valido:
+            type: boolean
+            nullable: true
+        fechaExpedicion:
+            type: datetime
+            nullable: true
+            column: fecha_expedicion
+        ultimaActualizacion:
+            type: datetime
+            nullable: true
+            column: ultima_actualizacion
+    manyToOne:
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idServicio:
+            targetEntity: SolicitudServicio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_servicio:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

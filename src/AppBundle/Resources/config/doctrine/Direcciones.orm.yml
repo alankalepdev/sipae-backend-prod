@@ -1,0 +1,106 @@
+AppBundle\Entity\Direcciones:
+    type: entity
+    table: direcciones
+    indexes:
+        IDX_B0B0BECB9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_B0B0BECB7EAD49C7:
+            columns:
+                - id_municipio
+        IDX_B0B0BECBFB0D0145:
+            columns:
+                - id_tipo
+        IDX_B0B0BECBF57D32FD:
+            columns:
+                - id_pais
+        IDX_B0B0BECB29C56C91:
+            columns:
+                - id_entidad_federativa
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        calle:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        colonia:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        codigoPostal:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: codigo_postal
+        telefono:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipo:
+            targetEntity: CatTipoDireccion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEntidadFederativa:
+            targetEntity: CatEntidadFederativa
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_entidad_federativa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMunicipio:
+            targetEntity: CatMunicipio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_municipio:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

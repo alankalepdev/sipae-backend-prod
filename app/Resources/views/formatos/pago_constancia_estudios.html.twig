@@ -1,0 +1,86 @@
+<p style="font-size: 9px;font-family: Helvetica;">
+    <img src="img/formatos/logo.png " width="100px">
+</p>
+<p style="font-size: 9px;font-family: Helvetica;">
+    {{ infoColsan.getNombreInstitucion()|upper }}
+    <br>{{ infoColsan.getVialidadPrincipal() }} No. {{ infoColsan.getNumeroExterior() }},
+    {{ infoColsan.getLocalidad() }}
+    <br>{% if infoColsan.idEntidadFederativa is not null %}{{ infoColsan.idEntidadFederativa.getValor()|title }},{% endif %}
+    S.L.P. Mex., C.P. {{ infoColsan.getCodigoPostal() }}
+    <br>RFC: CSL970122SUA
+</p>
+<p style="font-size: 13px;font-family: Helvetica;font-weight: bold;">
+    Orden de pago
+</p>
+<table cellspacing="0" cellpadding="1">
+    <tr>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="40%">
+            Fecha: {{ 'now'|date('d/m/Y') }}
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: right;" width="30%">
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="30%">
+            Hora: {{ 'now'|date('h:i') }}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="40%">
+            Concepto:
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="60%">Solicitud
+            de Constancia de Estudios
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="40%">
+            Programa Docente:
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="60%">{% spaceless %}
+                {% if solicitudConstancia.idEstudiante.idPromocion is not null and
+                solicitudConstancia.idEstudiante.idPromocion.idProgramaDocente is not null %}
+                {{ solicitudConstancia.idEstudiante.idPromocion.idProgramaDocente.getDescripcion() }}
+            {% endif %}{% endspaceless %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="40%">
+            Estudiante:
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="60%">{% spaceless %}
+                {{ solicitudConstancia.idEstudiante.idDatosPersonales.getNombreCompleto() }}
+            {% endspaceless %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="40%">
+            Matr&iacute;cula:
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="60%">{% spaceless %}
+                {% if solicitudConstancia.idEstudiante.idMatricula is not null %}
+                {{ solicitudConstancia.idEstudiante.idMatricula.getMatriculaCompleta() }}
+            {% endif %}{% endspaceless %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="40%">
+            Costo:
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="60%">100.00
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="40%">
+            Pagar en:
+        </td>
+        <td style="font-size: 9px;font-family: Helvetica;text-align: left;" width="60%">Librer&iacute;a
+            o finanzas
+        </td>
+    </tr>
+</table><br>
+<p style="font-size: 7px;font-family: Helvetica;font-weight: bold;text-align: justify;text-indent: 0;">
+    Nota: &quot;Una vez que contemos con el comprobante de pago, el documento se entregar&aacute;
+    al d&iacute;a siguiente despu&eacute;s de las 12:00 horas.&quot;
+</p>
+<p style="font-size: 9px;font-family: Helvetica;text-align: right;">
+    Folio: {{ solicitudConstancia.getId() }}
+</p>

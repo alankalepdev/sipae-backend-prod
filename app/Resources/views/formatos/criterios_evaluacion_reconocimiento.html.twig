@@ -1,0 +1,59 @@
+<style>
+    p {
+        font-family: Times New Roman;
+        line-height:20px;
+    }
+</style>
+<br><p></p>
+<p style="font-family:Times New Roman;font-size: 16px;text-align: center;">EXAMEN
+    PROFESIONAL O DE GRADO
+</p>
+<br>
+<p style="font-size: 14px;text-align: justify;text-indent: 25px;">Una
+    vez concluido el acto de examen profesional o de grado, los integrantes del
+    Jurado votar&aacute;n si es o no de aprobarse el examen del sustentante.
+    Bastar&aacute; la mayor&iacute;a para determinar el resultado.
+</p>
+<br>
+<p style="font-size: 16px;text-align: center;">CRITERIOS
+    DE EVALUACI&Oacute;N Y RECONOCIMIENTO
+</p>
+<br>
+<p style="font-size: 14px;">
+    <ul>
+    <li>Aprobado con menci&oacute;n honor&iacute;fica.</li>
+    <li>Aprobado por unanimidad.</li>
+    <li>Aprobado por mayor&iacute;a.</li>
+    <li>No aprobado.</li>
+    </ul>
+</p>
+<br>
+<p style="font-size: 12px;font-weight: bold;">Notas:</p>
+<br>
+<p style="font-size: 13px;text-align: justify;">1.-
+    S&oacute;lo se otorgar&aacute; menci&oacute;n honor&iacute;fica, cuando
+    exista unanimidad entre los miembros del jurado para otorgarla y una vez
+    valorado como prerrequisito el promedio obtenido (95 para posgrado y 90
+    para licenciatura), as&iacute; como la calidad de la tesis y la defensa
+    de la misma. El enunciado quedar&aacute; asentado en el cuerpo de la misma
+    acta.
+    <br>2.- La recomendaci&oacute;n para publicaci&oacute;n se entiende como
+    el aval acad&eacute;mico que reconoce la calidad del trabajo que se
+    presenta, no generando compromiso institucional alguno para publicarla. El
+    enunciado quedar&aacute; asentado en el cuerpo mismo del acta.
+    <br>3.- El Acta de examen deber&aacute; ser llenada por el Secretario del
+    Tribunal y firmada por los miembros del mismo.
+    <span style="color: #0000F0;">Se deber&aacute; utilizar tinta azul.</span>
+</p>
+<br>
+<p style="font-size: 18px;">______________________ &#8230;&#8230; ______________________</p>
+<br><br>
+<p style="font-size: 12px;">Sustentante:
+    <span style="font-weight: bold;">{% if comiteTutorial.idEstudiante is not null %}
+        {{ comiteTutorial.idEstudiante.idDatosPersonales.getNombreCompleto() }}
+    {% endif %}</span>
+    <br>Promedio General Obtenido:
+    <span style="font-weight: bold;">{% if promedio is not null %}
+        {{ promedio }}
+    {% endif %}</span>
+</p>

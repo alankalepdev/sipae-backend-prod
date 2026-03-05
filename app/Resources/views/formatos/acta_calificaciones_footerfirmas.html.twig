@@ -1,0 +1,195 @@
+<style type="text/css">
+table {border-collapse: separate;border-spacing:  0px;}
+.tabla td,tr {border:black 1px solid;}
+.celda{border-bottom-style:  solid black; font-weight: bold;}
+.talbe{margin-bottom: 10px;}
+.seccion-1{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: bolder   ; }
+.seccion-2{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-3{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-4{ font-size: 20px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-5{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: none     ; }
+.seccion-6{ font-size: 14px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-7{ font-size: 14px; font-family: Century Gothic    ; font-style : italic   ; }
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.firmas img {height: 50px; width: 150px;}
+p{font-size: 8px;  font-family: arial,sans-serif ; text-align: justify;}
+</style>
+
+<table cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+     <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+
+    <tr style="height:18px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;" colspan="2" height="50px">
+            {#{% if firmaProfesor is not null %}
+                {{ firmaProfesor.idFirmaSimple.getFirma() }}<br>
+                {{ firmaProfesor.idFirmaSimple.idUsuario.getNombreCompleto() }}<br>
+                {% spaceless %}
+                    <span style="font-weight: normal;font-size: 8px;">
+                        {{ firmaProfesor.getFecha()|date('d/m/Y') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaProfesor.getHora()|date('H:i') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaProfesor.getIp() }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaProfesor.idFirmaSimple.idUsuario.getUsername() }}
+                    </span>
+                {% endspaceless %}
+            {% endif %}#}
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;" colspan="2" height="50px">
+            {#{% if firmaCoordinador is not null %}
+                {{ firmaCoordinador.idFirmaSimple.getFirma() }}<br>
+                {{ firmaCoordinador.idFirmaSimple.idUsuario.getNombreCompleto() }}<br>
+                {% spaceless %}
+                    <span style="font-weight: normal;font-size: 8px;">
+                        {{ firmaCoordinador.getFecha()|date('d/m/Y') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaCoordinador.getHora()|date('H:i') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaCoordinador.getIp() }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaCoordinador.idFirmaSimple.idUsuario.getUsername() }}
+                    </span>
+                {% endspaceless %}
+            {% endif %} #}
+        </td>
+    </tr>
+    <tr style="height:19px;" class="firmas-1">
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if profesor is not null %}
+                {{nombramientoProfesor}} {{ profesor.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if coordinador is not null %}
+               {{ coordinador.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            {% if materiaImpartida.idMateria.idTipo.id != 3 %}
+               <nobr>Profesor(a) titular</nobr>
+             {% else %}
+                <nobr>Profesor(a) responsable</nobr>
+            {% endif %}
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Coordinador(a) de {{ materiaImpartida.idPromocion.idProgramaDocente.getDescripcion() }}</nobr>
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+   
+</table>
+<table>
+    <tr style="height:18px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;" colspan="2" height="50px">
+            {#{% if firmaDirector is not null %}
+                {{ firmaDirector.idFirmaSimple.getFirma() }}<br>
+                {{ firmaDirector.idFirmaSimple.idUsuario.getNombreCompleto() }}<br>
+                {% spaceless %}
+                    <span style="font-weight: normal;font-size: 8px;">
+                        {{ firmaDirector.getFecha()|date('d/m/Y') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaDirector.getHora()|date('H:i') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaDirector.getIp() }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaDirector.idFirmaSimple.idUsuario.getUsername() }}
+                    </span>
+                {% endspaceless %}
+            {% endif %} #}
+
+        </td>
+        <td style="font-family:Book Antiqua;text-align:center;font-size:11px;font-weight:bold;min-width:50px;" colspan="2" height="50px">
+            {#{% if firmaSecretaria is not null %}
+                {{ firmaSecretaria.idFirmaSimple.getFirma() }}<br>
+                {{ firmaSecretaria.idFirmaSimple.idUsuario.getNombreCompleto() }}<br>
+                {% spaceless %}
+                    <span style="font-weight: normal;font-size: 8px;">
+                        {{ firmaSecretaria.getFecha()|date('d/m/Y') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaSecretaria.getHora()|date('H:i') }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaSecretaria.getIp() }}
+                        &nbsp;&nbsp;&nbsp;&nbsp; {{ firmaSecretaria.idFirmaSimple.idUsuario.getUsername() }}
+                    </span>
+                {% endspaceless %}
+            {% endif %} #}
+        </td>
+    </tr>
+    <tr style="height:19px;" class="firmas-1">
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if director is not null %}
+                {{ director.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;min-width:50px;text-align: center;"
+            colspan="2">
+            {% if secretaria is not null %}
+                {{ secretaria.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr style="height:22px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Director(a) de División de Estudios Superiores</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:11px;min-width:50px" colspan="2">
+            <nobr> Secretario(a) Académico(a)</nobr>
+        </td>
+    </tr>
+</table>
+
+{% if imprimirTitulo %}
+<br>
+<br>
+<br>
+{% endif %}

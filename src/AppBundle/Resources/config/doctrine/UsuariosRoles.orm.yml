@@ -1,0 +1,43 @@
+AppBundle\Entity\UsuariosRoles:
+    type: entity
+    table: usuarios_roles
+    indexes:
+        IDX_5A314B1AE6EED3A4:
+            columns:
+                - id_usuario
+        IDX_5A314B1AE4DEBD94:
+            columns:
+                - id_rol
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: AUTO
+    manyToOne:
+        idUsuario:
+            targetEntity: Usuarios
+            nullable: false
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: rolesdb
+            joinColumns:
+                id_usuario:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idRol:
+            targetEntity: Roles
+            nullable: false
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_rol:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,975 @@
+Convenios:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ConveniosController"
+    name_prefix:  api_1_ # naming collision
+Publicaciones:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PublicacionesController"
+    name_prefix:  api_1_ # naming collision
+Direcciones:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DireccionesController"
+    name_prefix:  api_1_ # naming collision
+ReacreditacionProgramaDocente:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ReacreditacionProgramaDocenteController"
+    name_prefix:  api_1_ # naming collision
+DireccionesMovilidadExterna:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DireccionesMovilidadExternaController"
+    name_prefix:  api_1_ # naming collision
+RecursosRevision:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\RecursosRevisionController"
+    name_prefix:  api_1_ # naming collision
+Documentos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DocumentosController"
+    name_prefix:  api_1_ # naming collision
+RegistroTitulo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\RegistroTituloController"
+    name_prefix:  api_1_ # naming collision
+DocumentosMovilidadCurricular:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DocumentosMovilidadCurricularController"
+    name_prefix:  api_1_ # naming collision
+ReportesBimestrales:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ReportesBimestralesController"
+    name_prefix:  api_1_ # naming collision
+RespuestasEvaluacionesDocentes:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\RespuestasEvaluacionesDocentesController"
+    name_prefix:  api_1_ # naming collision
+DocumentosMovilidadExterna:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DocumentosMovilidadExternaController"
+    name_prefix:  api_1_ # naming collision
+Salas:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\SalasController"
+    name_prefix:  api_1_ # naming collision
+DocumentosMovilidadInterprograma:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DocumentosMovilidadInterprogramaController"
+    name_prefix:  api_1_ # naming collision
+ServiciosSociales:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ServiciosSocialesController"
+    name_prefix:  api_1_ # naming collision
+AcreditacionIdioma:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\AcreditacionIdiomaController"
+    name_prefix:  api_1_ # naming collision
+DocumentosProbatoriosAcreditacion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DocumentosProbatoriosAcreditacionController"
+    name_prefix:  api_1_ # naming collision
+SolicitudConstancia:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\SolicitudConstanciaController"
+    name_prefix:  api_1_ # naming collision
+DocumentosServicioSocial:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DocumentosServicioSocialController"
+    name_prefix:  api_1_ # naming collision
+AcreditacionIdiomaLicenciatura:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\AcreditacionIdiomaLicenciaturaController"
+    name_prefix:  api_1_ # naming collision
+SolicitudesNoAdeudo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\SolicitudesNoAdeudoController"
+    name_prefix:  api_1_ # naming collision
+ActividadesEvaluacionContinua:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ActividadesEvaluacionContinuaController"
+    name_prefix:  api_1_ # naming collision
+SolicitudExamenTrabajo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\SolicitudExamenTrabajoController"
+    name_prefix:  api_1_ # naming collision
+SolicitudServicio:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\SolicitudServicioController"
+    name_prefix:  api_1_ # naming collision
+EstudianteCalificaciones:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudianteCalificacionesController"
+    name_prefix:  api_1_ # naming collision
+TemarioParticular:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\TemarioParticularController"
+    name_prefix:  api_1_ # naming collision
+EstudianteDocumentosEntregados:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudianteDocumentosEntregadosController"
+    name_prefix:  api_1_ # naming collision
+Archivos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ArchivosController"
+    name_prefix:  api_1_ # naming collision
+Tutores:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\TutoresController"
+    name_prefix:  api_1_ # naming collision
+Estudiantes:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudiantesController"
+    name_prefix:  api_1_ # naming collision
+Becas:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\BecasController"
+    name_prefix:  api_1_ # naming collision
+Usuarios:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\UsuariosController"
+    name_prefix:  api_1_ # naming collision
+CalificacionesMovilidadCurricular:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CalificacionesMovilidadCurricularController"
+    name_prefix:  api_1_ # naming collision
+EstudiantesCalificacionesIdioma:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudiantesCalificacionesIdiomaController"
+    name_prefix:  api_1_ # naming collision
+EstudiantesListaAsistencia:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudiantesListaAsistenciaController"
+    name_prefix:  api_1_ # naming collision
+EstudiantesMovilidadExterna:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudiantesMovilidadExternaController"
+    name_prefix:  api_1_ # naming collision
+CartaNoAdeudo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CartaNoAdeudoController"
+    name_prefix:  api_1_ # naming collision
+EvaluacionAspirante:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EvaluacionAspiranteController"
+    name_prefix:  api_1_ # naming collision
+CatAlcanceConvenio:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatAlcanceConvenioController"
+    name_prefix:  api_1_ # naming collision
+EvaluacionCurricular:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EvaluacionCurricularController"
+    name_prefix:  api_1_ # naming collision
+CatCatalogos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatCatalogosController"
+    name_prefix:  api_1_ # naming collision
+EvaluacionesDocentes:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EvaluacionesDocentesController"
+    name_prefix:  api_1_ # naming collision
+CatClasificacionBecas:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatClasificacionBecasController"
+    name_prefix:  api_1_ # naming collision
+Evaluador:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EvaluadorController"
+    name_prefix:  api_1_ # naming collision
+CatClasificacionPreguntasFrecuentes:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatClasificacionPreguntasFrecuentesController"
+    name_prefix:  api_1_ # naming collision
+ExperienciaProfesional:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ExperienciaProfesionalController"
+    name_prefix:  api_1_ # naming collision
+CatClasificacionProfesor:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatClasificacionProfesorController"
+    name_prefix:  api_1_ # naming collision
+FoliosSolicitudes:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\FoliosSolicitudesController"
+    name_prefix:  api_1_ # naming collision
+GestionInstitucional:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\GestionInstitucionalController"
+    name_prefix:  api_1_ # naming collision
+Grupos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\GruposController"
+    name_prefix:  api_1_ # naming collision
+CatDecisionEvaluacion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatDecisionEvaluacionController"
+    name_prefix:  api_1_ # naming collision
+GruposIdiomas:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\GruposIdiomasController"
+    name_prefix:  api_1_ # naming collision
+CatDiscapacidad:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatDiscapacidadController"
+    name_prefix:  api_1_ # naming collision
+HorariosMateria:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\HorariosMateriaController"
+    name_prefix:  api_1_ # naming collision
+CatEntidadFederativa:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatEntidadFederativaController"
+    name_prefix:  api_1_ # naming collision
+Idiomas:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\IdiomasController"
+    name_prefix:  api_1_ # naming collision
+CatEstadoCivil:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatEstadoCivilController"
+    name_prefix:  api_1_ # naming collision
+IdiomasEstudiante:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\IdiomasEstudianteController"
+    name_prefix:  api_1_ # naming collision
+CatEstatusCatalogos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatEstatusCatalogosController"
+    name_prefix:  api_1_ # naming collision
+Induccion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\InduccionController"
+    name_prefix:  api_1_ # naming collision
+CatFormaPago:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatFormaPagoController"
+    name_prefix:  api_1_ # naming collision
+EstudiantesActividad:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudiantesActividadController"
+    name_prefix:  api_1_ # naming collision
+InformacionComplementaria:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\InformacionComplementariaController"
+    name_prefix:  api_1_ # naming collision
+MovilidadExternaMaterias:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\MovilidadExternaMateriasController"
+    name_prefix:  api_1_ # naming collision
+CatTipoExperiencia:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoExperienciaController"
+    name_prefix:  api_1_ # naming collision
+MovilidadInterprograma:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\MovilidadInterprogramaController"
+    name_prefix:  api_1_ # naming collision
+CatTipoListaAsistencia:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoListaAsistenciaController"
+    name_prefix:  api_1_ # naming collision
+CatTipoMaterias:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoMateriasController"
+    name_prefix:  api_1_ # naming collision
+NivelEstudios:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\NivelEstudiosController"
+    name_prefix:  api_1_ # naming collision
+CatTipoNoAdeudo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoNoAdeudoController"
+    name_prefix:  api_1_ # naming collision
+NucleoAcademicoBasico:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\NucleoAcademicoBasicoController"
+    name_prefix:  api_1_ # naming collision
+CatTipoPago:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoPagoController"
+    name_prefix:  api_1_ # naming collision
+CatTipoProfesor:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoProfesorController"
+    name_prefix:  api_1_ # naming collision
+CatTipoSolicitudes:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoSolicitudesController"
+    name_prefix:  api_1_ # naming collision
+CatTipoTesis:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoTesisController"
+    name_prefix:  api_1_ # naming collision
+CatTipoTiempo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoTiempoController"
+    name_prefix:  api_1_ # naming collision
+CatTipoTrabajo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoTrabajoController"
+    name_prefix:  api_1_ # naming collision
+PagosEstudiante:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PagosEstudianteController"
+    name_prefix:  api_1_ # naming collision
+PeriodoEscolar:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PeriodoEscolarController"
+    name_prefix:  api_1_ # naming collision
+PlanEstudios:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PlanEstudiosController"
+    name_prefix:  api_1_ # naming collision
+PlanEstudiosIdiomas:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PlanEstudiosIdiomasController"
+    name_prefix:  api_1_ # naming collision
+PlantillasConstancias:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PlantillasConstanciasController"
+    name_prefix:  api_1_ # naming collision
+PracticasProfesionales:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PracticasProfesionalesController"
+    name_prefix:  api_1_ # naming collision
+ComiteEvaluador:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ComiteEvaluadorController"
+    name_prefix:  api_1_ # naming collision
+PreguntasFrecuentes:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PreguntasFrecuentesController"
+    name_prefix:  api_1_ # naming collision
+ContactosEmergencia:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ContactosEmergenciaController"
+    name_prefix:  api_1_ # naming collision
+Profesores:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ProfesoresController"
+    name_prefix:  api_1_ # naming collision
+Convocatoria:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ConvocatoriaController"
+    name_prefix:  api_1_ # naming collision
+ProgramaDocente:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ProgramaDocenteController"
+    name_prefix:  api_1_ # naming collision
+PromocionDocumentos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PromocionDocumentosController"
+    name_prefix:  api_1_ # naming collision
+CatGradoAcademico:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatGradoAcademicoController"
+    name_prefix:  api_1_ # naming collision
+InformacionComplementariaMovilidad:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\InformacionComplementariaMovilidadController"
+    name_prefix:  api_1_ # naming collision
+CatMediosDifusion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatMediosDifusionController"
+    name_prefix:  api_1_ # naming collision
+Instituciones:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\InstitucionesController"
+    name_prefix:  api_1_ # naming collision
+CatMunicipio:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatMunicipioController"
+    name_prefix:  api_1_ # naming collision
+IntegrantesLgac:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\IntegrantesLgacController"
+    name_prefix:  api_1_ # naming collision
+AspiranteLgac:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\AspiranteLgacController"
+    name_prefix:  api_1_ # naming collision
+PasswordReset:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PasswordResetController"
+    name_prefix:  api_1_ # naming collision
+CatNacionalidad:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatNacionalidadController"
+    name_prefix:  api_1_ # naming collision
+CatNivelIdioma:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatNivelIdiomaController"
+    name_prefix:  api_1_ # naming collision
+CatPaises:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatPaisesController"
+    name_prefix:  api_1_ # naming collision
+InteresadoMovilidadExterna:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\InteresadoMovilidadExternaController"
+    name_prefix:  api_1_ # naming collision
+CatParentesco:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatParentescoController"
+    name_prefix:  api_1_ # naming collision
+Interesados:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\InteresadosController"
+    name_prefix:  api_1_ # naming collision
+CatPreguntasEvaluacionDocente:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatPreguntasEvaluacionDocenteController"
+    name_prefix:  api_1_ # naming collision
+InvestigadorAnfitrion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\InvestigadorAnfitrionController"
+    name_prefix:  api_1_ # naming collision
+Lgac:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\LgacController"
+    name_prefix:  api_1_ # naming collision
+CatRespuestasEvaluacionDocente:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatRespuestasEvaluacionDocenteController"
+    name_prefix:  api_1_ # naming collision
+CatSexo:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatSexoController"
+    name_prefix:  api_1_ # naming collision
+CatSni:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatSniController"
+    name_prefix:  api_1_ # naming collision
+CatSubtemaInduccion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatSubtemaInduccionController"
+    name_prefix:  api_1_ # naming collision
+CatTemaInduccion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTemaInduccionController"
+    name_prefix:  api_1_ # naming collision
+CatTipoCalificacion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoCalificacionController"
+    name_prefix:  api_1_ # naming collision
+CatTipoClasificacionProfesor:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoClasificacionProfesorController"
+    name_prefix:  api_1_ # naming collision
+CatTipoConstancia:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoConstanciaController"
+    name_prefix:  api_1_ # naming collision
+CatTipoConvenio:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoConvenioController"
+    name_prefix:  api_1_ # naming collision
+CatTipoDireccion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoDireccionController"
+    name_prefix:  api_1_ # naming collision
+CatTipoDocumentos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoDocumentosController"
+    name_prefix:  api_1_ # naming collision
+ListasAsistenciaInduccion:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ListasAsistenciaInduccionController"
+    name_prefix:  api_1_ # naming collision
+Materias:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\MateriasController"
+    name_prefix:  api_1_ # naming collision
+Matriculas:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\MatriculasController"
+    name_prefix:  api_1_ # naming collision
+ModalidadCalificaciones:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ModalidadCalificacionesController"
+    name_prefix:  api_1_ # naming collision
+MovilidadCurricular:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\MovilidadCurricularController"
+    name_prefix:  api_1_ # naming collision
+DatosAcademicos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DatosAcademicosController"
+    name_prefix:  api_1_ # naming collision
+DatosAcademicosMovilidadExterna:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DatosAcademicosMovilidadExternaController"
+    name_prefix:  api_1_ # naming collision
+Promociones:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PromocionesController"
+    name_prefix:  api_1_ # naming collision
+DatosPersonales:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DatosPersonalesController"
+    name_prefix:  api_1_ # naming collision
+ProrrogaEstudiante:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ProrrogaEstudianteController"
+    name_prefix:  api_1_ # naming collision
+DependientesEconomicos:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\DependientesEconomicosController"
+    name_prefix:  api_1_ # naming collision
+IntegrantesNucleoAcademico:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\IntegrantesNucleoAcademicoController"
+    name_prefix:  api_1_ # naming collision
+ConvocatoriaTiposDocumento:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ConvocatoriaTiposDocumentoController"
+    name_prefix:  api_1_ # naming collision
+CatSector:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatSectorController"
+    name_prefix:  api_1_ # naming collision
+CatDictamen:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatDictamenController"
+    name_prefix:  api_1_ # naming collision
+ExamenGrado:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ExamenGradoController"
+    name_prefix:  api_1_ # naming collision
+VotoAprobatorio:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\VotoAprobatorioController"
+    name_prefix:  api_1_ # naming collision
+MiembrosJurado:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\MiembrosJuradoController"
+    name_prefix:  api_1_ # naming collision
+CatClasificacionEspecificaProfesor:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatClasificacionEspecificaProfesorController"
+    name_prefix:  api_1_ # naming collision
+CatTipoAsignacionTutor:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoAsignacionTutorController"
+    name_prefix:  api_1_ # naming collision
+CatTipoJurado:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\CatTipoJuradoController"
+    name_prefix:  api_1_ # naming collision
+ComiteTutorial:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ComiteTutorialController"
+    name_prefix:  api_1_ # naming collision
+PlanEstudiosMaterias:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PlanEstudiosMateriasController"
+    name_prefix:  api_1_ # naming collision
+PromocionLgac:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\PromocionLgacController"
+    name_prefix:  api_1_ # naming collision
+Seracion:
+      type: rest
+      prefix: /v1
+      resource: "AppBundle\\Controller\\SeracionController"
+      name_prefix:  api_1_ # naming collision
+MateriasInteresadoMovilidadExterna:
+     type: rest
+     prefix: /v1
+     resource: "AppBundle\\Controller\\MateriasInteresadoMovilidadExternaController"
+     name_prefix:  api_1_ # naming collision
+Roles:
+     type: rest
+     prefix: /v1
+     resource: "AppBundle\\Controller\\RolesController"
+     name_prefix:  api_1_ # naming collision
+UsuariosRoles:
+     type: rest
+     prefix: /v1
+     resource: "AppBundle\\Controller\\UsuariosRolesController"
+     name_prefix:  api_1_ # naming collision
+EstudianteMateriaImpartida:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\EstudianteMateriaImpartidaController"
+    name_prefix:  api_1_ # naming collision
+ProfesorMateria:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\ProfesorMateriaController"
+    name_prefix:  api_1_ # naming collision
+MateriaImpartida:
+    type: rest
+    prefix: /v1
+    resource: "AppBundle\\Controller\\MateriaImpartidaController"
+    name_prefix:  api_1_ # naming collision
+GestionDocumentosInstitucional:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\GestionDocumentosInstitucionalController"
+   name_prefix:  api_1_ # naming collision
+ClaveDgp:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\ClaveDgpController"
+   name_prefix:  api_1_ # naming collision
+GestionInstitucional:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\GestionInstitucionalController"
+   name_prefix:  api_1_ # naming collision
+DatosInformacionColsan:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\DatosInformacionColsanController"
+   name_prefix:  api_1_ # naming collision
+Reinscripcion:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\ReinscripcionController"
+   name_prefix:  api_1_ # naming collision
+ReinscripcionEstudiante:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\ReinscripcionEstudianteController"
+   name_prefix:  api_1_ # naming collision
+CatPuesto:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\CatPuestoController"
+   name_prefix:  api_1_ # naming collision
+Puestos:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\PuestosController"
+   name_prefix:  api_1_ # naming collision
+CatTipoMovilidad:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\CatTipoMovilidadController"
+   name_prefix:  api_1_ # naming collision
+ApoyosEconomicos:
+   type: rest
+   prefix: /v1
+   resource: "AppBundle\\Controller\\ApoyosEconomicosController"
+   name_prefix:  api_1_ # naming collision
+Correos:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\CorreoController"
+  name_prefix: api_1_ # naming collision
+ActividadContinuaEstudiante:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\ActividadContinuaEstudianteController"
+  name_prefix: api_1_ # naming collision
+ActividadContinuaProfesor:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\ActividadContinuaProfesorController"
+  name_prefix: api_1_ # naming collision
+CatAreaDocumento:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\CatAreaDocumentoController"
+  name_prefix: api_1_ # naming collision
+UsuariosLdap:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\UsuariosLdapController"
+  name_prefix: api_1_ # naming collision
+CatFuenteApoyo:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\CatFuenteApoyoController"
+  name_prefix: api_1_ # naming collision
+Boletas:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\BoletasController"
+  name_prefix: api_1_ # naming collision
+UsuariosDummy:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\UsuariosDummyController"
+  name_prefix: api_1_ # naming collision
+EstudiantesGrupoIdioma:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\EstudiantesGrupoIdiomaController"
+  name_prefix: api_1_ # naming collision
+ActaCalificacion:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\ActaCalificacionController"
+  name_prefix: api_1_ # naming collision
+ProfesorRevisionTrabajo:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\ProfesorRevisionTrabajoController"
+  name_prefix: api_1_ # naming collision
+PromocionPeriodoEscolar:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\PromocionPeriodoEscolarController"
+  name_prefix: api_1_ # naming collision
+CatReacreditacion:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\CatReacreditacionController"
+  name_prefix: api_1_ # naming collision
+EvaluacionDocenteAlumno:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\EvaluacionDocenteAlumnoController"
+  name_prefix: api_1_ # naming collision
+RecomendantesAcademicos:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\RecomendantesAcademicosController"
+  name_prefix: api_1_ # naming collision
+PlantillaEditor:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\PlantillaEditorController"
+  name_prefix: api_1_ # naming collision
+Expediente:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\ExpedienteController"
+  name_prefix: api_1_ # naming collision
+ExpedienteArchivo:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\ExpedienteArchivoController"
+  name_prefix: api_1_ # naming collision
+EstudiantesBaja:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\EstudiantesBajaController"
+  name_prefix: api_1_ # naming collision
+EstudianteTutor:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\EstudianteTutorController"
+  name_prefix: api_1_ # naming collision
+Reporteador:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\ReporteadorController"
+  name_prefix: api_1_ # naming collision
+Bitacora:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\BitacoraController"
+  name_prefix: api_1_ # naming collision
+CatNivelCursoIdioma:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\CatNivelCursoIdiomaController"
+  name_prefix: api_1_ # naming collision
+Folios:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\FoliosController"
+  name_prefix: api_1_ # naming collision
+TiposFolios:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\TiposFoliosController"
+  name_prefix: api_1_ # naming collision
+FirmaSimple:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\FirmaSimpleController"
+  name_prefix: api_1_ # naming collision
+DocumentoFirmaSimpleCartaNoAdeudo:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\DocumentoFirmaSimpleCartaNoAdeudoController"
+  name_prefix: api_1_ # naming collision
+DocumentoFirmaSimpleActaCalificacion:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\DocumentoFirmaSimpleActaCalificacionController"
+  name_prefix: api_1_ # naming collision
+DocumentoFirmaSimple:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\DocumentoFirmaSimpleController"
+  name_prefix: api_1_ # naming collision
+MateriaImpartidaTemarioParticular:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\MateriaImpartidaTemarioParticularController"
+  name_prefix: api_1_ # naming collision
+EvaluacionDocenteIdiomasAlumno:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\EvaluacionDocenteIdiomasAlumnoController"
+  name_prefix: api_1_ # naming collision
+EvaluacionDocenteIdiomas:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\EvaluacionDocenteIdiomasController"
+  name_prefix: api_1_ # naming collision
+RespuestaEvaluacionDocenteIdiomas:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\RespuestaEvaluacionDocenteIdiomasController"
+  name_prefix: api_1_ # naming collision
+CatPreguntaEvaluacionDocenteIdiomas:
+  type: rest
+  prefix: /v1
+  resource: "AppBundle\\Controller\\CatPreguntaEvaluacionDocenteIdiomasController"
+  name_prefix: api_1_ # naming collision
+Solicitante:
+  type: rest
+  prefix: /v1
+  resource: "@AppBundle/Controller/SolicitanteController.php"
+  name_prefix: api_1_
+CatRespuestaEvaluacionDocenteIdiomas:
+  type: rest
+  prefix: /v1
+  resource: "@AppBundle/Controller/CatRespuestaEvaluacionDocenteIdiomasController.php"
+  name_prefix: api_1_

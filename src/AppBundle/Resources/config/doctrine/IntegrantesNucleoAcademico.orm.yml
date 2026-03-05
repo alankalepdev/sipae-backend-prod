@@ -1,0 +1,41 @@
+AppBundle\Entity\IntegrantesNucleoAcademico:
+    type: entity
+    table: integrantes_nucleo_academico
+    indexes:
+        IDX_21E12FAF9B8337B8:
+            columns:
+                - id_nucleo_academico
+        IDX_21E12FAFBAFEA4C:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idNucleoAcademico:
+            targetEntity: NucleoAcademicoBasico
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: integrantes
+            joinColumns:
+                id_nucleo_academico:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

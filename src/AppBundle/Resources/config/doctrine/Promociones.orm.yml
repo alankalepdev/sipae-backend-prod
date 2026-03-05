@@ -1,0 +1,112 @@
+AppBundle\Entity\Promociones:
+    type: entity
+    table: promociones
+    indexes:
+        IDX_381BA77A50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_381BA77AD9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_381BA77A21CF836D:
+            columns:
+                - id_periodo_escolar_inicio
+        IDX_381BA77AE94EBA62:
+            columns:
+                - id_plan_estudios
+        IDX_381BA77ACA71BA13:
+            columns:
+                - id_periodo_escolar_fin
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        abreviatura:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        planEstudiosInicio:
+            type: datetime
+            nullable: false
+            column: plan_estudios_inicio
+        planEstudiosFin:
+            type: datetime
+            nullable: false
+            column: plan_estudios_fin
+        cohorte:
+            type: datetime
+            nullable: false
+        consecutivo:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idPeriodoEscolarInicio:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_escolar_inicio:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPlanEstudios:
+            targetEntity: PlanEstudios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_plan_estudios:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPeriodoEscolarFin:
+            targetEntity: PeriodoEscolar
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_periodo_escolar_fin:
+                    referencedColumnName: id
+            orphanRemoval: false
+    oneToMany:
+        periodos:
+            targetEntity: PromocionPeriodoEscolar
+            mappedBy: idPromocion
+
+    lifecycleCallbacks: {  }

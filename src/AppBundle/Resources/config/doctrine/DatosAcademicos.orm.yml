@@ -1,0 +1,175 @@
+AppBundle\Entity\DatosAcademicos:
+    type: entity
+    table: datos_academicos
+    indexes:
+        IDX_BEE2F07A29C56C91:
+            columns:
+                - id_entidad_federativa
+        IDX_BEE2F07A7EAD49C7:
+            columns:
+                - id_municipio
+        IDX_BEE2F07A921839FD:
+            columns:
+                - id_grado_academico
+        IDX_BEE2F07AF57D32FD:
+            columns:
+                - id_pais
+        IDX_BEE2F07ACDEEECD8:
+            columns:
+                - id_tipo_trabajo
+        IDX_BEE2F07A9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_BEE2F07ABAFEA4C:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        disciplina:
+            type: string
+            nullable: false
+            length: 70
+            options:
+                fixed: false
+        universidad:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        grado:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        otroTipoTrabajo:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: otro_tipo_trabajo
+        numeroCedula:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: numero_cedula
+        facultad:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        promedio:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        fechaTitulacion:
+            type: datetime
+            nullable: false
+            column: fecha_titulacion
+        tutor:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        direccion:
+            type: string
+            nullable: true
+            length: 250
+            options:
+                fixed: false
+        anioInicio:
+            type: integer
+            nullable: true
+            column: anio_inicio
+        anioFin:
+            type: integer
+            nullable: true
+            column: anio_fin
+    manyToOne:
+        idEntidadFederativa:
+            targetEntity: CatEntidadFederativa
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_entidad_federativa:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idGradoAcademico:
+            targetEntity: CatGradoAcademico
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_grado_academico:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoTrabajo:
+            targetEntity: CatTipoTrabajo
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_trabajo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMunicipio:
+            targetEntity: CatMunicipio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_municipio:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

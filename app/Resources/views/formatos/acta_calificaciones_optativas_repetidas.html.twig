@@ -1,0 +1,110 @@
+<style>
+.tabla td,tr {border:black 1px solid;}
+.celda{border-bottom-style:  solid black; font-weight: bold;}
+.talbe{margin-bottom: 10px;}
+.seccion-1{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: bolder   ; }
+.seccion-2{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-3{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-4{ font-size: 20px; font-family: Century Gothic    ; font-weight: none     ; }
+.seccion-5{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: none     ; }
+.seccion-6{ font-size: 14px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-7{ font-size: 14px; font-family: Century Gothic    ; font-style : italic   ; }
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.firmas img {height: 50px; width: 150px;}
+p{font-size: 8px;  font-family: arial,sans-serif ; text-align: justify;}
+</style>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <td align="left" colspan="1">
+            <img src="{{ asset('img/formatos/logo.png') }}" width="140px">
+            </td>
+            <td align="right" colspan="3">
+            <span class="seccion-1">Acta No. {{ materiaImpartida.idActaCalificacion.getConsecutivo() }}</span>
+            <br>
+            <span class="seccion-2">{{ programaDocente|upper }}</span>
+            <br>
+            <span class="seccion-3">{{ materiaImpartida.getIdPromocion().getConsecutivo() }}a. Promoci&oacute;n </span>
+            </td>
+        </tr>
+
+        <tr class="seccion-2">
+            <td align="center" colspan="4">
+
+            <span class="seccion-4">Acta de calificaciones finales</span>
+
+            </td>
+        </tr>
+        <br>
+        <tr class="seccion-3">
+            <td align="center" colspan="4">
+                <span  class="seccion-5">
+                {{ semestre }} semestre (Generación
+                {{ materiaImpartida.idPromocion.idPeriodoEscolarInicio.getAnio() }} -
+                {{ materiaImpartida.idPromocion.idPeriodoEscolarFin.getAnio() }})
+                </span>
+            </td>
+        </tr>
+        <tr class="seccion-3">
+            <td align="center" colspan="4">
+                <span class="seccion-5">
+                Del
+                {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('d') }} de
+                {{ materiaImpartida.idPeriodoEscolar.getInicioCurso()|date('F')|replace({
+                    'January'  : 'enero',
+                    'February'  : 'febrero',
+                    'March'  : 'marzo',
+                    'April'  : 'abril',
+                    'May'  : 'mayo',
+                    'June'  : 'junio',
+                    'July'  : 'julio',
+                    'August'  : 'agosto',
+                    'September'  : 'septiembre',
+                    'October'  : 'octubre',
+                    'November'  : 'noviembre',
+                    'December'  : 'diciembre'
+                }) }} al
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('d') }} de
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('F')|replace({
+                    'January'  : 'enero',
+                    'February'  : 'febrero',
+                    'March'  : 'marzo',
+                    'April'  : 'abril',
+                    'May'  : 'mayo',
+                    'June'  : 'junio',
+                    'July'  : 'julio',
+                    'August'  : 'agosto',
+                    'September'  : 'septiembre',
+                    'October'  : 'octubre',
+                    'November'  : 'noviembre',
+                    'December'  : 'diciembre'
+                }) }} de
+                {{ materiaImpartida.idPeriodoEscolar.getFinCurso()|date('Y') }}
+                </span>
+            </td>
+        </tr>
+        <tr class="seccion-4">
+            <td align="center" colspan="4">
+                <span class="seccion-6">
+                {{materiasOptativas}}
+                <br><span style="font-weight: normal;font-style: italic;">({{ materiaImpartida.idCursoOptativo.getDescripcion()|upper }})</span>
+                </span>
+            </td>
+        </tr>
+        <tr class="seccion-5">
+            <td align="center" colspan="4">
+                <span class="seccion-6">
+                    {{clavesMaterias}}
+                </span>
+            </td>
+
+        </tr>
+
+    </tbody>
+</table>
+
+<div>&nbsp;</div>
+
+

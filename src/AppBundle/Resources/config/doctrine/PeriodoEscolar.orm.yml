@@ -1,0 +1,73 @@
+AppBundle\Entity\PeriodoEscolar:
+    type: entity
+    table: periodo_escolar
+    indexes:
+        IDX_C89140E550BDD1F3:
+            columns:
+                - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        anio:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        periodo:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        inicioCurso:
+            type: datetime
+            nullable: false
+            column: inicio_curso
+        finCurso:
+            type: datetime
+            nullable: false
+            column: fin_curso
+        mesInicio:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: mes_inicio
+        mesFin:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: mes_fin
+        limitePago:
+            type: datetime
+            nullable: false
+            column: limite_pago
+        finalizacionEvaluacionProfesor:
+            type: datetime
+            nullable: true
+            column: finalizacion_evaluacion_profesor
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

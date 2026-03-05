@@ -1,0 +1,38 @@
+AppBundle\Entity\CatSubtemaInduccion:
+    type: entity
+    table: cat_subtema_induccion
+    indexes:
+       IDX_1E9D9937B72787D0:
+          columns:
+              - id_tema_induccion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        valor:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        activo:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idTemaInduccion:
+            targetEntity: CatTemaInduccion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tema_induccion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

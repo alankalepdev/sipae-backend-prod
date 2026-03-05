@@ -1,0 +1,87 @@
+<table>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+</table>
+<p style="font-size: 12px;font-weight: bold;text-align: center;">PROTESTA
+    DE LOS GRADUADOS
+</p>
+<table>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+</table>
+<p style="font-size: 12px;text-align: justify;line-height: 2;">La presente ceremonia manifiesta
+    la satisfacci&oacute;n de nuestra comunidad acad&eacute;mica, con motivo de
+    su ingreso a la comunidad de investigadores y acad&eacute;micos de nuestro
+    pa&iacute;s que han alcanzado esta distinci&oacute;n acad&eacute;mica en su
+    disciplina.
+</p>
+<br>
+<p style="font-size: 12px;text-align: justify;line-height: 2;">El tiempo transcurrido y el
+    empe&ntilde;o en su formaci&oacute;n le han permitido conocer los ideales
+    de esta Instituci&oacute;n, que colabora en la formaci&oacute;n de personas
+    comprometidas con el respeto a la dignidad humana, la justicia social y la
+    paz, al servicio de la sociedad.
+</p>
+<br><p></p><br><p></p>
+<p style="font-size: 12px;font-weight: bold;text-align: center;">{% if comiteTutorial.idEstudiante is not null %}
+        {% if comiteTutorial.idEstudiante.idPromocion is not null and
+        comiteTutorial.idEstudiante.idPromocion.idProgramaDocente is not null and
+        comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios is not null %}
+            {% if comiteTutorial.idEstudiante.idDatosPersonales.idSexo is not null %}
+                {% if comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 1 %}
+                    L&nbsp;&nbsp;I&nbsp;&nbsp;C&nbsp;&nbsp;E&nbsp;&nbsp;N&nbsp;&nbsp;C&nbsp;&nbsp;I&nbsp;&nbsp;A&nbsp;&nbsp;D
+                    &nbsp;{{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ? 'A' : 'O' }}
+                {% elseif comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 2 %}
+                    M&nbsp;&nbsp;A&nbsp;&nbsp;E&nbsp;&nbsp;S&nbsp;&nbsp;T&nbsp;&nbsp;R
+                    &nbsp;{{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ? 'A' : 'O' }}
+                {% elseif comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3 %}
+                    D&nbsp;&nbsp;O&nbsp;&nbsp;C&nbsp;&nbsp;T&nbsp;&nbsp;O&nbsp;&nbsp;R
+                    &nbsp;{{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ? 'A' : '' }}
+                {% endif %}
+            {% else %}
+                {% if comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 1 %}
+                    L&nbsp;&nbsp;I&nbsp;&nbsp;C&nbsp;&nbsp;E&nbsp;&nbsp;N&nbsp;&nbsp;C&nbsp;&nbsp;I&nbsp;&nbsp;A&nbsp;&nbsp;D&nbsp;&nbsp;O
+                {% elseif comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 2 %}
+                    M&nbsp;&nbsp;A&nbsp;&nbsp;E&nbsp;&nbsp;S&nbsp;&nbsp;T&nbsp;&nbsp;R&nbsp;&nbsp;O
+                {% elseif comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3 %}
+                    D&nbsp;&nbsp;O&nbsp;&nbsp;C&nbsp;&nbsp;T&nbsp;&nbsp;O&nbsp;&nbsp;R
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    {% endif %}
+    <br><br><br>{% spaceless %}{% if comiteTutorial.idEstudiante is not null %}
+        {{ comiteTutorial.idEstudiante.idDatosPersonales.getNombreCompleto() }}
+    {% endif %}{% endspaceless %}
+</p>
+<br><br><p></p>
+<p style="font-size: 12px;line-height: 1.5;">&iquest;Protesta usted fidelidad
+    a estos valores&#63;
+    <br><br>-  S&iacute;, protesto.
+    <br><br>El Colegio de San Luis conf&iacute;a en que usted cumplir&aacute; este compromiso.
+</p>
+<br><p></p><br><p></p>
+<p style="font-size: 12px;text-align: right;">San Luis Potos&iacute;, S.L.P.,
+    {% spaceless %}{% if comiteTutorial.idExamenGrado is not null and
+    comiteTutorial.idExamenGrado.getFechaExamen() %}{{ comiteTutorial.idExamenGrado.getFechaExamen()|date('d') }}
+        de {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('F')|replace({
+            'January'  : 'enero',
+            'February'  : 'febrero',
+            'March'  : 'marzo',
+            'April'  : 'abril',
+            'May'  : 'mayo',
+            'June'  : 'junio',
+            'July'  : 'julio',
+            'August'  : 'agosto',
+            'September'  : 'septiembre',
+            'October'  : 'octubre',
+            'November'  : 'noviembre',
+            'December'  : 'diciembre'
+    }) }} de {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('Y') }}.{% endif %}{% endspaceless %}.
+</p>
+<br><p></p><br><p></p>
+<p style="font-size: 8px;">c.c. Expediente</p>

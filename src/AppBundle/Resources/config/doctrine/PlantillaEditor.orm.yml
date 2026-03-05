@@ -1,0 +1,32 @@
+AppBundle\Entity\PlantillaEditor:
+    type: entity
+    table: plantilla_editor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        path:
+            type: string
+            nullable: true
+            length: 250
+            options:
+                fixed: false
+        nombre:
+            type: string
+            nullable: true
+            length: 500
+        isHtml:
+            type: boolean
+            nullable: true
+            options:
+                default: false
+        htmlPlantilla:
+            type: text
+            nullable: true
+    lifecycleCallbacks: {  }

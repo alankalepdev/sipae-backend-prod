@@ -1,0 +1,41 @@
+AppBundle\Entity\ComiteEvaluador:
+    type: entity
+    table: comite_evaluador
+    indexes:
+        IDX_9931A97FD9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_9931A97F8CE6AED0:
+            columns:
+                - id_promocion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

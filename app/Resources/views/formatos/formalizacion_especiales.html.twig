@@ -1,0 +1,171 @@
+<body>
+<table cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px;border-bottom-width: 1px;" rowspan="3">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="text-align:left;font-size:11px;font-weight:bold;min-width:50px">
+        </td>
+        <td style="text-align:right;font-size:11px;min-width:50px" colspan="2">
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="text-align:left;font-size:11px;font-weight:bold;min-width:50px">
+        </td>
+        <td style="text-align:right;font-size:10px;min-width:50px" colspan="2">
+            DIRECCI&Oacute;N DE DOCENCIA
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="text-align:left;font-size:11px;font-weight:bold;min-width:50px;
+            border-bottom-width: 1px;">
+        </td>
+        <td style="text-align:right;font-size:11px;min-width:50px;border-bottom-width: 1px;"
+            colspan="2">
+        </td>
+    </tr>
+</table>
+<p style="font-size: 13px;font-weight: bold;text-align: center;">
+    FORMALIZACI&Oacute;N<br>
+    INTERCAMBIO/MOVILIDAD ESTUDIANTIL
+</p><br><br>
+<p style="font-size: 11px;text-align: justify;text-indent: 0;">El
+    presente documento tiene como objetivo establecer las caracter&iacute;sticas de la
+    vinculaci&oacute;n del alumno:
+    <span style="text-decoration: underline;">
+        {{ estudiante.idDatosPersonales.getNombreCompleto() }}
+    </span>
+    para realizar ________________________________
+    bajo la modalidad de Estudiante Especial dentro del Programa de
+    {% if estudiante.idPromocion is not null and
+        estudiante.idPromocion.idProgramaDocente is not null %}
+        <span style="text-decoration: underline;">
+            {{ estudiante.idPromocion.idProgramaDocente.getDescripcion() }}
+        </span>
+    {% endif %}
+    de este Centro P&uacute;blico de Investigaci&oacute;n.
+</p>
+<p style="font-size: 11px;text-align: left;text-indent: 0;">Investigador Responsable:
+    {% if estudiante.idInvestigadorAnfitrion is not null and
+        estudiante.idInvestigadorAnfitrion.idProfesor is not null %}
+        <span style="text-decoration: underline;">
+            {{ estudiante.idInvestigadorAnfitrion.idProfesor.getNombreCompleto() }}
+        </span>
+    {% endif %}
+</p>
+<p style="font-size: 11px;text-align: left;text-indent: 0;">Los datos del estudiante son los
+    siguientes:
+</p>
+<table cellspacing="0" border="1" style="padding-left: 5px;">
+    <tr>
+        <td style="font-size: 11px;text-align: left;" width="25%">Nombre del Alumno:</td>
+        <td style="font-size: 11px;text-align: left;" width="75%">
+            {{ estudiante.idDatosPersonales.getNombreCompleto() }}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: left;" width="25%">Instituci&oacute;n de origen:</td>
+        <td style="font-size: 11px;text-align: left;" width="75%">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getInstitucion() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: justify;" width="25%">Proyecto al que se vincula:</td>
+        <td style="font-size: 11px;text-align: left;" width="75%">
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: left;" width="25%">Periodo:</td>
+        <td style="font-size: 11px;text-align: left;" width="75%">
+            {% if estudiante.idDatosAcademicos is not null %}
+                {{ estudiante.idDatosAcademicos.getSemestre() }}
+            {% endif %}
+        </td>
+    </tr>
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="font-size: 10px;text-align: left;" width="5%">I.</td>
+        <td style="font-size: 10px;text-align: justify;" width="95%"><i>Disciplina:</i> Durante
+            su estancia, el alumno se someter&aacute; a la disciplina y al reglamento de Estudios
+            Superiores de EL COLSAN, especialmente en lo que se refiere a cumplir puntualmente con
+            las actividades acad&eacute;micas previstas en el programa de trabajo, evitar mantener
+            cualquier acto que provoque la alteraci&oacute;n del orden en EL COLSAN y mantener una
+            conducta de &eacute;tica.
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 10px;text-align: left;" width="5%">II.</td>
+        <td style="font-size: 10px;text-align: justify;" width="95%"><i>Recursos:</i> Los gastos de
+            hospedaje y alimentos en los que incurra el alumno durante su estancia, correr&aacute;n
+            &iacute;ntegramente a cargo del estudiante.
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 10px;text-align: left;" width="5%">III.</td>
+        <td style="font-size: 10px;text-align: justify;" width="95%"><i>Facilidades:</i> Los alumnos
+            contar&aacute;n con una credencial de estudiante especial con la que podr&aacute;n hacer
+            uso del servicio de transporte institucional en su ruta habitual; a los servicios de
+            biblioteca y estaci&oacute;n de trabajo en el &aacute;rea de la biblioteca con acceso de
+            red.
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 10px;text-align: left;" width="5%">IV.</td>
+        <td style="font-size: 10px;text-align: justify;" width="95%"><i>Interrupci&oacute;n
+            temporal o definitiva:</i> En caso que el estudiante, investigador responsable o
+            instituci&oacute;n de origen, deseen interrumpir la estancia, dicha parte deber&aacute;
+            informar inmediatamente por escrito a las otras dos partes, exponiendo las razones de la
+            interrupci&oacute;n o cancelaci&oacute;n.
+        </td>
+    </tr>
+</table>
+<p style="font-size: 11px;text-align: left;text-indent: 0;">Documentaci&oacute;n para integrar
+    expediente:
+</p>
+<table cellspacing="0" border="1">
+    {% for tipoDocumento in tiposDocumentos %}
+        <tr>
+            <td style="font-size: 11px;text-align: justify;" width="95%">
+                {{ tipoDocumento.getDescripcion() }}
+            </td>
+            <td style="font-size: 11px;text-align: center;" width="5%">
+                {% for documento in documentos %}
+                    {% if documento.idTipoDocumento is not null and
+                        documento.idTipoDocumento.getId() == tipoDocumento.getId() %}
+                        X
+                    {% endif %}
+                {% endfor %}
+            </td>
+        </tr>
+    {% endfor %}
+</table><br><br>
+<table cellspacing="0">
+    <tr>
+        <td style="text-align: center;" height="35px">
+            {% if firmaDirector is not null %}
+                <img src="{{ firmaDirector }}" height="30px">
+            {% endif %}
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td style="font-size: 10px;text-align: center;border-top-width: 1px;">
+            {% if director is not null %}
+                {{ director.getNombreCompleto() }}
+            {% endif %}<br>
+            Direcci&oacute;n de División de Estudios Superiores
+        </td>
+        <td></td>
+        <td style="font-size: 10px;text-align: center;border-top-width: 1px;">
+            {{ estudiante.idDatosPersonales.getNombreCompleto() }}<br>
+            Estudiante
+        </td>
+    </tr>
+</table>
+<p style="font-size: 10px;text-align: left;text-indent: 0;">Fecha: {{ 'now'|date('d/m/Y') }}
+</p>
+</body>

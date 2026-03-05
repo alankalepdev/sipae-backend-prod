@@ -1,0 +1,189 @@
+<style type="text/css">
+.tabla td,tr {border:gray 1px solid;}
+.celda{border-bottom-style:  solid gray; width: 100px; font-weight: bold;}
+.seccion-1{ font-size: 14px; font-family: "Arial Black" ; font-weight: bold  ; }
+.seccion-2{ font-size: 14px; font-family: "Arial" ; font-weight: bold  ; }
+.seccion-3{ font-size: 12px; font-family: "Arial" ; font-weight: bold  ; }
+.seccion-4{ font-size: 20px; font-family: "Book Antiqua" ; font-weight: bold  ; }
+.seccion-5{ font-size: 12px; font-family: "Arial" ;  }
+.seccion-6{ font-size: 14px; font-family: "Book Antiqua" ; font-weight: bold  ; }
+.seccion-7{ font-size: 14px; font-family: "Book Antiqua" ; font-style : italic; }
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: "Arial" ; font-weight: bold; }
+p{font-size: 8px;  font-family: "Arial" ;}
+</style>
+<table class="table" >
+ <tbody>
+    <tr>
+            <td align="left" colspan="1">
+            <img src="{{ asset('img/formatos/logo.png') }}" width="140px">
+            </td> 
+            <td align="left" colspan="3">
+             </td> 
+    </tr>
+    <tr class="seccion-2">
+            <td align="center" colspan="4">
+            
+            <div class="seccion-4">Lista  de asistencia</div>
+            </td> 
+    </tr>
+    <tr class="seccion-3">
+            <td align="center" colspan="4">
+                <div  class="seccion-5">
+                {{ programaDocente|upper }}
+                </div>
+            </td> 
+    </tr>
+    <tr class="seccion-4">
+        
+            <td align="center" colspan="4">
+                
+                <div class="seccion-6">
+                {{materiaImpartida.getIdPromocion().getConsecutivo() }}a. Promoci&oacute;n (
+                {{materiaImpartida.idPromocion.idPeriodoEscolarInicio.getAnio() }} -
+                {{ materiaImpartida.idPromocion.idPeriodoEscolarFin.getAnio() }})
+                </div>
+            </td> 
+        </tr>
+    <tr class="seccion-3">
+        <td align="center" colspan="4">
+            <div class="seccion-5">
+                {% if materiaImpartida.idCursoOptativo is not null %}
+                    {{ materiaImpartida.idMateria.getDescripcion()|upper }}
+                    <div class="seccion-5"> 
+                        <span style="font-weight: normal;font-style: italic;">
+                            ({{ materiaImpartida.idCursoOptativo.getDescripcion()|upper }})
+                        </span>
+                    </div>
+
+                {% elseif materiaImpartida.idMateria is not null %}
+                    {{ materiaImpartida.idMateria.getDescripcion()|upper }}
+                {% endif %}
+            </div>
+        </td> 
+            
+    </tr>
+
+    {% if imprimirTitulo %}
+        <tr class="seccion-5">
+            <td align="center" colspan="4">
+                
+                <div class="seccion-6">
+                {% if idiomas and grupoIdioma is not null %}
+                {% if grupoIdioma.idNivel is not null %}
+                    Grupo: {{ grupoIdioma.idNivel.getValor() }}&nbsp;&nbsp;
+                {% endif %}
+                {% if grupoIdioma.idIdioma is not null %}
+                    {{ grupoIdioma.idIdioma.getDescripcion() }}&nbsp;&nbsp;
+                {% endif %}
+                {% if grupoIdioma.idPeriodo is not null %}
+                    Semestre: {{ grupoIdioma.idPeriodo.getInicioCurso()|date('F')|replace({
+                    'January'  : 'Enero',
+                    'February'  : 'Febrero',
+                    'March'  : 'Marzo',
+                    'April'  : 'Abril',
+                    'May'  : 'Mayo',
+                    'June'  : 'Junio',
+                    'July'  : 'Julio',
+                    'August'  : 'Agosto',
+                    'September'  : 'Septiembre',
+                    'October'  : 'Octubre',
+                    'November'  : 'Noviembre',
+                    'December'  : 'Diciembre'
+                }) }} - {{ grupoIdioma.idPeriodo.getFinCurso()|date('F')|replace({
+                    'January'  : 'Enero',
+                    'February'  : 'Febrero',
+                    'March'  : 'Marzo',
+                    'April'  : 'Abril',
+                    'May'  : 'Mayo',
+                    'June'  : 'Junio',
+                    'July'  : 'Julio',
+                    'August'  : 'Agosto',
+                    'September'  : 'Septiembre',
+                    'October'  : 'Octubre',
+                    'November'  : 'Noviembre',
+                    'December'  : 'Diciembre'
+                }) }} {{ grupoIdioma.idPeriodo.getAnio() }}
+                {% endif %}
+                {% endif %}
+                </div>
+            </td>
+        </tr>
+    {% endif %}
+ </tbody>
+</table>
+<br>
+<br>
+<table cellspacing=0 class="tabla" style="border:gray solid 1px; font-size: 10px;">
+    <tr>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 25px; text-align: center; line-height: 25px;">No.</td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 60px; alignment-baseline: 10px; line-height: 25px;">Matr&iacute;cula</td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 180px; alignment-baseline: 10px; line-height: 25px;">Nombre del Alumno</td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+        <td style="line-height: 25px; font-family:Century Gothic;text-align:center;font-size:9px;background-color:#E6E6E6;font-weight:bold; width: 20px;"></td>
+    </tr>
+    {% set loopIndex = arrayIndex %}
+    {% for key,asistencia in asistencias %}
+        {%if asistencia.getIdEstudiante() is not null %}
+            <tr>
+                <td style="width: 25px; text-align: center;">{{loopIndex}}</td>
+                <td style="text-align: center; font-size: 8px; width: 60px;">
+                    {{asistencia.getIdEstudiante().getIdMatricula().getMatriculaCompleta()}}
+                </td>
+                <td style="width: 180px;">{{asistencia.getIdEstudiante().getIdDatosPersonales().primerApellido}}
+                    {{asistencia.getIdEstudiante().getIdDatosPersonales().segundoApellido}}
+                    {{asistencia.getIdEstudiante().getIdDatosPersonales().nombre}}</td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+            </tr>
+            {% set loopIndex = loopIndex + 1 %}
+        {%endif%}
+        
+        {%if asistencia.getIdEstudianteMovilidadExterna() is not null %}
+            <tr style="color:#008fb3;">
+                <td style="width: 25px; text-align: center;">{{loopIndex}}</td>
+                <td style="text-align: center; font-size: 8px; width: 60px;">
+                    {{asistencia.getIdEstudianteMovilidadExterna().getIdMatricula().getMatriculaCompleta()}}
+                </td>
+                <td style="width: 180px;">{{asistencia.getIdEstudianteMovilidadExterna().getIdDatosPersonales().primerApellido}}
+                {{asistencia.getIdEstudianteMovilidadExterna().getIdDatosPersonales().segundoApellido}}
+                {{asistencia.getIdEstudianteMovilidadExterna().getIdDatosPersonales().nombre}}</td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+                <td style="width: 20px;"></td>
+            </tr>
+            {% set loopIndex = loopIndex + 1 %}
+        {%endif%}   
+    {% endfor %}
+</table>
+
+ 

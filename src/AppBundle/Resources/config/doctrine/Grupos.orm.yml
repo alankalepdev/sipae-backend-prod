@@ -1,0 +1,53 @@
+AppBundle\Entity\Grupos:
+    type: entity
+    table: grupos
+    indexes:
+        IDX_45842FE50BDD1F3:
+            columns:
+                - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        cicloEscolar:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: ciclo_escolar
+        clave:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        cupo:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        grado:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

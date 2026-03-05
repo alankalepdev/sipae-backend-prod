@@ -1,0 +1,98 @@
+AppBundle\Entity\Convocatoria:
+    type: entity
+    repositoryClass: AppBundle\Repository\ConvocatoriaRepository
+    table: convocatoria
+    indexes:
+        IDX_6D77302150BDD1F3:
+            columns:
+                - id_estatus
+        IDX_6D773021D9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_6D7730218CE6AED0:
+            columns:
+                - id_promocion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        anioPublicacion:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: anio_publicacion
+        cierre:
+            type: datetime
+            nullable: false
+        maximaInscipcion:
+            type: datetime
+            nullable: false
+            column: maxima_inscipcion
+        cupoMaximo:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: cupo_maximo
+        url:
+            type: string
+            nullable: false
+            length: 100
+            options:
+                fixed: false
+        fechaResultadosPrimera:
+            type: datetime
+            nullable: true
+            column: fecha_resultados_primera
+        fechaResultadosSegunda:
+            type: datetime
+            nullable: true
+            column: fecha_resultados_segunda
+        fechaPublicacionResultados:
+            type: datetime
+            nullable: true
+            column: fecha_publicacion_resultados
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,199 @@
+<body>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="text-align:right;font-size:11px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="text-align:right;font-size:11px;font-weight:bold;min-width:50px"
+            colspan="4">
+            San Luis Potos&iacute;, S.L.P., a
+            {{ estudiante.idTutor.getFechaAsignacion() | date('d') }} de {{ estudiante.idTutor.getFechaAsignacion() |date('F')|replace({
+                'January'  : 'Enero',
+                'February'  : 'Febrero',
+                'March'  : 'Marzo',
+                'April'  : 'Abril',
+                'May'  : 'Mayo',
+                'June'  : 'Junio',
+                'July'  : 'Julio',
+                'August'  : 'Agosto',
+                'September'  : 'Septiembre',
+                'October'  : 'Octubre',
+                'November'  : 'Noviembre',
+                'December'  : 'Diciembre'
+            })}} de {{ estudiante.idTutor.getFechaAsignacion()|date('Y')}}.
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="text-align:right;font-size:11px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table>
+    <tr>
+        <td style="font-size: 11px;" width="5%"></td>
+        <td style="font-size: 11px;font-weight: bold;text-align: left;text-indent: 0" width="80%">
+            {% if estudiante.idTutor.idProfesor.idGradoAcademico is not null %}
+                {% if estudiante.idTutor.idProfesor.idGradoAcademico.getId() == 1 %}
+                    {% if estudiante.idTutor.idProfesor.idSexo is not null %}
+                        {{ estudiante.idTutor.idProfesor.idSexo.getId() == 2 ? 'Dra.' : 'Dr.' }}
+                    {% else %}
+                        Dr.
+                    {% endif %}
+                {% elseif estudiante.idTutor.idProfesor.idGradoAcademico.getId() == 2 %}
+                    {% if estudiante.idTutor.idProfesor.idSexo is not null %}
+                        {{ estudiante.idTutor.idProfesor.idSexo.getId() == 2 ? 'Mtra.' : 'Mtro.' }}
+                    {% else %}
+                        Mtro.
+                    {% endif %}
+                {% elseif estudiante.idTutor.idProfesor.idGradoAcademico.getId() == 4 %}
+                    Lic.
+                {% endif %}
+            {% endif %}
+            {% if estudiante.idTutor is not null and
+                estudiante.idTutor.idProfesor is not null%}
+                {{ estudiante.idTutor.idProfesor.getNombreCompleto() }}<br>
+            {% endif %}
+            Profesor-Investigador de<br>
+            El Colegio de San Luis, A.C.<br>
+            PRESENTE.-
+        </td>
+        <td style="font-size: 11px;" width="15%"></td>
+    </tr>
+</table><br><br><p style="font-size: 50px;"></p><br><br>
+<table>
+    <tr>
+        <td style="font-size: 11px;" width="5%"></td>
+        <td style="font-size: 11px;text-align: justify;text-indent: 15px;" width="80%">
+            A continuaci&oacute;n le informo que el Programa de
+            {% if estudiante.idPromocion is not null and
+                estudiante.idPromocion.idProgramaDocente is not null %}
+                {{ estudiante.idPromocion.idProgramaDocente.getDescripcion() }},
+            {% endif %}
+            acord&oacute; su designaci&oacute;n como director de Tesis de
+            <span style="font-weight: bold;">
+                {{ estudiante.idDatosPersonales.getNombreCompleto() }}
+            </span>
+            alumno(a) de la
+            {% if estudiante.idPromocion is not null %}
+                {{ estudiante.idPromocion.getConsecutivo() }}&ordf;
+            {% endif %}
+            Promoci&oacute;n de
+            {% if estudiante.idPromocion is not null and
+                estudiante.idPromocion.idProgramaDocente is not null %}
+                {{ estudiante.idPromocion.idProgramaDocente.getDescripcion() }},
+            {% endif %}
+            cuyo proyecto de tesis se titula:
+            {% if estudiante.idTutor is not null %}
+                <span style="font-style: italic;font-weight: bold;">
+                    {{ estudiante.idTutor.getNombreTrabajo() }}.
+                </span>
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;" width="15%"></td>
+    </tr>
+</table><br><br>
+<table>
+    <tr>
+        <td style="font-size: 11px;" width="5%"></td>
+        <td style="font-size: 11px;text-align: justify;text-indent: 15px;" width="80%">
+            Le deseo &eacute;xito en esta responsabilidad para as&iacute; alcanzar los compromisos
+            adquiridos en el marco del PNPC.
+        </td>
+        <td style="font-size: 11px;" width="15%"></td>
+    </tr>
+</table><br><p></p>
+<table>
+    <tr>
+        <td style="font-size: 11px;" width="5%"></td>
+        <td style="font-size: 11px;text-align: left;text-indent: 15px;" width="80%">
+            Sin otro asunto, reciba un cordial saludo.
+        </td>
+        <td style="font-size: 11px;" width="15%"></td>
+    </tr>
+</table><br><br><p></p>
+<table>
+    <tr>
+        <td style="font-size: 11px;" width="5%"></td>
+        <td style="font-size: 11px;text-align: center;font-weight: bold;" width="35%">ATENTAMENTE</td>
+        <td style="font-size: 11px;text-align: left;font-weight: bold;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;font-weight: bold;" width="35%">ACEPTO LA
+            DESIGNACI&Oacute;N</td>
+        <td style="font-size: 11px;" width="15%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;" width="5%"></td>
+        <td style="font-size: 11px;text-align: center;font-weight: bold;" width="35%" height="70px">
+            {% if firmaCoordinador is not null %}
+                <img src="{{ firmaCoordinador }}" height="60px">
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;text-align: left;font-weight: bold;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;font-weight: bold;" width="35%" height="70px"></td>
+        <td style="font-size: 11px;" width="15%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;" width="5%"></td>
+        <td style="font-size: 11px;text-align: center;border-top-width: 1px;" width="35%">
+            {% if coordinador is not null %}
+                <span style="font-weight: bold;">
+                    {{  estudiante.idTutor.idProfesor.getNombreCompleto() == coordinador.getNombreCompleto() ? "Secretario(a) academico(a)" : coordinador.getNombreCompleto() }}
+                </span>
+            {% endif %}
+            <br>Coord. de
+            {% if estudiante.idPromocion is not null and
+                estudiante.idPromocion.idProgramaDocente is not null %}
+                {{ estudiante.idPromocion.idProgramaDocente.getDescripcion() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;text-align: left;font-weight: bold;" width="10%"></td>
+        <td style="font-size: 11px;text-align: center;font-weight: bold;border-top-width: 1px;" width="35%">
+            {% if estudiante.idTutor.idProfesor.idGradoAcademico is not null %}
+                {% if estudiante.idTutor.idProfesor.idGradoAcademico.getId() == 1 %}
+                    {% if estudiante.idTutor.idProfesor.idSexo is not null %}
+                        {{ estudiante.idTutor.idProfesor.idSexo.getId() == 2 ? 'Dra.' : 'Dr.' }}
+                    {% else %}
+                        Dr.
+                    {% endif %}
+                {% elseif estudiante.idTutor.idProfesor.idGradoAcademico.getId() == 2 %}
+                    {% if estudiante.idTutor.idProfesor.idSexo is not null %}
+                        {{ estudiante.idTutor.idProfesor.idSexo.getId() == 2 ? 'Mtra.' : 'Mtro.' }}
+                    {% else %}
+                        Mtro.
+                    {% endif %}
+                {% elseif estudiante.idTutor.idProfesor.idGradoAcademico.getId() == 4 %}
+                    Lic.
+                {% endif %}
+            {% endif %}
+            {% if estudiante.idTutor is not null and
+                estudiante.idTutor.idProfesor is not null %}
+                {{ estudiante.idTutor.idProfesor.getNombreCompleto() }}
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;" width="15%"></td>
+    </tr>
+</table><br><br><p></p><br><br>
+<table>
+    <tr>
+        <td style="font-size: 10px;" width="5%"></td>
+        <td style="font-size: 10px;font-weight: bold;" width="80%">
+            {% if director is not null %}
+                c.c.p. {{ director.getNombreCompleto() }} Director(a) de División de Estudios Superiores.<br>
+            {% endif %}
+            c.c.p. Estudiante<br>
+            c.c.p. Archivo
+        </td>
+        <td style="font-size: 10px;" width="15%"></td>
+    </tr>
+</table>
+</body>

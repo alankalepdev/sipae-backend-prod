@@ -1,0 +1,53 @@
+AppBundle\Entity\NucleoAcademicoBasico:
+    type: entity
+    table: nucleo_academico_basico
+    indexes:
+        IDX_FC47409950BDD1F3:
+            columns:
+                - id_estatus
+        IDX_FC474099D9B9C7D:
+            columns:
+                - id_programa_docente
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        aprobacion:
+            type: datetime
+            nullable: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+    oneToMany:
+        integrantes:
+            targetEntity: IntegrantesNucleoAcademico
+            mappedBy: idNucleoAcademico
+    lifecycleCallbacks: {  }

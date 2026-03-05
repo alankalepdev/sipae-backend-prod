@@ -1,0 +1,76 @@
+AppBundle\Entity\EvaluacionAspirante:
+    type: entity
+    table: evaluacion_aspirante
+    indexes:
+        IDX_A968286D9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_A968286DBAFEA4C:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        consideraciones:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        prioridad:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        dictamen:
+            type: boolean
+            nullable: false
+        calificacionEntrevista:
+            type: float
+            nullable: true
+        calificacionCeneval:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+        calificacionFinal:
+            type: float
+            nullable: true
+            options:
+                unsigned: false
+            column: calificacion_final
+        entrevista:
+            type: boolean
+            nullable: true
+        coordinador:
+            type: boolean
+            nullable: false
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

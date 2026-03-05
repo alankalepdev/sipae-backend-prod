@@ -1,0 +1,106 @@
+AppBundle\Entity\RecursosRevision:
+    type: entity
+    table: recursos_revision
+    indexes:
+        IDX_F5748F8650BDD1F3:
+            columns:
+                - id_estatus
+        IDX_F5748F86970F119:
+            columns:
+                - id_archivo_informe_profesor
+        IDX_F6748F89B36DTY68:
+            columns:
+                - id_materia_impartida
+        IDX_F5748F86B36DTY68:
+            columns:
+                - id_estudiante
+        IDX_F7848F99B46DTY69:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        calificacionOriginal:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: calificacion_original
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        calificacionDefinitiva:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+            column: calificacion_definitiva
+        comentariosFinales:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: comentarios_finales
+    manyToOne:
+        idArchivoInformeProfesor:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo_informe_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateria:
+            targetEntity: MateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia_impartida:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,131 @@
+<style type="text/css">
+table {border-collapse: separate;border-spacing:  0px;}
+.tabla td,tr {border:black 10px solid;}
+.celda{border-bottom-style:  solid black; font-weight: bold;}
+.talbe{margin-bottom: 10px;}
+.seccion-1{ font-size: 16px; font-family: Candala   ; }
+.seccion-2{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-3{ font-size: 12px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.seccion-4{ font-size: 30px; font-family: Monotype Corsiva    ; font-weight: bold     ; font-style : italic   ; }
+.seccion-5{ font-size: 14px; font-family: arial,sans-serif  ; font-weight: none     ; }
+.seccion-6{ font-size: 14px; font-family: Century Gothic    ; font-weight: bold     ; }
+.seccion-7{ font-size: 14px; font-family: Century Gothic    ; font-style : italic   ; }
+.seccion-8{ font-size: 30px; font-family: Century Gothic, Book Antiqua    ; font-style : bold   ; }
+.seccion-9{ font-size: 20px; font-family: Century Gothic    ; font-weight: bold     ; color: {{colorProgramaDocente}} ;}
+/*Firmas*/
+.firmas-1 { font-size: 11px; font-family: arial,sans-serif  ; font-weight: bold     ; }
+.firmas img {height: 50px; width: 150px;}
+p{font-size: 8px;  font-family: arial,sans-serif ; text-align: justify;}
+</style>
+
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+
+
+<table border="">
+    <tbody>
+        <tr>
+            <td width="28.63%">
+                <table border="" >
+                    <tbody>
+                    <br><br>
+                    <br>
+                        <tr>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <td > <img src="{{ pathFoto }}" height="75px" width="70"> </td>
+                            
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+            <td width="75%">
+                <br>
+                <table border="">
+                    <tbody>
+                        <tr>
+                            <td align="left">
+                                <span class="seccion-1">Otorga la presente</span>
+                                <br>
+                                <br>
+                                <span class="seccion-8">Constancia</span>
+                                <br>
+                                <br>
+                                a:<span class="seccion-4"> {{nombreEstudiante}}</span>
+                                <br>
+                                <br>
+                                <span class="seccion-1">Por haber concluido satisfactoriamente sus cursos en
+                                    {% if estudiante.IdPromocion.idProgramaDocente.getIdNivelEstudios() is not null and estudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3  %}
+                                        el:
+                                    {% else %}
+                                        la:
+                                    {% endif %}</span>
+                                    <br>
+                                    <br>
+                                    <span class="seccion-9"><font color="#{{colorProgramaDocente}}">{{ programaDocente|upper }}</font></span>
+                                    <br>
+                                    <br>
+                                    <span class="seccion-1">Promoci&oacute;n {{ estudiante.idPromocion.getPlanEstudiosInicio()|date('Y') }}-{{ estudiante.idPromocion.getPlanEstudiosFin()|date('Y') }}</span>
+                                    <br>
+                                    <br>
+                                    <span class="seccion-3">San Luis Potos&iacute;, S.L.P., {{ fechaConstancia |date('F')|replace({
+                                        'January'  : 'enero',
+                                        'February'  : 'febrero',
+                                        'March'  : 'marzo',
+                                        'April'  : 'abril',
+                                        'May'  : 'mayo',
+                                        'June'  : 'junio',
+                                        'July'  : 'julio',
+                                        'August'  : 'agosto',
+                                        'September'  : 'septiembre',
+                                        'October'  : 'octubre',
+                                        'November'  : 'noviembre',
+                                        'December'  : 'diciembre'
+                                        }) }} de
+                                    {{ fechaConstancia|date('Y') }}.</span>
+                                    <br>
+                                    <br>
+                            </td>            
+                        </tr>
+                        <tr>
+                            <td width="47%"> </td>
+                            <td width="53%">
+                                <table>
+                                    <tbody>
+                                        <tr style="height:18px;">
+                            <td align="center" >
+                                {# {% if firmaSecretaria is not null %}
+                                    <img src="{{ firmaSecretaria }}">
+                                {% endif %} #}
+                            </td>
+                        </tr>
+                        <tr style="height:19px; text-align: center;" class="firmas-1">    
+                            <td align="center" style="font-family:Century Gothic;font-size:11px;border-top-width:2px;border-top-color:#000000;text-align: center;">
+                                Dra. Mar&iacute;a Isabel Monroy Castillo
+                                {#
+                                {% if secretaria is not null %}
+                                    {{ secretaria.getNombreCompleto() }}
+                                {% endif %}
+                                #}
+                            </td>
+                        </tr>
+                        <tr style="height:22px;">
+                            <td align="center" style="font-family:Century Gothic;text-align:center;font-size:11px;"><nobr> P r e s i d e n t a</nobr>
+                            </td>
+                            
+                        </tr>
+                                    </tbody>
+                                </table>
+
+                            </td>
+                        </tr>
+
+                        
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        
+    </tbody>
+</table>

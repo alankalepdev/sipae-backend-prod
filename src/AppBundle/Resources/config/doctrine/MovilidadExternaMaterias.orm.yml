@@ -1,0 +1,75 @@
+AppBundle\Entity\MovilidadExternaMaterias:
+    type: entity
+    table: movilidad_externa_materias
+    indexes:
+        IDX_7ABA9B644A7F06C9:
+            columns:
+                - id_movilidad_interesado
+        IDX_7ABA9B64B36DFBF4:
+            columns:
+                - id_materia
+        IDX_7ABA9B6493B84D11:
+            columns:
+                - id_movilidad_estudiante
+        IDX_7ABA9B6493B84Y86:
+            columns:
+                - id_profesor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        materiaOrigen:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: materia_origen
+    manyToOne:
+        idMovilidadInteresado:
+            targetEntity: InteresadoMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_movilidad_interesado:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateria:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMovilidadEstudiante:
+            targetEntity: EstudiantesMovilidadExterna
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_movilidad_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

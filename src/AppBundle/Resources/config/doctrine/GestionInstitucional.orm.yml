@@ -1,0 +1,68 @@
+AppBundle\Entity\GestionInstitucional:
+    type: entity
+    table: gestion_institucional
+    indexes:
+        IDX_98774331D9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_987743318CE6AED0:
+            columns:
+                - id_promocion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        tramite:
+            type: string
+            nullable: false
+            length: 250
+            options:
+                fixed: false
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        fechaRegistro:
+            type: datetime
+            nullable: false
+            column: fecha_registro
+        fechaResolucionDictamen:
+            type: datetime
+            nullable: false
+            column: fecha_resolucion_dictamen
+        vigencia:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+    manyToOne:
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

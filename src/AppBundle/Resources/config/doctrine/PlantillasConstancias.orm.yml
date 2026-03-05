@@ -1,0 +1,41 @@
+AppBundle\Entity\PlantillasConstancias:
+    type: entity
+    table: plantillas_constancias
+    indexes:
+        IDX_CAD1A14511BA45AC:
+            columns:
+                - id_tipo_constancia
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        titulo:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        contenido:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+    manyToOne:
+        idTipoConstancia:
+            targetEntity: CatTipoConstancia
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_constancia:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

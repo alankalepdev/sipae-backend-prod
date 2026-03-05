@@ -1,0 +1,78 @@
+AppBundle\Entity\ModalidadCalificaciones:
+    type: entity
+    table: modalidad_calificaciones
+    indexes:
+        IDX_24B9F4168CE6AED0:
+            columns:
+                - id_promocion
+        IDX_24B9F41650BDD1F3:
+            columns:
+                - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        descripcion:
+            type: string
+            nullable: false
+            length: 500
+            options:
+                fixed: false
+        calificacionMaxima:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: calificacion_maxima
+        calificacionMinima:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: calificacion_minima
+        calificacionMinimaAprobatoria:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            column: calificacion_minima_aprobatoria
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            options:
+                default: CURRENT_TIMESTAMP
+            column: ultima_actualizacion
+        promedioMinimo:
+            type: integer
+            nullable: true
+            options:
+                unsigned: false
+            column: promedio_minimo
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

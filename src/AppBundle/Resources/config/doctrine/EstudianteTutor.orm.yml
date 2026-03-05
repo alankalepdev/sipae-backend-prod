@@ -1,0 +1,41 @@
+AppBundle\Entity\EstudianteTutor:
+    type: entity
+    table: estudiante_tutor
+    indexes:
+        IDX_87E59990B0DC2A92:
+            columns:
+                - id_estudiante
+        IDX_83E539408216DA70:
+            columns:
+                - id_tutor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTutor:
+            targetEntity: Tutores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tutor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,142 @@
+AppBundle\Entity\Interesados:
+    type: entity
+    table: interesados
+    indexes:
+        IDX_C0E57014F57D32FD:
+            columns:
+                - id_pais
+        IDX_C0E57014D9B9C7D:
+            columns:
+                - id_programa_docente
+        IDX_C0E570148CE6AED0:
+            columns:
+                - id_promocion
+        IDX_C0E5701450BDD1F3:
+            columns:
+                - id_estatus
+        IDX_C0E57014CA06CB94:
+            columns:
+                - id_medio_difucion
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        primerApellido:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: primer_apellido
+        segundoApellido:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: segundo_apellido
+        email:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        telefono:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        celular:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        institucion:
+            type: string
+            nullable: true
+            length: 75
+            options:
+                fixed: false
+        comentarios:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        otroMedio:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+            column: otro_medio
+        fechaSolicitud:
+            type: datetime
+            nullable: false
+            column: fecha_solicitud
+    manyToOne:
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idProgramaDocente:
+            targetEntity: ProgramaDocente
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_programa_docente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMedioDifucion:
+            targetEntity: CatMediosDifusion
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_medio_difucion:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

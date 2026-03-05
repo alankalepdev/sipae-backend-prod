@@ -1,0 +1,196 @@
+AppBundle\Entity\MovilidadCurricular:
+    type: entity
+    table: movilidad_curricular
+    indexes:
+        IDX_7C33FE7B9EB5BF7A:
+            columns:
+                - id_estudiante
+        IDX_7C33FE7B758C9ED1:
+            columns:
+                - id_convenio
+        IDX_7C33FE7BF57D32FD:
+            columns:
+                - id_pais
+        IDX_7C33FE7B50BDD1F3:
+            columns:
+                - id_estatus
+        IDX_7C33FE7B50BDD1Z4:
+            columns:
+                - id_tipo_movilidad
+        IDX_7C33FE7B50BDD1H9:
+            columns:
+                - id_estudiante_materia_impartida
+        IDX_7C33FE7B50BDD1F7:
+            columns:
+                - id_documento_movilidad_curricular
+        IDX_7C98FE7B50BDD1F3:
+            columns:
+                - id_materia
+        IDX_7C76FE7B50BDD5F7:
+            columns:
+                - id_estatus_tutor
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        materiaCursar:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        nombreContacto:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+            column: nombre_contacto
+        puestoContacto:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        institucionInteres:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        estancia:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        trabajoCampo:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        lugar:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        fechaInicio:
+            type: datetime
+            nullable: true
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: true
+            column: fecha_fin
+        comentario:
+            type: string
+            nullable: true
+            length: 500
+            options:
+            fixed: false
+        comentarioTutor:
+            type: string
+            nullable: true
+            length: 500
+            options:
+            fixed: false
+    manyToOne:
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPais:
+            targetEntity: CatPaises
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pais:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idConvenio:
+            targetEntity: Convenios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_convenio:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoMovilidad:
+            targetEntity: CatTipoMovilidad
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_movilidad:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstudianteMateriaImpartida:
+            targetEntity: EstudianteMateriaImpartida
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante_materia_impartida:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idDocumentoMovilidadCurricular:
+            targetEntity: DocumentosMovilidadCurricular
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_documento_movilidad_curricular:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateria:
+            targetEntity: Materias
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_materia:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatusTutor:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus_tutor:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

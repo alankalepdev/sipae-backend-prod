@@ -1,0 +1,51 @@
+AppBundle\Entity\ProrrogaEstudiante:
+    type: entity
+    table: prorroga_estudiante
+    indexes:
+        IDX_4CCB7899EB5BF7A:
+            columns:
+                - id_pago_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fechaInicio:
+            type: datetime
+            nullable: false
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: false
+            column: fecha_fin
+        cantidadLiquidada:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: cantidad_liquidada
+        cantidadPendiente:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: cantidad_pendiente
+    manyToOne:
+        idPagoEstudiante:
+            targetEntity: PagosEstudiante
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_pago_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

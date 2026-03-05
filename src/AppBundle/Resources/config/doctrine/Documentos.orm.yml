@@ -1,0 +1,94 @@
+AppBundle\Entity\Documentos:
+    type: entity
+    table: documentos
+    indexes:
+        IDX_1EB82936EBB41DF2:
+            columns:
+                - id_archivo
+        IDX_1EB8293669B92C8F:
+            columns:
+                - id_tipo_documento
+        IDX_1EB829368C4D1B0:
+            columns:
+                - id_LGAC
+        IDX_1EB829369EB5BF7A:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        otroTipoDocumento:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: otro_tipo_documento
+        valido:
+            type: boolean
+            nullable: true
+        comentarios:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        descripcion:
+            type: string
+            nullable: true
+            length: 500
+            options:
+                fixed: false
+        ultimaActualizacion:
+            type: datetime
+            nullable: false
+            column: ultima_actualizacion
+    manyToOne:
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idLgac:
+            targetEntity: Lgac
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_LGAC:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArchivo:
+            targetEntity: Archivos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_archivo:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTipoDocumento:
+            targetEntity: CatTipoDocumentos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tipo_documento:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

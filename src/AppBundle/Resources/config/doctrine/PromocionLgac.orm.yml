@@ -1,0 +1,41 @@
+AppBundle\Entity\PromocionLgac:
+    type: entity
+    table: promocion_lgac
+    indexes:
+        IDX_CB2A87218CE6AED0:
+            columns:
+                - id_promocion
+        IDX_CB2A87213E513C04:
+            columns:
+                - id_lgac
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idPromocion:
+            targetEntity: Promociones
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_promocion:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idLgac:
+            targetEntity: Lgac
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_lgac:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

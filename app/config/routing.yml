@@ -1,0 +1,21 @@
+app:
+    type: rest
+    prefix: /api
+    defaults: {_format: json}
+    resource: "@AppBundle/Resources/config/routes.yml"
+#NelmioApiDocBundle:
+#    resource: "@NelmioApiDocBundle/Resources/config/routing.yml"
+#    prefix:   /
+fos_user_security:
+    resource: "@FOSUserBundle/Resources/config/routing/security.xml"
+    prefix: /auth
+_security_login_special:
+    path:  /ldap/login
+    defaults: { _controller: FOSUserBundle:Security:login }
+_security_check_special:
+    path:  /ldap/login_check
+_security_logout_special:
+    path:  /ldap/logout
+gesdinet_jwt_refresh_token:
+    path:     /api/token/refresh
+    defaults: { _controller: gesdinet.jwtrefreshtoken:refresh }

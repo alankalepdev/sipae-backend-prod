@@ -1,0 +1,67 @@
+AppBundle\Entity\ServiciosSociales:
+    type: entity
+    table: servicios_sociales
+    indexes:
+        IDX_BE9C3892D23F6540:
+            columns:
+                - id_solicitud_servicio
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        proyecto:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        actividades:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        fechaInicio:
+            type: datetime
+            nullable: false
+            column: fecha_inicio
+        fechaFin:
+            type: datetime
+            nullable: false
+            column: fecha_fin
+        resoluciones:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+        area:
+            type: string
+            nullable: true
+            length: 2000
+            options:
+                fixed: false
+        observaciones:
+            type: string
+            nullable: false
+            length: 2000
+            options:
+                fixed: false
+    manyToOne:
+        idSolicitudServicio:
+            targetEntity: SolicitudServicio
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_solicitud_servicio:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

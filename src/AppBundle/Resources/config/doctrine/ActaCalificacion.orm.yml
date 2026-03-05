@@ -1,0 +1,64 @@
+AppBundle\Entity\ActaCalificacion:
+    type: entity
+    table: acta_calificacion
+    indexes:
+        IDX_BEE2F07A9EB59745:
+            columns:
+                - id_plan_estudio
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        consecutivo:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+        docencia:
+            type: boolean
+            nullable: false
+        fechaDocencia:
+            type: datetime
+            nullable: true
+            column: fecha_docencia
+        profesor:
+            type: boolean
+            nullable: false
+        fechaProfesor:
+            type: datetime
+            nullable: true
+            column: fecha_profesor
+        coordinador:
+            type: boolean
+            nullable: false
+        fechaCoordinador:
+            type: datetime
+            nullable: true
+            column: fecha_coordinador
+        secAcademica:
+            type: boolean
+            nullable: false
+        fechaSecAcademica:
+            type: datetime
+            nullable: true
+            column: fecha_sec_academica
+    manyToOne:
+        idPlanEstudio:
+            targetEntity: PlanEstudios
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_plan_estudio:
+                    referencedColumnName: id
+            orphanRemoval: false
+
+    lifecycleCallbacks: {  }

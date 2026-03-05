@@ -1,0 +1,22 @@
+<p style="font-size: 13px;font-weight: bold;text-align: center;">Bit&aacute;cora</p>
+<table border="1">
+    <tr>
+        <th style="font-size: 10px;text-align: center;font-weight: bold;" width="5%">Id</th>
+        <th style="font-size: 10px;text-align: center;font-weight: bold;" width="10%">Acci&oacute;n</th>
+        <th style="font-size: 10px;text-align: center;font-weight: bold;" width="30%">Usuario</th>
+        <th style="font-size: 10px;text-align: center;font-weight: bold;" width="30%">Tabla</th>
+        <th style="font-size: 10px;text-align: center;font-weight: bold;" width="10%">Id objeto</th>
+        <th style="font-size: 10px;text-align: center;font-weight: bold;" width="15%">Fecha</th>
+    </tr>
+    {% spaceless %}{% for elemento in listaElementos %}
+        <tr>
+            <td style="font-size: 10px;text-align: center;" width="5%">{{ elemento.getId() }}</td>
+            <td style="font-size: 10px;text-align: center;" width="10%">{{ elemento.getAccion() }}</td>
+            <td style="font-size: 10px;text-align: center;" width="30%">{{ elemento.getUsuario() }}</td>
+            <td style="font-size: 10px;text-align: center;" width="30%">{{ elemento.getTabla() }}</td>
+            <td style="font-size: 10px;text-align: center;" width="10%">{{ elemento.getIdObjeto() }}</td>
+            <td style="font-size: 10px;text-align: center;" width="15%">{{ elemento.getFechaCreacion() ?
+                elemento.getFechaCreacion|date('d/m/Y H:i') : ''}}</td>
+        </tr>
+    {% endfor %}{% endspaceless %}
+</table>

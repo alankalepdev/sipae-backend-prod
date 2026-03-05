@@ -1,0 +1,23 @@
+AppBundle\Entity\CatPuesto:
+    type: entity
+    table: cat_puesto
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        valor:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+        activo:
+            type: boolean
+            nullable: false
+    lifecycleCallbacks: {  }

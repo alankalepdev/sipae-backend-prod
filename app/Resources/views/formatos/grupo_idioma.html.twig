@@ -1,0 +1,131 @@
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <img src="img/formatos/logo.png " width="180px">
+        </td>
+        <td style="font-family:Book Antiqua;text-align:left;font-size:20px;font-weight:bold;min-width:50px"
+            colspan="3">
+            <nobr><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de grupo de idiomas</nobr>
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+    <tr style="height:25px;">
+        <td style="font-family:Book Antiqua;text-align:center;font-size:14px;font-weight:bold;min-width:50px"
+            colspan="4">
+        </td>
+    </tr>
+</table>
+<table cellspacing=0 border="1">
+    <tr style="height:38px;">
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:48px">
+            <nobr>Horario</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:48px">
+            <nobr>Fecha inicio</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:48px">
+            <nobr>Fecha fin</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:35px">
+            <nobr>D&iacute;as de semana</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:56px">
+            <nobr>Institución</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:56px">
+            <nobr>Per&iacute;do escolar</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:56px">
+            <nobr>Idioma</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:52px">
+            <nobr>Archivo de programa</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:48px">
+            <nobr>Nivel</nobr>
+        </td>
+        <td style="font-family:Century Gothic;text-align:center;font-size:9px;background-color:#C0C0C0;font-weight:bold;width:56px">
+            <nobr>Profesor</nobr>
+        </td>
+    </tr>
+    {% for grupoIdioma in gruposIdiomas %}
+        <tr>
+            <td style="font-size:9px; min-width:50px">{{grupoIdioma.getHorario()}}</td>
+            <td style="font-size:9px; min-width:50px">{{grupoIdioma.getFechaInicio|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">{{grupoIdioma.getFechaFin|date("d/m/Y")}} </td>
+            <td style="font-size:9px; min-width:50px">{{grupoIdioma.getDiasSemana()}} </td>
+            <td style="font-size:9px; min-width:50px">{{grupoIdioma.getInstitucion()}} </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if grupoIdioma.idPeriodo is not null %}
+                    {{ grupoIdioma.idPeriodo.getAnio() }} - {{grupoIdioma.idPeriodo.getPeriodo()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if grupoIdioma.idIdioma is not null %}
+                    {{grupoIdioma.idIdioma.getDescripcion()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if grupoIdioma.idArchivoPrograma is not null %}
+                    {{grupoIdioma.idArchivoPrograma.getNombre()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {% if grupoIdioma.idNivel is not null %}
+                    {{grupoIdioma.idNIvel.getValor()}}
+                {% endif %}
+            </td>
+            <td style="font-size:9px; min-width:50px">
+                {{grupoIdioma.getProfesor()}}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<table class="" cellspacing="0">
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:0px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+    <tr style="height:18px;">
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px">
+            <nobr>&nbsp;</nobr>
+        </td>
+        <td style="min-width:50px;">
+            <nobr>&nbsp;</nobr>
+        </td>
+    </tr>
+</table>

@@ -1,0 +1,125 @@
+<style>
+    
+</style>
+<body>
+<p style="font-size: 9px;text-align: right;"><span style="font-weight: bold;">DIRECCI&Oacute;N
+    DE DOCENCIA</span><br>
+    SAN LUIS POTOS&Iacute;, S.L.P., A {{ 'now'|date('d') }}
+    DE
+    {{ 'now'|date('F')|replace({
+        'January'  : 'ENERO',
+        'February'  : 'FEBRERO',
+        'March'  : 'MARZO',
+        'April'  : 'ABRIL',
+        'May'  : 'MAYO',
+        'June'  : 'JUNIO',
+        'July'  : 'JULIO',
+        'August'  : 'AGOSTO',
+        'September'  : 'SEPTIEMBRE',
+        'October'  : 'OCTUBRE',
+        'November'  : 'NOVIEMBRE',
+        'December'  : 'DICIEMBRE'
+    }) }}
+    DE {{ 'now'|date('Y') }}
+</p><br><br><p style="font-size: 16px;"></p>
+<p style="font-size: 9px;font-weight: bold;">{{ movilidadCurricular.getNombreContacto()|upper }}
+    <br>{{ movilidadCurricular.getPuestoContacto()|upper }} DE LA
+    {% if infoComplementaria is not null %}
+        {{ infoComplementaria.getProgramaDocenteInstitucion()|upper }}
+    {% endif %}
+    <br>{{ movilidadCurricular.getInstitucionInteres()|upper }}
+    <br>PRESENTE
+</p><br>
+<p style="font-size: 11px;text-align: justify;text-indent: 25px; line-height: 170%;">
+    En el marco del Convenio de colaboraci&oacute;n e intercambio que ambas instituciones han
+    signado, por este conducto me permito presentar al alumno de
+    {% spaceless %}{% if movilidadCurricular.idEstudiante is not null %}
+        {% if movilidadCurricular.idEstudiante.idPromocion is not null and
+            movilidadCurricular.idEstudiante.idPromocion.idProgramaDocente is not null%}
+            {{ movilidadCurricular.idEstudiante.idPromocion.idProgramaDocente.getDescripcion() }}
+        {% endif %}
+        <span style="font-weight: bold;font-size: 10px;">
+            {{ movilidadCurricular.idEstudiante.idDatosPersonales.getNombreCompleto()|upper }},
+        </span>quien cursa actualmente el
+        {% if semestre is not null %}
+            {{ semestre }}
+        {% endif %}
+        semestre de este programa.
+    {% endif %}{% endspaceless %}
+</p>
+{% spaceless %}<p style="font-size: 11px;text-align: justify;text-indent: 25px; line-height: 170%;">
+    El curr&iacute;culo de
+    {% if movilidadCurricular.idEstudiante is not null and
+        movilidadCurricular.idEstudiante.idPromocion is not null and
+        movilidadCurricular.idEstudiante.idPromocion.idProgramaDocente is not null%}
+        {{ movilidadCurricular.idEstudiante.idPromocion.idProgramaDocente.getAbreviatura() }}
+    {% endif %}
+    considera una materia optativa con un valor de
+    {{ creditos|lower }}
+    cr&eacute;ditos, que puede cursarse donde mejor convenga a los intereses de la investigaci&oacute;n
+    que los estudiantes llevan a cabo; por lo que el alumno<span
+        style="font-weight: bold; font-size: 10px;"> {% if
+        movilidadCurricular.idEstudiante is not null %} {{- movilidadCurricular.idEstudiante.idDatosPersonales.getPrimerApellido()|upper }}
+            {{ movilidadCurricular.idEstudiante.idDatosPersonales.getSegundoApellido()|upper -}} {% endif %} </span>solicita
+        a trav&eacute;s de este conducto pueda realizar dicha labor en la
+    {% if infoComplementaria is not null %}
+        {{ infoComplementaria.getProgramaDocenteInstitucion() }} de la
+    {% endif %}
+    {{ movilidadCurricular.getInstitucionInteres() }}
+    cursando la siguiente asignatura:
+</p>{% endspaceless %}
+<ul style="font-size: 11px;">
+    <li>{{ movilidadCurricular.getMateriaCursar() }}</li>
+</ul>
+<p style="font-size: 11px;text-align: justify;text-indent: 0; line-height: 170%;">El alumno tiene el compromiso
+    de asistir y cumplir con las disposiciones del curso y aprobar la materia, debiendo entregar
+    a esta direcci&oacute;n la constancia oficial que avale el nombre del curso, maestros
+    participantes, tiempo de duraci&oacute;n y calificaci&oacute;n correspondiente.
+</p>
+<p style="font-size: 11px;text-align: justify;text-indent: 0; line-height: 170%;">Esperando que esta vinculaci&oacute;n
+    sea una de muchas actividades de intercambio que permitan fortalecer los compromisos que en el
+    convenio ambas instancias acordamos.
+</p>
+<table>
+    <tr>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+        <td style="font-size: 11px;text-align: center;" width="40%">Atentamente,</td>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+        <td style="font-size: 11px;text-align: center;" width="40%" height="50px">
+            {% if firmaDirector is not null %}
+                <img src="{{ firmaDirector }}" height="50px">
+            {% endif %}
+        </td>
+        <td style="font-size: 11px;text-align: center;" width="30%"></td>
+    </tr>
+    <tr>
+        <td style="font-size: 9px;text-align: center;" width="15%"></td>
+        <td style="font-size: 9px;text-align: center;font-weight: bold;" width="70%">
+            {% if director is not null %}
+                {{ director.getNombreCompleto()|upper }}<br>
+            {% endif %}
+            DIRECTOR(A) DE DOCENCIA
+        </td>
+        <td style="font-size: 11px;text-align: center;" width="15%"></td>
+    </tr>
+</table><br><br>
+<table>
+    <tr>
+        <td style="font-size: 8px;">c.c. Coordinador de
+            {% if coordinador is not null %}
+                {{ coordinador.idProgramaDocente.getDescripcion() }}.-
+                {{ coordinador.getNombreCompleto() }}
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td style="font-size: 8px;">c.c. Estudiante</td>
+    </tr>
+    <tr>
+        <td style="font-size: 8px;">c.c. Expediente</td>
+    </tr>
+</table>
+</body>

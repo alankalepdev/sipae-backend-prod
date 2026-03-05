@@ -1,0 +1,65 @@
+AppBundle\Entity\ProfesorMateria:
+    type: entity
+    table: profesor_materia
+    indexes:
+        IDX_BC4A5AF9736121A7:
+            columns:
+                - id_materia_impartida
+        IDX_BC4A5AF9BAFEA4C:
+            columns:
+                - id_profesor
+        IDX_55D719C07AA5010:
+            columns:
+               - id_estatus
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        horasAsignadas:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+            column: horas_asignadas
+        titular:
+                    type: boolean
+                    nullable: false
+    manyToOne:
+        idProfesor:
+            targetEntity: Profesores
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_profesor:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idMateriaImpartida:
+            targetEntity: MateriaImpartida
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            inversedBy: profesores
+            joinColumns:
+                id_materia_impartida:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idEstatus:
+            targetEntity: CatEstatusCatalogos
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estatus:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

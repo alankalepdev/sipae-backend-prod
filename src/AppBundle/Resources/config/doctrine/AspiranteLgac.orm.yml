@@ -1,0 +1,42 @@
+AppBundle\Entity\AspiranteLgac:
+    type: entity
+    table: aspirante_lgac
+    indexes:
+        IDX_731252B78CALIDL:
+            columns:
+                - id_lgac
+        IDX_731252B7BAALIDE:
+            columns:
+                - id_estudiante
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    manyToOne:
+        idLgac:
+            targetEntity: Lgac
+            cascade: {  }
+            fetch: EXTRA_LAZY
+            mappedBy: null
+            joinColumns:
+                id_lgac:
+                    referencedColumnName: id
+                    nullable: false
+            orphanRemoval: false
+        idEstudiante:
+            targetEntity: Estudiantes
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_estudiante:
+                    referencedColumnName: id
+                    nullable: false
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

@@ -1,0 +1,181 @@
+
+<br><br><br><br><br>
+<p style="font-size: 14px;text-align: center;">Hace una atenta invitaci&oacute;n
+    a su comunidad acad&eacute;mica,
+    <br>estudiantil, de apoyo, administrativa y p&uacute;blico en general al
+    <br>examen que para obtener el grado de
+</p>
+<br><br><br>
+<p style="font-size: 16px; text-align: center;font-weight: bold;">{% spaceless %}{% if comiteTutorial.idEstudiante is not null and
+    comiteTutorial.idEstudiante.idPromocion is not null and comiteTutorial.idEstudiante.idPromocion.idProgramaDocente is not null %}
+        {% if comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 1 %}
+            {% if comiteTutorial.idEstudiante.idDatosPersonales.idSexo is not null %}
+                {{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ?
+                comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Licenciatura': 'Licenciada'}) :
+                comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Licenciatura': 'Licenciado'}) }}
+            {% else %}
+                {{ comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Licenciatura': 'Licenciado'}) }}
+            {% endif %}
+        {% elseif comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 2 %}
+            {% if comiteTutorial.idEstudiante.idDatosPersonales.idSexo is not null %}
+                {{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ?
+                comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Maestría': 'Maestra'}) :
+                comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Maestría': 'Maestro'}) }}
+            {% else %}
+                {{ comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Maestría': 'Maestro'}) }}
+            {% endif %}
+        {% elseif comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.idNivelEstudios.getId() == 3 %}
+            {% if comiteTutorial.idEstudiante.idDatosPersonales.idSexo is not null %}
+                {{ comiteTutorial.idEstudiante.idDatosPersonales.idSexo.getId() == 2 ?
+                comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Doctorado': 'Doctora'}) :
+                comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Doctorado': 'Doctor'}) }}
+            {% else %}
+                {{ comiteTutorial.idEstudiante.idPromocion.idProgramaDocente.getDescripcion()|replace({'Doctorado': 'Doctor'}) }}
+            {% endif %}
+        {% endif %}
+    {% endif %}{% endspaceless %}
+</p>
+<br><br><br>
+<p style="font-size: 14px;text-align: center;">Sustentar&aacute;
+    {% if comiteTutorial.idEstudiante is not null %}
+        <br><span style="font-size: 16px;font-weight: bold;">{{ comiteTutorial.idEstudiante.idDatosPersonales.getNombreCompleto() }}</span>
+    {% endif %}
+</p>
+<br><br>
+<table style="font-size: 14px;text-align: center;">
+    <tr>
+        <td width="20%"></td>
+        <td width="60%">con la tesis titulada</td>
+        <td width="20%"></td>
+    </tr>
+    <tr>
+        <td width="20%"></td>
+        <td style="font-weight: bold;" width="60%">"{{ comiteTutorial.getTituloTesis() }}"</td>
+        <td width="20%"></td>
+    </tr>
+</table>
+<br>
+<p style="font-size: 14px;text-align: center;">mismo que se realizar&aacute;
+    este {% spaceless %}{% if comiteTutorial.idExamenGrado is not null and comiteTutorial.idExamenGrado.getFechaExamen() %}
+        {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('l')|replace({
+            'Monday': 'lunes',
+            'Tuesday': 'martes',
+            'Wednesday': 'miércoles',
+            'Thursday': 'jueves',
+            'Friday': 'viernes',
+            'Saturday': 'sábado',
+            'Sunday': 'domingo'
+        }) }} {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('d') }} de
+        {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('F')|replace({
+            'January'  : 'enero',
+            'February'  : 'febrero',
+            'March'  : 'marzo',
+            'April'  : 'abril',
+            'May'  : 'mayo',
+            'June'  : 'junio',
+            'July'  : 'julio',
+            'August'  : 'agosto',
+            'September'  : 'septiembre',
+            'October'  : 'octubre',
+            'November'  : 'noviembre',
+            'December'  : 'diciembre'
+        }) }}
+    {% endif %}{% endspaceless %}
+    <br> a las {% spaceless %}{% if comiteTutorial.idExamenGrado is not null and
+        comiteTutorial.idExamenGrado.getFechaExamen() %}
+        {{ comiteTutorial.idExamenGrado.getFechaExamen()|date('H:i') }} horas
+    {% endif %}{% endspaceless %}
+    en la {% spaceless %}{% if comiteTutorial.idExamenGrado is not null and
+        comiteTutorial.idExamenGrado.idSala is not null %}
+        {{ comiteTutorial.idExamenGrado.idSala.getDescripcion() }}
+    {% endif %}{% endspaceless %} de esta instituci&oacute;n.
+</p>
+<br><br>
+<p style="font-size: 14px;text-align: center;font-weight: bold;">Sinodales:</p>
+
+<table>
+    <tbody>
+        <tr>
+        <td width="20%"></td>
+        <td width="70%" style="font-size: 14px;">
+        <img style="width: 10px; height: 10px;" src="img/formatos/icon-trebol.png">
+        {% spaceless %}{% if presidente is not null %}
+            {% if presidente.idGradoAcademico is not null %}
+                {% if presidente.idGradoAcademico.getId() == 1 %}
+                    {% if presidente.idSexo is not null %}
+                        {{ presidente.idSexo.getId() == 2 ? 'Dra.' : 'Dr.' }}
+                    {% else %}
+                        Dr.
+                    {% endif %}
+                {% elseif presidente.idGradoAcademico.getId() == 2 %}
+                    {% if presidente.idSexo is not null %}
+                        {{ presidente.idSexo.getId() == 2 ? 'Mtra.' : 'Mtro.' }}
+                    {% else %}
+                        Mtro.
+                    {% endif %}
+                {% elseif presidente.idGradoAcademico.getId() == 4 %}
+                    Lic.
+                {% endif %}
+            {% endif %}
+            {{ presidente.getNombreCompleto() }}
+        {% endif %}{% endspaceless %}
+        </td>
+        <td width="20%"></td>
+        </tr>
+        <tr>
+        <td width="20%"></td>
+        <td width="70%" style="font-size: 14px;">
+        <img style="width: 10px; height: 10px;" src="img/formatos/icon-trebol.png">
+        {% spaceless %}{% if secretario is not null %}
+            {% if secretario.idGradoAcademico is not null %}
+                {% if secretario.idGradoAcademico.getId() == 1 %}
+                    {% if secretario.idSexo is not null %}
+                        {{ secretario.idSexo.getId() == 2 ? 'Dra.' : 'Dr.' }}
+                    {% else %}
+                        Dr.
+                    {% endif %}
+                {% elseif secretario.idGradoAcademico.getId() == 2 %}
+                    {% if secretario.idSexo is not null %}
+                        {{ secretario.idSexo.getId() == 2 ? 'Mtra.' : 'Mtro.' }}
+                    {% else %}
+                        Mtro.
+                    {% endif %}
+                {% elseif secretario.idGradoAcademico.getId() == 4 %}
+                    Lic.
+                {% endif %}
+            {% endif %}
+            {{ secretario.getNombreCompleto() }}
+        {% endif %}{% endspaceless %}
+        </td>
+        <td width="20%"></td>
+        </tr>
+        <tr>
+        <td width="20%"></td>
+        <td width="70%" style="font-size: 14px;">
+        <img style="width: 10px; height: 10px;" src="img/formatos/icon-trebol.png">
+        {% spaceless %}{% if vocal is not null %}
+            {% if vocal.idGradoAcademico is not null %}
+                {% if vocal.idGradoAcademico.getId() == 1 %}
+                    {% if vocal.idSexo is not null %}
+                        {{ vocal.idSexo.getId() == 2 ? 'Dra.' : 'Dr.' }}
+                    {% else %}
+                        Dr.
+                    {% endif %}
+                {% elseif vocal.idGradoAcademico.getId() == 2 %}
+                    {% if vocal.idSexo is not null %}
+                        {{ vocal.idSexo.getId() == 2 ? 'Mtra.' : 'Mtro.' }}
+                    {% else %}
+                        Mtro.
+                    {% endif %}
+                {% elseif vocal.idGradoAcademico.getId() == 4 %}
+                    Lic.
+                {% endif %}
+            {% endif %}
+            {{ vocal.getNombreCompleto() }}
+        {% endif %}{% endspaceless %}
+        </td>
+        <td width="20%"></td>
+        </tr>
+    </tbody>
+</table>
+
